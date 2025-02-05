@@ -1,9 +1,8 @@
 <script setup>
-
+import Map from "@/components/Map.vue";
 </script>
 
 <template>
-  <main>
-
-  </main>
+  <Map></Map>
+  <div><v-btn>Kreiere POI</v-btn></div>
 </template>
