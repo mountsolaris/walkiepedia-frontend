@@ -9,20 +9,20 @@ export default {
 </script>
 
 <template>
-  <v-app>
     <v-main>
       <v-container class="containerLogin">
         <v-img
-            class="mx-auto my-6"
-            max-width="228"
+            class="mx-auto"
+            width="300px"
+            height="200px"
             src="./src/assets/img/Walkiepedia-Logo.jpg"
         ></v-img>
       </v-container>
       <v-card
           class="mx-auto pa-12 pb-8"
-          elevation="8"
+          elevation="1"
           max-width="448"
-          rounded="lg"
+          rounded="rounded-lg"
       >
         <div class="text-subtitle-1 text-medium-emphasis">Account</div>
 
@@ -93,7 +93,6 @@ export default {
         </v-card-text>
       </v-card>
     </v-main>
-  </v-app>
 </template>
 
 <style scoped>
@@ -101,8 +100,7 @@ export default {
   display: flex;
   justify-content: center; /* Centers horizontally */
   align-items: center; /* Centers vertically */
-  padding-top: 50px;
-  width: 1200px;
+
 }
 
 </style>
