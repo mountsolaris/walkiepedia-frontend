@@ -7,17 +7,13 @@ import { RouterLink, RouterView } from 'vue-router'
   <v-app>
     <v-app-bar>
       <v-app-bar-title>
-        <img id="logo" src="./assets/img/Walkiepedia-Logo.jpg">
+        <RouterLink to="/"><img id="logo" src="./assets/img/Walkiepedia-Logo.jpg"></RouterLink>
       </v-app-bar-title>
       <v-toolbar-items>
-        Toolbar-Items-Bereich
+        <v-btn to="/login"><v-icon size="x-large">mdi-account</v-icon></v-btn>
+        <v-btn to="/register">Register</v-btn>
+        <v-btn to="/about">About</v-btn>
       </v-toolbar-items>
-      <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
-        <RouterLink to="/login">Login</RouterLink>
-        <RouterLink to="/register">Register</RouterLink>
-      </nav>
     </v-app-bar>
     <v-main>
       <RouterView/>

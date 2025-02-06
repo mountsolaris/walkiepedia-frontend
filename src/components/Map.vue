@@ -18,14 +18,14 @@ onMounted(() => {
   <v-container>
     <v-row>
       <v-col class="v-col-12">
-        <div id="map" class="startmap"></div>
+        <div id="map" class="map"></div>
       </v-col>
     </v-row>
   </v-container>
 </template>
 
 <style scoped>
-.startmap {
+.map {
   height: 50vh;
   width: 100vw;
 }

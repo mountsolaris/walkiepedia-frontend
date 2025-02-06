@@ -4,5 +4,15 @@ import Map from "@/components/Map.vue";
 
 <template>
   <Map></Map>
-  <div><v-btn>Kreiere POI</v-btn></div>
+  <v-container>
+    <v-row>
+      <v-col class="v-col-12">
+        <v-btn class="justify">Kreiere POI</v-btn>
+      </v-col>
+    </v-row>
+  </v-container>
 </template>
+
+<style scoped>
+
+</style>
