@@ -1,12 +1,41 @@
 <script setup>
 import { ref } from "vue";
+import {useRouter} from "vue-router";
 
-const first = ref("");
-const last = ref("");
+const router = useRouter();
+
+const username = ref("");
 const email = ref("");
 const password = ref("");
 const terms = ref(false);
 
+function register() {
+
+  fetch("http://localhost:8080/api/auth/register", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      username: username.value,
+      email: email.value,
+      password: password.value
+    })
+  })
+      .then(res => {
+        if (!res.ok) {
+          throw new Error(`HTTP error! Status: ${res.status}`);
+        }
+        return res.json();
+      })
+      .then(data => {
+        console.log("Erfolgreich registriert:", data);
+        router.push({ name: "login" }); // Evtl. zu 'login' oder 'dashboard' ändern
+      })
+      .catch(error => {
+        console.error("Fehler bei der Registrierung:", error);
+      });
+}
 </script>
 <template>
   <v-app>
@@ -21,17 +50,11 @@ const terms = ref(false);
         ></v-img>
         <v-card class="mx-auto" max-width="344" title="User Registration">
           <v-container>
-            <v-text-field
-                v-model="first"
-                color="primary"
-                label="First name"
-                variant="underlined"
-            ></v-text-field>
 
             <v-text-field
-                v-model="last"
+                v-model="username"
                 color="primary"
-                label="Last name"
+                label="User name"
                 variant="underlined"
             ></v-text-field>
 
@@ -44,17 +67,12 @@ const terms = ref(false);
 
             <v-text-field
                 v-model="password"
+                type="password"
                 color="primary"
                 label="Password"
                 placeholder="Enter your password"
                 variant="underlined"
             ></v-text-field>
-
-            <v-checkbox
-                v-model="terms"
-                color="secondary"
-                label="I agree to site terms and conditions"
-            ></v-checkbox>
           </v-container>
 
           <v-divider></v-divider>
@@ -62,7 +80,7 @@ const terms = ref(false);
           <v-card-actions>
             <v-spacer></v-spacer>
 
-            <v-btn color="success">
+            <v-btn color="success" @click="register">
               Complete Registration
 
               <v-icon icon="mdi-chevron-right" end></v-icon>

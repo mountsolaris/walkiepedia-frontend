@@ -1,11 +1,39 @@
-<script>
+<script setup>
+import { ref } from 'vue';
+import {useAuthStore} from "@/stores/store.js";
 
-export default {
-  data: () => ({
-    visible: false,
-  }),
-}
+  const store = useAuthStore();
 
+  const visible = ref(false)
+
+  const username = ref('')
+  const password = ref('')
+
+  function login(){
+    const credentials = btoa(`${username.value}:${password.value}`)
+    console.log(username.value)
+    console.log(password.value)
+    console.log(credentials)
+
+    fetch("http://localhost:8080/api/auth/login", {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        username: username.value,
+        password: password.value
+      })
+    })
+    .then(result => result.json())
+        .then(data => {
+          store.addToken(data.jwt)
+          console.log(data)
+        })
+        .catch(error => {
+          console.log(error)
+        })
+  }
 </script>
 
 <template>
@@ -29,6 +57,7 @@ export default {
           placeholder="E-mail address"
           prepend-inner-icon="mdi-email-outline"
           variant="outlined"
+          v-model="username"
       ></v-text-field>
 
 
@@ -53,6 +82,7 @@ export default {
           placeholder="Enter your password"
           prepend-inner-icon="mdi-lock-outline"
           variant="outlined"
+          v-model="password"
           @click:append-inner="visible = !visible"
       ></v-text-field>
 
@@ -74,6 +104,7 @@ export default {
           size="large"
           variant="tonal"
           block
+          @click="login"
       >
         Log In
       </v-btn>
