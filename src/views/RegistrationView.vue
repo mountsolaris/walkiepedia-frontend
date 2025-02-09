@@ -38,7 +38,6 @@ function register() {
 }
 </script>
 <template>
-  <v-app>
     <v-main class="container">
       <v-container class="d-flex flex-column align-center">
         <v-img
@@ -89,14 +88,11 @@ function register() {
         </v-card>
       </v-container>
     </v-main>
-  </v-app>
 </template>
 <style>
 .container {
   display: flex;
   justify-content: center;
-  align-items: center;
-  width: 1200px;
-  height: 100vh;
+
 }
 </style>

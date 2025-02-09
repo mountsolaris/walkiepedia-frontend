@@ -15,18 +15,12 @@ onMounted(() => {
 </script>
 
 <template>
-  <v-container>
-    <v-row>
-      <v-col class="v-col-12">
-        <div id="map" class="startmap"></div>
-      </v-col>
-    </v-row>
-  </v-container>
+        <div id="map" class="mapstyle"></div>
 </template>
 
 <style scoped>
-.startmap {
+.mapstyle {
   height: 50vh;
-  width: 100vw;
+  weight: 100vw;
 }
 </style>

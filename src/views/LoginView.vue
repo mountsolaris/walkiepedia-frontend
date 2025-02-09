@@ -37,19 +37,22 @@ import {useAuthStore} from "@/stores/store.js";
 </script>
 
 <template>
-  <div class="containerLogin">
-    <v-img
-        class="mx-auto my-6"
-        max-width="228"
-        src="./src/assets/img/Walkiepedia-Logo.jpg"
-    ></v-img>
-    <v-card
-        class="mx-auto pa-12 pb-8"
-        elevation="8"
-        max-width="448"
-        rounded="lg"
-    >
-      <div class="text-subtitle-1 text-medium-emphasis">Account</div>
+    <v-main>
+      <v-container class="containerLogin">
+        <v-img
+            class="mx-auto"
+            width="300px"
+            height="200px"
+            src="./src/assets/img/Walkiepedia-Logo.jpg"
+        ></v-img>
+      </v-container>
+      <v-card
+          class="mx-auto pa-12 pb-8"
+          elevation="1"
+          max-width="448"
+          rounded="rounded-lg"
+      >
+        <div class="text-subtitle-1 text-medium-emphasis">Account</div>
 
 
       <v-text-field
@@ -61,18 +64,18 @@ import {useAuthStore} from "@/stores/store.js";
       ></v-text-field>
 
 
-      <div class="text-subtitle-1 text-medium-emphasis d-flex align-center justify-space-between">
-        Password
+        <div class="text-subtitle-1 text-medium-emphasis d-flex align-center justify-space-between">
+          Password
 
 
-        <a
-            class="text-caption text-decoration-none text-blue"
-            href="#"
-            rel="noopener noreferrer"
-            target="_blank"
-        >
-          Forgot login password?</a>
-      </div>
+          <a
+              class="text-caption text-decoration-none text-blue"
+              href="#"
+              rel="noopener noreferrer"
+              target="_blank"
+          >
+            Forgot login password?</a>
+        </div>
 
 
       <v-text-field
@@ -87,15 +90,15 @@ import {useAuthStore} from "@/stores/store.js";
       ></v-text-field>
 
 
-      <v-card
-          class="mb-12"
-          color="surface-variant"
-          variant="tonal"
-      >
-        <v-card-text class="text-medium-emphasis text-caption">
-          Warning: After 3 consecutive failed login attempts, you account will be temporarily locked for three hours. If you must login now, you can also click "Forgot login password?" below to reset the login password.
-        </v-card-text>
-      </v-card>
+        <v-card
+            class="mb-12"
+            color="surface-variant"
+            variant="tonal"
+        >
+          <v-card-text class="text-medium-emphasis text-caption">
+            Warning: After 3 consecutive failed login attempts, you account will be temporarily locked for three hours. If you must login now, you can also click "Forgot login password?" below to reset the login password.
+          </v-card-text>
+        </v-card>
 
 
       <v-btn
@@ -110,19 +113,17 @@ import {useAuthStore} from "@/stores/store.js";
       </v-btn>
 
 
-      <v-card-text class="text-center">
-        <a
-            class="text-blue text-decoration-none"
-            href="#"
-            rel="noopener noreferrer"
-            target="_blank"
-        >
-          Sign up now <v-icon icon="mdi-chevron-right"></v-icon>
-        </a>
-      </v-card-text>
-    </v-card>
-  </div>
-
+        <v-card-text class="text-center">
+          <a
+              class="text-blue text-decoration-none"
+              href="#"
+              rel="noopener noreferrer"
+          >
+            Sign up now <v-icon icon="mdi-chevron-right"></v-icon>
+          </a>
+        </v-card-text>
+      </v-card>
+    </v-main>
 </template>
 
 <style scoped>
@@ -130,8 +131,7 @@ import {useAuthStore} from "@/stores/store.js";
   display: flex;
   justify-content: center; /* Centers horizontally */
   align-items: center; /* Centers vertically */
-  height: calc(100vh - 64px); /* Adjust based on navbar height */
-  padding-top: 64px; /* Ensure space below navbar */
+
 }
 
 </style>
