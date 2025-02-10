@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import {useAuthStore} from "@/stores/store.js";
+import {useAuthStore} from "@/stores/auth.js";
 
   const store = useAuthStore();
 

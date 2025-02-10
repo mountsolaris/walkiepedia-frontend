@@ -1,41 +1,22 @@
 <script setup>
 import { ref } from "vue";
+import {useAuthStore} from "@/stores/auth.js";
 import {useRouter} from "vue-router";
 
 const router = useRouter();
+const store = useAuthStore();
 
 const username = ref("");
 const email = ref("");
 const password = ref("");
-const terms = ref(false);
 
-function register() {
-
-  fetch("/api/auth/register", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      username: username.value,
-      email: email.value,
-      password: password.value
-    })
-  })
-      .then(res => {
-        if (!res.ok) {
-          throw new Error(`HTTP error! Status: ${res.status}`);
-        }
-        return res.json();
-      })
-      .then(data => {
-        console.log("Erfolgreich registriert:", data);
-        router.push({ name: "login" }); // Evtl. zu 'login' oder 'dashboard' ändern
-      })
-      .catch(error => {
-        console.error("Fehler bei der Registrierung:", error);
-      });
+function register(){
+  store.register(username.value, password.value, email.value);
+  username.value = ""
+  email.value = ""
+  password.value = ""
 }
+
 </script>
 <template>
     <v-main class="container">
