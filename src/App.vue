@@ -5,7 +5,7 @@ import { RouterLink, RouterView } from 'vue-router'
 
 <template>
   <v-app>
-    <v-app-bar>
+    <v-app-bar elevation="1">
       <v-app-bar-title>
         <RouterLink to="/"><img id="logo" src="./assets/img/Walkiepedia-Logo.jpg"></RouterLink>
       </v-app-bar-title>
