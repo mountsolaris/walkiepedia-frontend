@@ -5,17 +5,17 @@ import Map from "@/components/Map.vue";
 <template>
 
   <v-container class="containerstyle">
-    <v-row>
-      <v-col class="v-col-12" align="center">
+    <v-row justify="center">
+      <v-card class="v-col-12" elevation="0">
         <Map></Map>
-      </v-col>
+      </v-card>
     </v-row>
   </v-container>
   <v-container>
-    <v-row>
-      <v-col align="center">
+    <v-row justify="center">
+      <v-card>
         <v-btn>Kreiere POI</v-btn>
-      </v-col>
+      </v-card>
     </v-row>
   </v-container>
 </template>

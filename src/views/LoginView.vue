@@ -21,7 +21,7 @@ export default {
       <v-card
           class="mx-auto pa-12 pb-8"
           elevation="1"
-          max-width="448"
+          max-width="450"
           rounded="rounded-lg"
       >
         <div class="text-subtitle-1 text-medium-emphasis">Account</div>

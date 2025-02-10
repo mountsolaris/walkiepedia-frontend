@@ -18,7 +18,7 @@ const terms = ref(false);
             height="200px"
             class="rounded-lg"
         ></v-img>
-        <v-card class="mx-auto" max-width="344" title="User Registration">
+        <v-card class="mx-auto" max-width="450" title="User Registration">
           <v-container>
             <v-text-field
                 v-model="first"
