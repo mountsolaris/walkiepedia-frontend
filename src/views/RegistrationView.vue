@@ -11,7 +11,7 @@ const email = ref("");
 const password = ref("");
 
 function register(){
-  store.register(username.value, password.value, email.value);
+  store.register(username.value, email.value, password.value,);
   username.value = ""
   email.value = ""
   password.value = ""
