@@ -1,20 +1,12 @@
 <script setup>
 import { RouterLink, RouterView } from 'vue-router'
+import NavBar from "@/views/NavBarView.vue";
 
 </script>
 
 <template>
   <v-app>
-    <v-app-bar elevation="1">
-      <v-app-bar-title>
-        <RouterLink to="/"><img id="logo" src="./assets/img/Walkiepedia-Logo.jpg"></RouterLink>
-      </v-app-bar-title>
-      <v-toolbar-items>
-        <v-btn to="/login"><v-icon size="x-large">mdi-account</v-icon></v-btn>
-        <v-btn to="/register">Register</v-btn>
-        <v-btn to="/about">About</v-btn>
-      </v-toolbar-items>
-    </v-app-bar>
+    <NavBar />
     <v-main>
       <RouterView/>
     </v-main>

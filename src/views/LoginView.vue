@@ -38,7 +38,6 @@ import router from "@/router/index.js";
           console.log(error)
         })
   }
-
 </script>
 
 <template>
