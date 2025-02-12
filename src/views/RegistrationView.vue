@@ -10,19 +10,45 @@ const username = ref("");
 const email = ref("");
 const password = ref("");
 
-function register(){
-  console.log("geklickt")
-  store.register(username.value, email.value, password.value,);
-  username.value = ""
-  email.value = ""
-  password.value = ""
+function register() {
+  form.value.validate().then(result => {
+    console.log(result)
+    if (!result.valid) {
+      alert("Please enter valid inputs.");
+      return;
+    }
+
+    console.log("geklickt");
+    store.register(username.value, email.value, password.value);
+
+    username.value = "";
+    email.value = "";
+    password.value = "";
+  });
 }
+
+const form = ref(null)
+
+const usernameRules = [
+    v => !!v || "Field is required"
+]
+
+const emailRules = [
+    v => !!v || "Field is required",
+  v => /.+@.+\..+/.test(v) || "E-mail must be valid"
+]
+
+const passwordRules = [
+    v => !!v || "Field is required",
+  v => v.length >= 6 || "Password must be at least 6 characters"
+
+]
 
 </script>
 <template>
     <v-main class="container">
       <v-container class="d-flex flex-column align-center">
-        <v-form @submit.prevent="register">
+        <v-form ref="form" @submit.prevent="register">
         <v-img
             src="./src/assets/img/Walkiepedia-Logo.jpg"
             lazy-src="https://example.com/placeholder.jpg"
@@ -37,6 +63,7 @@ function register(){
                   color="primary"
                   label="User name"
                   variant="underlined"
+                  :rules="usernameRules"
               ></v-text-field>
 
               <v-text-field
@@ -44,6 +71,7 @@ function register(){
                   color="primary"
                   label="Email"
                   variant="underlined"
+                  :rules="emailRules"
               ></v-text-field>
 
               <v-text-field
@@ -53,6 +81,7 @@ function register(){
                   label="Password"
                   placeholder="Enter your password"
                   variant="underlined"
+                  :rules="passwordRules"
               ></v-text-field>
             </v-container>
 
