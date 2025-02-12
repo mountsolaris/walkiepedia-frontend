@@ -21,6 +21,8 @@ function register() {
     console.log("geklickt");
     store.register(username.value, email.value, password.value);
 
+    router.push("/login");
+    
     username.value = "";
     email.value = "";
     password.value = "";
@@ -41,7 +43,6 @@ const emailRules = [
 const passwordRules = [
     v => !!v || "Field is required",
   v => v.length >= 6 || "Password must be at least 6 characters"
-
 ]
 
 </script>
@@ -92,7 +93,6 @@ const passwordRules = [
 
               <v-btn color="success" type="submit">
                 Complete Registration
-
                 <v-icon icon="mdi-chevron-right" end></v-icon>
               </v-btn>
             </v-card-actions>

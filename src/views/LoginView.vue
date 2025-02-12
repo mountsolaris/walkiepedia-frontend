@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 import {useAuthStore} from "@/stores/auth.js";
+import router from "@/router/index.js";
 
   const store = useAuthStore();
 
@@ -29,12 +30,15 @@ import {useAuthStore} from "@/stores/auth.js";
         .then(data => {
           console.log(" Login btn geklickt")
           store.addToken(data.jwt)
+          localStorage.setItem('token', data.jwt);
+          router.push({ name: 'dashboard' });
           console.log(data)
         })
         .catch(error => {
           console.log(error)
         })
   }
+
 </script>
 
 <template>

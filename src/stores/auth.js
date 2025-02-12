@@ -28,6 +28,9 @@ export const useAuthStore = defineStore('auth', {
                 .finally(() => {
                     this.loading = false;
                 })
+        },
+        addToken(token) {
+            this.token = token;
         }
     }
 })
