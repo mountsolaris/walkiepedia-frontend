@@ -17,7 +17,7 @@ function logout() {
   <v-app-bar elevation="1">
     <v-app-bar-title>
       <RouterLink to="/">
-        <img id="logo" src="./src/assets/img/Walkiepedia-Logo.jpg">
+        <img id="logo" src="../assets/img/Walkiepedia-Logo.jpg">
       </RouterLink>
     </v-app-bar-title>
     <v-toolbar-items>
@@ -32,5 +32,7 @@ function logout() {
 </template>
 
 <style scoped>
-
+#logo {
+  max-width: 60px;
+}
 </style>

@@ -14,7 +14,5 @@ import NavBar from "@/views/NavBarView.vue";
 </template>
 
 <style scoped>
-#logo {
-  max-width: 60px;
-}
+
 </style>
