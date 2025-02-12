@@ -30,7 +30,6 @@ function register(){
         ></v-img>
         <v-card class="mx-auto" max-width="450" title="User Registration">
           <v-container>
-
             <v-text-field
                 v-model="username"
                 color="primary"
