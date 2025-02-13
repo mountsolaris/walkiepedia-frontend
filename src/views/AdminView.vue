@@ -7,8 +7,8 @@
 <template>
   <main>
     <v-container>
-      <v-row>
-        <v-col>
+      <v-row justify="center">
+        <v-card pa="3" elevation="1">
           <h1>User-Verwaltung</h1>
           <v-table>
             <thead>
@@ -20,18 +20,17 @@
             </thead>
             <tbody>
             <tr v-for="user in usersStore.users">
-                <td></td>
-                <td> {{ user}}</td>
-              <td></td>
-              <v-btn color="secondary">User bearbeiten</v-btn>
-              <v-btn color="warning">User löschen</v-btn>
+                <td> {{ user.id }}</td>
+                <td> {{ user.name }}</td>
+              <td> {{ user.email }}</td>
+              <td><v-btn color="blue-lighten-2" :to="'/users/' + user.id">User bearbeiten</v-btn></td>
+              <td><v-btn color="orange-darken-3">User löschen</v-btn></td>
             </tr>
             </tbody>
           </v-table>
-        </v-col>
+        </v-card>
       </v-row>
     </v-container>
-
   </main>
 </template>
 

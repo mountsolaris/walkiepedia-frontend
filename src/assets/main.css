@@ -4,18 +4,11 @@
   margin: 0 auto;
 }
 
-a,
-.green {
+a {
   text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
+  color: #64B5F6;
   transition: 0.4s;
-  padding: 3px;
 }
 
-/*steuert Hintergrundfarbe bei Hover über Navigationspunkten: */
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(0, 0%, 85%, 0.2);
-  }
-}
+
 
