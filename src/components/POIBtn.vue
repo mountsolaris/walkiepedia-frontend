@@ -15,14 +15,15 @@ poiStore.loadPoi();
     </template>
     <template v-slot:default="{ isActive }">
       <v-card>
+      <v-img :src="poiStore.poi.imageUrl"></v-img>
         <v-card-item>
           <v-card-title>
-            Titel
+               {{ poiStore.poi.title }}
           </v-card-title>
         </v-card-item>
         <v-card-text>
-          {{ poiStore.poi }}
-          <strong><a target="_blank" :href="poiStore.poi.url">Weiter zu Wikipedia</a></strong>
+          {{ poiStore.poi.body }}<br><br>
+          <strong><a target="_blank" :href="poiStore.poi.url">mehr lesen</a></strong>
         </v-card-text>
         <v-btn display="block" @click="isActive.value=false">Schließen</v-btn>
       </v-card>

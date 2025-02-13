@@ -5,14 +5,18 @@ const url = '/api/codersbay'; //to be defined
 
 export const usePoiStore = defineStore('poi', {
     state: () => ({
-        poi: []
+        poi: {}
     }),
     actions: {
         loadPoi() {
             fetch(url)
                 .then(response => response.json())
-                .then(result => this.poi.push(result))
+                .then(result => {
+                    this.poi = result
+                })
                 .catch(er => console.log(er))
         }
     }
 })
+
+
