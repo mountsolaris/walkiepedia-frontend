@@ -24,10 +24,10 @@ function logout() {
       <v-btn to="/login"><v-icon size="x-large">mdi-account</v-icon></v-btn>
       <v-btn to="/register">Register</v-btn>
       <v-btn to="/about">About</v-btn>
+      <v-btn to="/admin">Admin</v-btn><!--Die Verlinkung auf die Admin-Page hier ist nur vorläufig! -->
       <div v-if="token">
         <v-btn to="/" @click="logout">Logout</v-btn>
       </div>
-      <v-btn to="/admin">Admin</v-btn><!--Die Verlinkung auf die Admin-Page hier ist nur vorläufig! -->
     </v-toolbar-items>
   </v-app-bar>
 </template>
