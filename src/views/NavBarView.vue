@@ -27,6 +27,7 @@ function logout() {
       <div v-if="token">
         <v-btn to="/" @click="logout">Logout</v-btn>
       </div>
+      <v-btn to="/admin">Admin</v-btn><!--Die Verlinkung auf die Admin-Page hier ist nur vorläufig! -->
     </v-toolbar-items>
   </v-app-bar>
 </template>
