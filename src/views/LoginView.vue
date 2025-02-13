@@ -10,33 +10,8 @@ import router from "@/router/index.js";
   const username = ref('')
   const password = ref('')
 
-  function login(){
-    const credentials = btoa(`${username.value}:${password.value}`)
-    console.log(username.value)
-    console.log(password.value)
-    console.log(credentials)
-
-    fetch("http://localhost:8080/api/auth/login", {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        username: username.value,
-        password: password.value
-      })
-    })
-    .then(result => result.json())
-        .then(data => {
-          console.log(" Login btn geklickt")
-          store.addToken(data.jwt)
-          localStorage.setItem('token', data.jwt);
-          router.push({ name: 'dashboard' });
-          console.log(data)
-        })
-        .catch(error => {
-          console.log(error)
-        })
+  function login() {
+    store.login(username.value, password.value)
   }
 </script>
 
