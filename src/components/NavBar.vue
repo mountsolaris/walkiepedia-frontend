@@ -1,15 +1,18 @@
 <script setup>
 
 import {RouterLink} from "vue-router";
-import {computed, ref} from "vue";
+import {computed, onMounted, ref} from "vue";
 import router from "@/router/index.js";
+import {useAuthStore} from "@/stores/auth.js";
 
-const token = computed(() => localStorage.getItem("token"));
+const store = useAuthStore();
 
 function logout() {
   localStorage.removeItem("token");
-  token.value = "";
+  store.token = null;
+  router.push({name: 'home'});
 }
+
 
 </script>
 
@@ -25,9 +28,7 @@ function logout() {
       <v-btn to="/register">Register</v-btn>
       <v-btn to="/about">About</v-btn>
       <v-btn to="/admin">Admin</v-btn><!--Die Verlinkung auf die Admin-Page hier ist nur vorläufig! -->
-      <div v-if="token">
-        <v-btn to="/" @click="logout">Logout</v-btn>
-      </div>
+        <v-btn to="/" @click="logout" v-if="store.token != null">Logout</v-btn>
     </v-toolbar-items>
   </v-app-bar>
 </template>

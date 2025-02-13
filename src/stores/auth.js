@@ -8,6 +8,7 @@ export const useAuthStore = defineStore('auth', {
         user: null,
         error: null,
         loading: false,
+        token: localStorage.getItem("token")
     }),
     actions: {
         register(username, email, password) {
@@ -30,25 +31,24 @@ export const useAuthStore = defineStore('auth', {
                     this.loading = false;
                 })
         },
-        addToken(token) {
-            this.token = token;
-        },
         login(username, password) {
+            console.log(username, password)
             fetch("http://localhost:8080/api/auth/login", {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    username: username.value,
-                    password: password.value
+                    username: username,
+                    password: password
                 })
             })
                 .then(result => result.json())
                 .then(data => {
                     console.log(" Login btn geklickt")
-                    this.store.addToken(data.jwt)
                     localStorage.setItem('token', data.jwt);
+                    console.log(data.jwt);
+                    this.token = data.jwt;
                     router.push({name: 'dashboard'});
                     console.log(data)
                 })
