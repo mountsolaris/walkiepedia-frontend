@@ -31,15 +31,15 @@ import router from "@/router/index.js";
             <v-text-field
                 v-model="username"
                 color="primary"
-                label="User name"
+                label="User-Name"
                 variant="underlined"
             ></v-text-field>
             <v-text-field
                 v-model="password"
                 type="password"
                 color="primary"
-                label="Password"
-                placeholder="Enter your password"
+                label="Passwort"
+                placeholder="Bitte Passwort eingeben"
                 variant="underlined"
             ></v-text-field>
           </v-container>
@@ -49,7 +49,7 @@ import router from "@/router/index.js";
           <v-card-actions>
             <v-spacer></v-spacer>
 
-            <v-btn color="success" type="submit">
+            <v-btn color="#64B5F6" type="submit">
               Login
 
               <v-icon icon="mdi-chevron-right" end></v-icon>

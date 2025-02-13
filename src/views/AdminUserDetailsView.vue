@@ -15,7 +15,7 @@ const usersStore = useUsersStore();
     <v-container>
         <v-row justify="center">
             <v-card elevation="1">
-                <v-card-title>Details User ID {{ id }}</v-card-title>
+                <v-card-title>User mit ID {{ id }} bearbeiten: </v-card-title>
                 <v-card-text>
                     <v-form>
                         <v-text-field hint="Name"> {{ usersStore.getUserById(id).name }} </v-text-field><br>

@@ -8,7 +8,7 @@
   <main>
     <v-container>
       <v-row justify="center">
-        <v-card pa="3" elevation="1">
+        <v-card pa="3" elevation="0">
           <h1>User-Verwaltung</h1>
           <v-table>
             <thead>

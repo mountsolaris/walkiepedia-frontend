@@ -57,12 +57,12 @@ const passwordRules = [
             height="200px"
             class="rounded-lg"
         ></v-img>
-          <v-card class="mx-auto" max-width="450" title="User Registration">
+          <v-card class="mx-auto mt-4" max-width="450" title="User-Registrierung">
             <v-container>
               <v-text-field
                   v-model="username"
                   color="primary"
-                  label="User name"
+                  label="User-Name"
                   variant="underlined"
                   :rules="usernameRules"
               ></v-text-field>
@@ -70,7 +70,7 @@ const passwordRules = [
               <v-text-field
                   v-model="email"
                   color="primary"
-                  label="Email"
+                  label="E-Mail"
                   variant="underlined"
                   :rules="emailRules"
               ></v-text-field>
@@ -79,8 +79,8 @@ const passwordRules = [
                   v-model="password"
                   type="password"
                   color="primary"
-                  label="Password"
-                  placeholder="Enter your password"
+                  label="Passwort"
+                  placeholder="Bitte Passwort eingeben"
                   variant="underlined"
                   :rules="passwordRules"
               ></v-text-field>
@@ -91,8 +91,8 @@ const passwordRules = [
             <v-card-actions>
               <v-spacer></v-spacer>
 
-              <v-btn color="success" type="submit">
-                Complete Registration
+              <v-btn color="#64B5F6" type="submit">
+                Registrierung abschließen
                 <v-icon icon="mdi-chevron-right" end></v-icon>
               </v-btn>
             </v-card-actions>
