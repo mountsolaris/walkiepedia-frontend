@@ -32,7 +32,6 @@ export const useAuthStore = defineStore('auth', {
                 })
         },
         login(username, password) {
-            console.log(username, password)
             fetch("http://localhost:8080/api/auth/login", {
                 method: 'POST',
                 headers: {
@@ -47,10 +46,8 @@ export const useAuthStore = defineStore('auth', {
                 .then(data => {
                     console.log(" Login btn geklickt")
                     localStorage.setItem('token', data.jwt);
-                    console.log(data.jwt);
                     this.token = data.jwt;
                     router.push({name: 'dashboard'});
-                    console.log(data)
                 })
                 .catch(error => {
                     console.log(error)

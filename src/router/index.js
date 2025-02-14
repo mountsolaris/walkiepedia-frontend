@@ -32,6 +32,9 @@ const router = createRouter({
       path: '/dashboard',
       name: 'dashboard',
       component: () => import('../views/DashboardView.vue'),
+      meta: {
+        requiresAuth: true
+      }
     },
     {
       path: '/admin',
@@ -45,5 +48,24 @@ const router = createRouter({
         }
   ],
 })
+
+router.beforeEach((to, from, next) => {
+  if (to.meta.requiresAuth) {
+    const token = localStorage.getItem('token');
+    if (token) {
+      if (to.name == 'login'){
+        next({name: 'dashboard'});
+      } else {
+        next()
+      }
+    } else {
+      // User is not authenticated, redirect to login
+      next({name: 'home'});
+    }
+  } else {
+    // Non-protected route, allow access
+    next();
+  }
+});
 
 export default router
