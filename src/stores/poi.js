@@ -16,7 +16,7 @@ export const usePoiStore = defineStore('poi', {
               }
             })
             .then(result => {
-              console.log(result); // Handle the JSON data received from the server
+              this.poi = result.data; // Handle the JSON data received from the server
             })
             .catch(error => {
               console.error('Error fetching data:', error);
