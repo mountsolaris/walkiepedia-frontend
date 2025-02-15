@@ -24,7 +24,7 @@ function geoQuery() {
 <template>
   <v-dialog max-width="500" variant="elevated">
     <template v-slot:activator="{ props: activate }">
-      <v-btn v-bind="activate" elevation="1" @pointerdown="geoQuery()">Generiere POI</v-btn>
+      <v-btn @pointerdown="geoQuery()" v-bind="activate" elevation="1" >Generiere POI</v-btn>
     </template>
     <template v-slot:default="{ isActive }">
       <v-card>
