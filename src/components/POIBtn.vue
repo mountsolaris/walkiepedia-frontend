@@ -4,7 +4,20 @@ import { usePoiStore } from "@/stores/poi.js";
 
 const poiStore = usePoiStore();
 
-poiStore.loadPoi();
+
+function geoQuery() {
+  navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const lat = position.coords.latitude;
+        const lng = position.coords.longitude;
+        console.log(`lat=${lat}, lon=${lng}`);
+        poiStore.loadPoi(lat, lng);
+      },
+      (error) => {
+        console.error("Fehler beim Abrufen der Position:", error);
+      }
+  )
+}
 
 </script>
 
@@ -29,6 +42,7 @@ poiStore.loadPoi();
       </v-card>
     </template>
   </v-dialog>
+  <br><v-btn @pointerdown="geoQuery()">GeoQuery</v-btn>
 </template>
 
 <style scoped>
