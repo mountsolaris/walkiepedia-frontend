@@ -4,14 +4,27 @@ import { usePoiStore } from "@/stores/poi.js";
 
 const poiStore = usePoiStore();
 
-poiStore.loadPoi();
+
+function geoQuery() {
+  navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const lat = position.coords.latitude;
+        const lng = position.coords.longitude;
+        console.log(`lat=${lat}, lon=${lng}`);
+        poiStore.loadPoi(lat, lng);
+      },
+      (error) => {
+        console.error("Fehler beim Abrufen der Position:", error);
+      }
+  )
+}
 
 </script>
 
 <template>
   <v-dialog max-width="500" variant="elevated">
     <template v-slot:activator="{ props: activate }">
-      <v-btn v-bind="activate" elevation="1">Generiere POI</v-btn>
+      <v-btn @pointerdown="geoQuery()" v-bind="activate" elevation="1" >Generiere POI</v-btn>
     </template>
     <template v-slot:default="{ isActive }">
       <v-card>

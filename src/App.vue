@@ -9,6 +9,11 @@ import NavBar from "@/components/NavBar.vue";
     <v-main>
       <RouterView/>
     </v-main>
+    <v-container>
+      <v-row justify="center">
+        <v-footer color="#444" height="30px" app="true">©2025 Walkiepedia</v-footer>
+      </v-row>
+    </v-container>
   </v-app>
 </template>
 

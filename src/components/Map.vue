@@ -21,6 +21,5 @@ onMounted(() => {
 <style scoped>
 .mapstyle {
   height: 50vh;
-  weight: 100vw;
 }
 </style>
