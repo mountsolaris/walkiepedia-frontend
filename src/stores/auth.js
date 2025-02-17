@@ -8,8 +8,13 @@ export const useAuthStore = defineStore('auth', {
         user: null,
         error: null,
         loading: false,
-        token: localStorage.getItem("token")
+        token: localStorage.getItem("token"),
+        role: localStorage.getItem("role")
     }),
+    getters: {
+        isLoggedIn: (state) => !!state.token,
+        isAdmin: (state) => state.role === 'ADMIN'
+    },
     actions: {
         register(username, email, password) {
             this.loading = true;
@@ -44,14 +49,35 @@ export const useAuthStore = defineStore('auth', {
             })
                 .then(result => result.json())
                 .then(data => {
-                    console.log(" Login btn geklickt")
-                    localStorage.setItem('token', data.jwt);
-                    this.token = data.jwt;
-                    router.push({name: 'dashboard'});
-                })
+                    console.log("Empfangene Daten:", data); // Debugging
+
+                    if (data.jwt && data.role) {
+                        this.token = data.jwt;
+                        this.role = data.role;
+                        localStorage.setItem('token', this.token);
+                        localStorage.setItem('role', this.role);
+                        console.log("Token gespeichert:", localStorage.getItem('token'));
+                        console.log("Rolle gespeichert:", localStorage.getItem('role'));
+
+                        if (data.role === 'Administrator') {
+                            console.log("Navigiere zu Admin...");
+                            router.push({ name: 'admin' });
+                        } else {
+                            console.log("Navigiere zu Dashboard...");
+                            router.push({ name: 'dashboard' });
+                        }
+                    } else {
+                        console.log("Fehler: JWT oder Rolle fehlt in der Antwort");
+                    }                })
                 .catch(error => {
                     console.log(error)
                 })
+        },
+        logout() {
+            this.token = null;
+            this.role = null;
+            localStorage.removeItem('token');
+            localStorage.removeItem('role');
         }
     }
 })

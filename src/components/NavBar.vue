@@ -4,13 +4,18 @@ import {RouterLink} from "vue-router";
 import {computed, onMounted, ref} from "vue";
 import router from "@/router/index.js";
 import {useAuthStore} from "@/stores/auth.js";
+import {storeToRefs} from "pinia";
+
+import { watchEffect } from 'vue';
 
 const store = useAuthStore();
+const { isLoggedIn, token } = storeToRefs(store);
+console.log(store.token);
+
 
 function logout() {
-  localStorage.removeItem("token");
-  store.token = null;
-  router.push({name: 'home'});
+  store.logout();
+  router.push("/");
 }
 
 
@@ -27,8 +32,7 @@ function logout() {
       <v-btn to="/login"><v-icon size="x-large">mdi-account</v-icon></v-btn>
       <v-btn to="/register">Register</v-btn>
       <v-btn to="/about">About</v-btn>
-      <v-btn to="/admin">Admin</v-btn><!--Die Verlinkung auf die Admin-Page hier ist nur vorläufig! -->
-        <v-btn to="/" @click="logout" v-if="store.token != null">Logout</v-btn>
+        <v-btn to="/" @click="logout" v-if="isLoggedIn">Logout</v-btn>
     </v-toolbar-items>
   </v-app-bar>
 </template>

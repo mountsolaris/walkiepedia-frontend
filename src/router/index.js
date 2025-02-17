@@ -33,13 +33,17 @@ const router = createRouter({
       name: 'dashboard',
       component: () => import('../views/DashboardView.vue'),
       meta: {
-        requiresAuth: true
+        requiresAuth: true,
       }
     },
     {
       path: '/admin',
       name: 'admin',
       component: () => import('../views/AdminView.vue'),
+        meta: {
+            requiresAuth: true,
+            admin: true
+        }
     },
     {
           path: '/users/:id',
@@ -50,22 +54,33 @@ const router = createRouter({
 })
 
 router.beforeEach((to, from, next) => {
+  const token = localStorage.getItem('token');
+  const role = localStorage.getItem('role');
+
+  console.log("Router Guard: Token =", token, "Role =", role); // Debugging
+
   if (to.meta.requiresAuth) {
-    const token = localStorage.getItem('token');
-    if (token) {
-      if (to.name == 'login'){
-        next({name: 'dashboard'});
-      } else {
-        next()
-      }
-    } else {
-      // User is not authenticated, redirect to login
-      next({name: 'home'});
+    if (!token) {
+      console.log("Kein Token vorhanden – Weiterleitung zur Startseite");
+      return next({ name: 'home' });
     }
-  } else {
-    // Non-protected route, allow access
-    next();
+
+    if (to.name === 'login') {
+      console.log("Benutzer ist bereits eingeloggt. Weiterleitung je nach Rolle...");
+      console.log(role)
+      return role === "ADMIN" ? next({ name: 'about' }) : next({ name: 'dashboard' });
+    }
+
+    if (to.meta.admin && role !== "Administrator") {
+      console.log("Zugriff verweigert – Kein Admin");
+      return next({ name: 'forbidden' });
+    }
   }
+
+  // Standard-Fall: Erlaubt die Navigation
+  next();
 });
+
+
 
 export default router
