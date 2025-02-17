@@ -10,7 +10,6 @@ import DashboardViewDraft from "@/views/DashboardViewDraft.vue";
 
 <template>
 <h1>User Dashboard Draft</h1>
-</template>
 <v-container>
   <v-row>
     <v-card>
@@ -19,6 +18,7 @@ import DashboardViewDraft from "@/views/DashboardViewDraft.vue";
     </v-card>
   </v-row>
 </v-container>
+</template>
 
 <style scoped>
 

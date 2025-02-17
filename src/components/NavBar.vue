@@ -32,7 +32,7 @@ function logout() {
       <v-btn to="/login"><v-icon size="x-large">mdi-account</v-icon></v-btn>
       <v-btn to="/register">Register</v-btn>
       <v-btn to="/about">About</v-btn>
-        <v-btn to="/" @click="logout" v-if="isLoggedIn">Logout</v-btn>
+      <v-btn to="/" @click="logout" v-if="isLoggedIn">Logout</v-btn>
     </v-toolbar-items>
   </v-app-bar>
 </template>
