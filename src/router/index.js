@@ -29,6 +29,11 @@ const router = createRouter({
       component: () => import('../views/RegistrationView.vue'),
     },
     {
+      //Das ist nur zum Testen des vorläufigen Test-Dashboards - IST SPÄTER ZU LÖSCHEN:
+      path: '/testdash',
+      component: () => import('../views/DashboardViewDraft.vue'),
+    },
+    {
       path: '/dashboard',
       name: 'dashboard',
       component: () => import('../views/DashboardView.vue'),
@@ -46,9 +51,9 @@ const router = createRouter({
         }
     },
     {
-          path: '/users/:id',
-          name: 'users',
-          component: () => import('../views/AdminUserDetailsView.vue'),
+      path: '/users/:id',
+      name: 'users',
+      component: () => import('../views/AdminUserDetailsView.vue'),
         }
   ],
 })
