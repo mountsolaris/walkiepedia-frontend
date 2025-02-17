@@ -28,6 +28,7 @@ function logout() {
       <v-btn to="/register">Register</v-btn>
       <v-btn to="/about">About</v-btn>
       <v-btn to="/admin">Admin</v-btn><!--Die Verlinkung auf die Admin-Page hier ist nur vorläufig! -->
+      <v-btn to="/testdash">Test-Dashboard</v-btn> <!--Die Verlinkung auf das Test-Dashboard hier ist nur vorläufig! -->
         <v-btn to="/" @click="logout" v-if="store.token != null">Logout</v-btn>
     </v-toolbar-items>
   </v-app-bar>

@@ -24,5 +24,6 @@ import POIBtn from "@/components/POIBtn.vue";
 <style scoped>
 .containerstyle {
   width: 100vw;
+  padding-top: 0;
 }
 </style>
