@@ -1,6 +1,17 @@
 <script setup>
   import { useUsersStore } from "@/stores/users.js";
+  import {useAuthStore} from "@/stores/auth.js";
+
   const usersStore = useUsersStore();
+  const authStore = useAuthStore();
+
+    authStore.getAllUsers();
+
+    function deleteUser(userId) {
+      console.log(userId);
+      authStore.deleteUser(userId);
+    }
+
 
 </script>
 
@@ -19,12 +30,12 @@
             </tr>
             </thead>
             <tbody>
-            <tr v-for="user in usersStore.users">
-                <td> {{ user.id }}</td>
-                <td> {{ user.name }}</td>
+            <tr v-for="user in authStore.user">
+                <td> {{ user.userId }}</td>
+                <td> {{ user.username }}</td>
               <td> {{ user.email }}</td>
               <td><v-btn color="blue-lighten-2" :to="'/users/' + user.id">User bearbeiten</v-btn></td>
-              <td><v-btn color="orange-darken-3">User löschen</v-btn></td>
+              <td><v-btn color="orange-darken-3" @click="deleteUser(user.userId)">User löschen</v-btn></td>
             </tr>
             </tbody>
           </v-table>
