@@ -1,6 +1,8 @@
 <script setup>
   import { useUsersStore } from "@/stores/users.js";
   import {useAuthStore} from "@/stores/auth.js";
+  import { useRouter } from "vue-router";
+  import router from "@/router/index.js";
 
   const usersStore = useUsersStore();
   const authStore = useAuthStore();
@@ -10,6 +12,11 @@
     function deleteUser(userId) {
       console.log(userId);
       authStore.deleteUser(userId);
+    }
+
+    function editUser(userId) {
+      console.log(userId);
+      router.push({ name: 'userDetails', params: { userId } })
     }
 
 
@@ -34,7 +41,7 @@
                 <td> {{ user.userId }}</td>
                 <td> {{ user.username }}</td>
               <td> {{ user.email }}</td>
-              <td><v-btn color="blue-lighten-2" :to="'/users/' + user.id">User bearbeiten</v-btn></td>
+              <td><v-btn color="blue-lighten-2" :to="'/users/' + user.id" @click="editUser(user.userId)">User bearbeiten</v-btn></td>
               <td><v-btn color="orange-darken-3" @click="deleteUser(user.userId)">User löschen</v-btn></td>
             </tr>
             </tbody>
