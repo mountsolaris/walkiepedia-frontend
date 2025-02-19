@@ -22,6 +22,9 @@ export const usePoiStore = defineStore('poi', {
               console.error('Error fetching data:', error);
             });
         },
+        emptyPoi() {
+            this.poi = {}
+        }
 
     }
 })

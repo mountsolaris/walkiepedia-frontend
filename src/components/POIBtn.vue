@@ -19,6 +19,12 @@ function geoQuery() {
   )
 }
 
+function closeDialogAndEmptyPoi(isActive) {
+  isActive.value = false;
+  poiStore.emptyPoi();
+}
+
+
 </script>
 
 <template>
@@ -31,14 +37,15 @@ function geoQuery() {
       <v-img :src="poiStore.poi.imageUrl"></v-img>
         <v-card-item>
           <v-card-title>
+            <div v-if="!poiStore.poi.title">Bitte warten, Point of Interest wird geladen.</div>
                {{ poiStore.poi.title }}
           </v-card-title>
         </v-card-item>
         <v-card-text>
           {{ poiStore.poi.body }}<br><br>
-          <strong><a target="_blank" :href="poiStore.poi.url">mehr lesen</a></strong>
+          <strong v-if="poiStore.poi.title"><a target="_blank" :href="poiStore.poi.url">mehr lesen</a></strong>
         </v-card-text>
-        <v-btn display="block" @click="isActive.value=false">Schließen</v-btn>
+        <v-btn display="block" @pointerdown="closeDialogAndEmptyPoi(isActive)">Schließen</v-btn>
       </v-card>
     </template>
   </v-dialog>
