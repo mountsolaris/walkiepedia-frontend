@@ -5,11 +5,12 @@ import router from "@/router/index.js";
 
 export const useAuthStore = defineStore('auth', {
     state: () => ({
-        user: null,
+        user: [],
         error: null,
         loading: false,
         token: localStorage.getItem("token"),
-        role: localStorage.getItem("role")
+        role: localStorage.getItem("role"),
+        updatedMessage: ""
     }),
     getters: {
         isLoggedIn: (state) => !!state.token,
@@ -61,14 +62,16 @@ export const useAuthStore = defineStore('auth', {
 
                         if (data.role === 'Administrator') {
                             console.log("Navigiere zu Admin...");
-                            router.push({ name: 'admin' });
+                            console.log("Das ist in meinem Store " + this.user)
+                            router.push({name: 'admin'});
                         } else {
                             console.log("Navigiere zu Dashboard...");
-                            router.push({ name: 'dashboard' });
+                            router.push({name: 'dashboard'});
                         }
                     } else {
                         console.log("Fehler: JWT oder Rolle fehlt in der Antwort");
-                    }                })
+                    }
+                })
                 .catch(error => {
                     console.log(error)
                 })
@@ -78,6 +81,54 @@ export const useAuthStore = defineStore('auth', {
             this.role = null;
             localStorage.removeItem('token');
             localStorage.removeItem('role');
+        },
+        getAllUsers() {
+            fetch("http://localhost:8080/api/auth/allUsers")
+                .then(result => result.json())
+                .then(data => {
+                    console.log("Empfangene Daten:", data); // Debugging
+                    for (let users of data) {
+                        console.log(users)
+                        this.user.push(users)
+                    }
+                })
+                .catch(error => {
+                    console.log(error)
+                })
+        },
+        deleteUser(userId) {
+            console.log(userId)
+            fetch("http://localhost:8080/api/auth/deleteUser" + "/" + userId, {
+                method: 'DELETE'
+            })
+                .then(result => result.json())
+                .then(data => {
+                    const deletedUser = this.user.findIndex(user => user.userId === userId)
+                    this.user.splice(deletedUser,1)
+                                })
+                .catch(error => {
+                    console.log(error)
+                })
+        },
+        editUser(id, updatedUser){
+            console.log(updatedUser)
+            fetch(`http://localhost:8080/api/auth/editUser/${id}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(
+                  updatedUser
+                )
+            })
+                .then(result => result.json())
+                .then(data => {
+                    this.updatedMessage = "User erfolgreich geändert.";
+                    console.log("Empfangene Daten:", data); // Debugging
+                })
+                .catch(error => {
+                    console.log(error)
+                })
         }
     }
 })
