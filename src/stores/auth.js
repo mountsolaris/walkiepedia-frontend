@@ -9,7 +9,8 @@ export const useAuthStore = defineStore('auth', {
         error: null,
         loading: false,
         token: localStorage.getItem("token"),
-        role: localStorage.getItem("role")
+        role: localStorage.getItem("role"),
+        updatedMessage: ""
     }),
     getters: {
         isLoggedIn: (state) => !!state.token,
@@ -61,6 +62,7 @@ export const useAuthStore = defineStore('auth', {
 
                         if (data.role === 'Administrator') {
                             console.log("Navigiere zu Admin...");
+                            console.log("Das ist in meinem Store " + this.user)
                             router.push({name: 'admin'});
                         } else {
                             console.log("Navigiere zu Dashboard...");
@@ -104,6 +106,26 @@ export const useAuthStore = defineStore('auth', {
                     const deletedUser = this.user.findIndex(user => user.userId === userId)
                     this.user.splice(deletedUser,1)
                                 })
+                .catch(error => {
+                    console.log(error)
+                })
+        },
+        editUser(id, updatedUser){
+            console.log(updatedUser)
+            fetch(`http://localhost:8080/api/auth/editUser/${id}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(
+                  updatedUser
+                )
+            })
+                .then(result => result.json())
+                .then(data => {
+                    this.updatedMessage = "User erfolgreich geändert.";
+                    console.log("Empfangene Daten:", data); // Debugging
+                })
                 .catch(error => {
                     console.log(error)
                 })
