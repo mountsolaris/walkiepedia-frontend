@@ -14,10 +14,11 @@ import { VFileUpload } from 'vuetify/labs/VFileUpload';
     <v-card class="v-col-12 v-col-md-8" elevation="0">
       <Map></Map>
       <POIBtn></POIBtn>
+
     </v-card>
     <v-card class="v-col-12 v-col-md-4" elevation="0">
       <v-textarea variant="solo" auto-grow label="Notizen" class="fieldheight" placeholder="Das ist eine Textarea für Notizen des Users."></v-textarea>
-      <v-btn>Speichern</v-btn>
+      <v-btn block>Speichern</v-btn>
     </v-card>
   </v-row>
 </v-container>
@@ -40,13 +41,10 @@ import { VFileUpload } from 'vuetify/labs/VFileUpload';
   </v-container>
 </template>
 
-
 <style scoped>
 .fieldheight {
   height: 90%;
 }
-
-
 
 
 </style>
