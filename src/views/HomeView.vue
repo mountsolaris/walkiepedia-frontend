@@ -1,6 +1,7 @@
 <script setup>
 import Map from "@/components/Map.vue";
 import POIBtn from "@/components/POIBtn.vue";
+import RadiusSetter from "@/components/RadiusSetter.vue";
 
 
 </script>
@@ -18,7 +19,11 @@ import POIBtn from "@/components/POIBtn.vue";
     <v-row justify="center">
       <POIBtn/>
     </v-row>
+
+      <RadiusSetter></RadiusSetter>
+
   </v-container>
+
 </template>
 
 <style scoped>

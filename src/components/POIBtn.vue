@@ -37,7 +37,7 @@ function closeDialogAndEmptyPoi(isActive) {
       <v-img :src="poiStore.poi.imageUrl"></v-img>
         <v-card-item>
           <v-card-title>
-            <div v-if="!poiStore.poi.title">Bitte warten, Point of Interest wird geladen.</div>
+            <v-text-field variant="underlined" loading v-if="!poiStore.poi.title">Bitte warten, Point of Interest wird geladen.</v-text-field>
                {{ poiStore.poi.title }}
           </v-card-title>
         </v-card-item>
