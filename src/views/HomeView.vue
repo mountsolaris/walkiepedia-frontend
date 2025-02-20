@@ -10,7 +10,7 @@ import POIBtn from "@/components/POIBtn.vue";
   <v-container class="containerstyle">
     <v-row justify="center">
       <v-card class="v-col-12" elevation="0">
-        <Map></Map>
+        <Map class="map"></Map>
       </v-card>
     </v-row>
   </v-container>
@@ -24,6 +24,10 @@ import POIBtn from "@/components/POIBtn.vue";
 <style scoped>
 .containerstyle {
   width: 100vw;
-  padding-top: 0;
+  padding-top: 20px;
+}
+
+.map{
+  border-radius: 10px;
 }
 </style>

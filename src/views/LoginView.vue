@@ -23,7 +23,7 @@ import router from "@/router/index.js";
               class="mx-auto"
               width="300px"
               height="200px"
-              src="./src/assets/img/Walkiepedia-Logo.jpg"
+              src="./src/assets/img/Walkiepedia-Logo-Gross.jpg"
           ></v-img>
         </v-container>
         <v-card class="mx-auto" max-width="250" title="Login">

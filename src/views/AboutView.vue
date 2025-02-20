@@ -2,7 +2,7 @@
 
     <v-container>
       <v-row>
-        <v-col class="v-col-12"><h1>About Walkiemedia</h1></v-col>
+        <v-col class="v-col-12"><h1>Über Walkiepedia</h1></v-col>
       </v-row>
       <v-row>
         <v-col class="v-col-12 v-col-md-6">
