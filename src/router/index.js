@@ -28,11 +28,7 @@ const router = createRouter({
       name: 'register',
       component: () => import('../views/RegistrationView.vue'),
     },
-    {
-      //Das ist nur zum Testen des vorläufigen Test-Dashboards - IST SPÄTER ZU LÖSCHEN:
-      path: '/testdash',
-      component: () => import('../views/DashboardViewDraft.vue'),
-    },
+
     {
       path: '/dashboard',
       name: 'dashboard',
