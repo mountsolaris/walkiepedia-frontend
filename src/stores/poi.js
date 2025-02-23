@@ -5,7 +5,7 @@ import axios from 'axios';
 
 export const usePoiStore = defineStore('poi', {
     state: () => ({
-        poi: {}
+        poi: { lat: null, lon: null, title: '' },
     }),
     actions: {
         loadPoi(lat, lon, radius=200) {
@@ -24,7 +24,10 @@ export const usePoiStore = defineStore('poi', {
             });
         },
         emptyPoi() {
-            this.poi = {}
+            this.poi.latitude = 0.0;
+            this.poi.longitude = 0.0;
+
+
         }
 
     }

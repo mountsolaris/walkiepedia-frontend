@@ -12,6 +12,7 @@ function geoQuery() {
         const lng = position.coords.longitude;
         console.log(`lat=${lat}, lon=${lng}`);
         poiStore.loadPoi(lat, lng);
+        //poiStore.emptyPoi();
       },
       (error) => {
         console.error("Fehler beim Abrufen der Position:", error);
@@ -21,7 +22,6 @@ function geoQuery() {
 
 function closeDialogAndEmptyPoi(isActive) {
   isActive.value = false;
-  poiStore.emptyPoi();
 }
 
 
@@ -30,7 +30,7 @@ function closeDialogAndEmptyPoi(isActive) {
 <template>
   <v-dialog max-width="500" variant="elevated">
     <template v-slot:activator="{ props: activate }">
-      <v-btn @pointerdown="geoQuery()" v-bind="activate" elevation="1" >Generiere POI</v-btn>
+      <v-btn @pointerdown="geoQuery()" v-bind="activate" elevation="1" class="colorButtonPOI">Los!</v-btn>
     </template>
     <template v-slot:default="{ isActive }">
       <v-card>
@@ -54,4 +54,8 @@ function closeDialogAndEmptyPoi(isActive) {
 
 <style scoped>
 
+.colorButtonPOI{
+  background-color: #ff9900;
+  font-size: 1.0rem;
+}
 </style>
