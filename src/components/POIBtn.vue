@@ -12,7 +12,6 @@ function geoQuery() {
         const lng = position.coords.longitude;
         console.log(`lat=${lat}, lon=${lng}`);
         poiStore.loadPoi(lat, lng);
-        //poiStore.emptyPoi();
       },
       (error) => {
         console.error("Fehler beim Abrufen der Position:", error);

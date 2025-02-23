@@ -33,7 +33,6 @@ function logout() {
       <v-btn to="/register">Registrieren</v-btn>
       <v-btn to="/about">Über uns</v-btn>
       <v-btn to="/" @click="logout" v-if="isLoggedIn">Logout</v-btn>
-      <v-btn to="/testdash">Test-Dashboard</v-btn>
 
     </v-toolbar-items>
   </v-app-bar>
