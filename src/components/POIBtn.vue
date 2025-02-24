@@ -1,11 +1,8 @@
 <script setup>
-import { ref } from 'vue';
+/*import { ref } from 'vue';
 import { usePoiStore } from "@/stores/poi.js";
-import routingControl from "@/components/Map.vue";
-import routing from "@/components/Map.vue";
 
 const poiStore = usePoiStore();
-
 
 
 function geoQuery() {
@@ -25,12 +22,12 @@ function geoQuery() {
 function closeDialogAndEmptyPoi(isActive) {
   isActive.value = false;
 }
-
+*/
 
 </script>
 
 <template>
-  <v-dialog max-width="500" variant="elevated">
+  <!--<v-dialog max-width="500" variant="elevated">
     <template v-slot:activator="{ props: activate }">
       <v-btn @pointerdown="geoQuery()" v-bind="activate" elevation="1" class="colorButtonPOI">Los!</v-btn>
     </template>
@@ -52,12 +49,14 @@ function closeDialogAndEmptyPoi(isActive) {
       </v-card>
     </template>
   </v-dialog>
+  -->
 </template>
 
 <style scoped>
-
+/*
 .colorButtonPOI{
   background-color: #ff9900;
   font-size: 1.0rem;
 }
+*/
 </style>

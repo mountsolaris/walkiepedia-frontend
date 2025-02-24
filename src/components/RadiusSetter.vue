@@ -3,7 +3,7 @@ import { ref } from 'vue';
 
 import { usePoiStore } from "@/stores/poi.js";
 
-const radius = ref();
+const radius = ref(200);
 
 const poiStore = usePoiStore();
 
@@ -24,6 +24,7 @@ function geoQuery(radius) {
 
 function closeDialogAndEmptyPoi(isActive) {
   isActive.value = false;
+  poiStore.emptyPoi();
 }
 
 </script>
@@ -45,8 +46,9 @@ function closeDialogAndEmptyPoi(isActive) {
     <v-row justify="center">
       <v-dialog max-width="500" variant="elevated">
         <template v-slot:activator="{ props: activate }">
-          <v-btn @pointerdown="geoQuery(radius)" v-bind="activate" elevation="1" >Suche im Radius von {{ radius }} Metern</v-btn>
+          <v-btn @pointerdown="geoQuery(radius)" v-bind="activate" elevation="1" class="colorButtonPOI">Los!</v-btn>
         </template>
+
         <template v-slot:default="{ isActive }">
           <v-card>
             <v-img :src="poiStore.poi.imageUrl"></v-img>
@@ -70,4 +72,8 @@ function closeDialogAndEmptyPoi(isActive) {
 
 <style scoped>
 
+.colorButtonPOI{
+  background-color: #ff9900;
+  font-size: 1.0rem;
+}
 </style>

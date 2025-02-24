@@ -15,13 +15,8 @@ import RadiusSetter from "@/components/RadiusSetter.vue";
       </v-card>
     </v-row>
   </v-container>
-  <v-container>
-    <v-row justify="center">
-      <POIBtn/>
-    </v-row>
-
+  <v-container class="radiusSetter">
       <RadiusSetter></RadiusSetter>
-
   </v-container>
 
 </template>
@@ -32,6 +27,9 @@ import RadiusSetter from "@/components/RadiusSetter.vue";
   padding-top: 20px;
 }
 
+.radiusSetter{
+  margin-top: -80px;
+}
 .map{
   border-radius: 10px;
 }
