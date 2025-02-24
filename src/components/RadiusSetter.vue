@@ -24,7 +24,6 @@ function geoQuery(radius) {
 
 function closeDialogAndEmptyPoi(isActive) {
   isActive.value = false;
-  poiStore.emptyPoi();
 }
 
 </script>

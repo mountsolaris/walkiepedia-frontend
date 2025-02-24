@@ -23,12 +23,6 @@ export const usePoiStore = defineStore('poi', {
               console.error('Error fetching data:', error);
             });
         },
-        emptyPoi() {
-            this.poi.latitude = 0.0;
-            this.poi.longitude = 0.0;
-
-
-        }
 
     }
 })

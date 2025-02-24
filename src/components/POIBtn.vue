@@ -1,8 +1,11 @@
 <script setup>
 import { ref } from 'vue';
 import { usePoiStore } from "@/stores/poi.js";
+import routingControl from "@/components/Map.vue";
+import routing from "@/components/Map.vue";
 
 const poiStore = usePoiStore();
+
 
 
 function geoQuery() {
