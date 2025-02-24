@@ -60,9 +60,9 @@ function closeDialogAndEmptyPoi(isActive) {
             </v-card-item>
             <v-card-text>
               {{ poiStore.poi.body }}<br><br>
-              <strong v-if="poiStore.poi.title"><a target="_blank" :href="poiStore.poi.url">mehr lesen</a></strong>
+              <strong v-if="poiStore.poi.title"><a target="_blank" :href="poiStore.poi.url">Read More</a></strong>
             </v-card-text>
-            <v-btn display="block" @pointerdown="closeDialogAndEmptyPoi(isActive)">Schließen</v-btn>
+            <v-btn display="block" @pointerdown="closeDialogAndEmptyPoi(isActive)">Cancel</v-btn>
           </v-card>
         </template>
       </v-dialog>
