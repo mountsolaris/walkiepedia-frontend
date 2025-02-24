@@ -43,11 +43,11 @@ const editUser = () => {
       <v-form ref="form" @submit.prevent="editUser">
       <v-row justify="center">
             <v-card elevation="1">
-                <v-card-title>User mit ID {{ userId }} bearbeiten: </v-card-title>
+                <v-card-title>Edit User ID {{ userId }} </v-card-title>
                 <v-card-text>
                         <v-text-field hint="Name" v-model="username" /><br>
                         <v-text-field hint="E-Mail-Addresse" v-model="email"/>
-                        <v-btn type="submit" color="blue-lighten-2">Änderungen speichern</v-btn>
+                        <v-btn type="submit" color="blue-lighten-2">Save</v-btn>
                 </v-card-text>
               <p>{{store.updatedMessage}}</p>
             </v-card>

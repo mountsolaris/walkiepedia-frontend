@@ -32,7 +32,7 @@ function closeDialogAndEmptyPoi(isActive) {
 <template>
   <v-container max-width="600px">
     <v-row class="mt-16 mb-10" justify="center">
-      Wähle den Umkreis, in dem Du nach Points of Interest suchen willst:
+      Choose the radius of your Point of Interest
     </v-row>
     <v-row>
       <v-slider
@@ -46,7 +46,7 @@ function closeDialogAndEmptyPoi(isActive) {
     <v-row justify="center">
       <v-dialog max-width="500" variant="elevated">
         <template v-slot:activator="{ props: activate }">
-          <v-btn @pointerdown="geoQuery(radius)" v-bind="activate" elevation="1" class="colorButtonPOI">Los!</v-btn>
+          <v-btn @pointerdown="geoQuery(radius)" v-bind="activate" elevation="1" class="colorButtonPOI">Go!</v-btn>
         </template>
 
         <template v-slot:default="{ isActive }">
@@ -54,7 +54,7 @@ function closeDialogAndEmptyPoi(isActive) {
             <v-img :src="poiStore.poi.imageUrl"></v-img>
             <v-card-item>
               <v-card-title>
-                <v-text-field variant="underlined" loading v-if="!poiStore.poi.title">Bitte warten, Point of Interest wird geladen.</v-text-field>
+                <v-text-field variant="underlined" loading v-if="!poiStore.poi.title">Please wait, your Point of Interest is loading...</v-text-field>
                 {{ poiStore.poi.title }}
               </v-card-title>
             </v-card-item>

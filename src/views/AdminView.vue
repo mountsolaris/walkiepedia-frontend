@@ -29,7 +29,7 @@
       <v-row justify="center">
         <v-col cols="12" md="8" lg="6">
         <v-card elevation="0">
-          <h1>User-Verwaltung</h1>
+          <h1>Administration</h1>
           <v-responsive>
           <v-table class="custom-table">
             <thead>

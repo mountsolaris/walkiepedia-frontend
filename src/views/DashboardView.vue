@@ -16,16 +16,16 @@ import {VFileUpload} from 'vuetify/labs/VFileUpload';
         <POIBtn></POIBtn>
       </v-col>
       <v-col cols="12" md="4">
-        <v-textarea variant="solo" auto-grow label="Notizen" class="fieldheight"
+        <v-textarea variant="solo" auto-grow label="Notes" class="fieldheight"
                     placeholder="Das ist eine Textarea für Notizen des Users."></v-textarea>
-        <v-btn>Speichern</v-btn>
+        <v-btn>Save</v-btn>
       </v-col>
     </v-row>
   </v-container>
   <v-container>
     <v-row>
       <v-card elevation="1" class="v-col-12 v-col-md-6">
-        <h2>Meine besuchten Points of Interest</h2>
+        <h2>My visited Points of Interest</h2>
         <v-list activatable="activatable">
           <v-list-item>POI 1</v-list-item>
           <v-list-item>POI 2</v-list-item>
@@ -33,7 +33,7 @@ import {VFileUpload} from 'vuetify/labs/VFileUpload';
         </v-list>
       </v-card>
       <v-card elevation="1" class="v-col-12 v-col-md-6">
-        <h2>Fotos</h2>
+        <h2>Pictures</h2>
         <v-file-upload></v-file-upload>
       </v-card>
     </v-row>

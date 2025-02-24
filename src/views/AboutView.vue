@@ -7,24 +7,17 @@
       <v-row>
         <v-col class="v-col-12 v-col-md-6">
           <p>
-            Walkiepedia macht User:innen durch zufällig ausgewählte Wikipedia-Artikel
-            auf nahegelegene Points of Interest (POI) aufmerksam macht und vermittelt Wissen.
-
-            Ziel ist es, spielerisches Lernen zu fördern, Orte neu zu entdecken und verborgene Schätze jenseits der
-            bekannten Wege zu finden.
-            Der besondere Reiz liegt in der spontanen Erkundung: Da POI nur direkt vor Ort abrufbar sind, werden
-            Nutzer:innen motiviert, sich aktiv zu bewegen und mehr Zeit draußen zu verbringen.
+            Walkiepedia introduces users to nearby Points of Interest (POIs) through randomly selected Wikipedia articles and imparts knowledge.
+            The goal is to promote playful learning, rediscover places, and uncover hidden gems beyond the well-known paths.
+            The unique appeal lies in spontaneous exploration: Since POIs can only be accessed on-site, users are encouraged to move actively and spend more time outdoors.
           </p>
         </v-col>
         <v-col class="v-col-12 v-col-md-6">
           <p>
-            Durch die zufällige
-            Auswahl – Browsen nicht erlaubt! – bleibt jede Nutzung spannend, die Reduktion auf einen Artikel sorgt für
-            den spielerischen Touch.
-            Zusätzliche Social Features ermöglichen es registrierten Usern, besuchte Orte zu speichern und per Check-in
-            ein virtuelles „Ich war hier“ zu hinterlassen. So wird jeder Spaziergang zu einer kleinen Entdeckungsreise.
-
-            … und was weißt du über deine Nachbarschaft?
+            The random selection—no browsing allowed!—keeps each use exciting, while the focus on a single article adds a playful touch.
+            Additional social features allow registered users to save visited places and leave a virtual "I was here" check-in.
+            This turns every walk into a mini adventure.
+            ... And what do you know about your neighborhood?
           </p>
         </v-col>
       </v-row>

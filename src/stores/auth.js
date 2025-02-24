@@ -123,7 +123,7 @@ export const useAuthStore = defineStore('auth', {
             })
                 .then(result => result.json())
                 .then(data => {
-                    this.updatedMessage = "User erfolgreich geändert.";
+                    this.updatedMessage = "User is edited!";
                     console.log("Empfangene Daten:", data); // Debugging
                 })
                 .catch(error => {

@@ -38,7 +38,7 @@ import router from "@/router/index.js";
                 v-model="password"
                 type="password"
                 color="primary"
-                label="Passwort"
+                label="Password"
                 placeholder="Bitte Passwort eingeben"
                 variant="underlined"
             ></v-text-field>
