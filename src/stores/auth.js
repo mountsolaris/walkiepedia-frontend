@@ -38,18 +38,12 @@ export const useAuthStore = defineStore('auth', {
                 })
         },
         login(username, password) {
-            fetch("http://localhost:8080/api/auth/login", {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    username: username,
-                    password: password
-                })
+            axios.post("http://localhost:8080/api/auth/login", {
+                username: username,
+                password: password
             })
-                .then(result => result.json())
-                .then(data => {
+                .then(response => {
+                    const data = response.data;
                     console.log("Empfangene Daten:", data); // Debugging
 
                     if (data.jwt && data.role) {
@@ -62,19 +56,19 @@ export const useAuthStore = defineStore('auth', {
 
                         if (data.role === 'Administrator') {
                             console.log("Navigiere zu Admin...");
-                            console.log("Das ist in meinem Store " + this.user)
-                            router.push({name: 'admin'});
+                            console.log("Das ist in meinem Store " + this.user);
+                            router.push({ name: 'admin' });
                         } else {
                             console.log("Navigiere zu Dashboard...");
-                            router.push({name: 'dashboard'});
+                            router.push({ name: 'dashboard' });
                         }
                     } else {
                         console.log("Fehler: JWT oder Rolle fehlt in der Antwort");
                     }
                 })
                 .catch(error => {
-                    console.log(error)
-                })
+                    console.error("Login-Fehler:", error);
+                });
         },
         logout() {
             this.token = null;
@@ -83,52 +77,54 @@ export const useAuthStore = defineStore('auth', {
             localStorage.removeItem('role');
         },
         getAllUsers() {
-            fetch("http://localhost:8080/api/auth/allUsers")
-                .then(result => result.json())
-                .then(data => {
+            axios.get("http://localhost:8080/api/auth/allUsers")
+                .then(response => {
+                    const data = response.data;
                     console.log("Empfangene Daten:", data); // Debugging
-                    for (let users of data) {
-                        console.log(users)
-                        this.user.push(users)
+
+                    // Sicherstellen, dass `data` ein Array ist, bevor es in `this.user` gepusht wird
+                    if (Array.isArray(data)) {
+                        this.user.push(...data);
+                    } else {
+                        console.error("Fehler: Erwartetes Array, aber erhalten:", data);
                     }
                 })
                 .catch(error => {
-                    console.log(error)
-                })
+                    console.error("Fehler beim Abrufen der Benutzer:", error);
+                });
         },
         deleteUser(userId) {
-            console.log(userId)
-            fetch("http://localhost:8080/api/auth/deleteUser" + "/" + userId, {
-                method: 'DELETE'
-            })
-                .then(result => result.json())
-                .then(data => {
-                    const deletedUser = this.user.findIndex(user => user.userId === userId)
-                    this.user.splice(deletedUser,1)
-                                })
-                .catch(error => {
-                    console.log(error)
+            console.log(userId);
+
+            axios.delete(`http://localhost:8080/api/auth/deleteUser/${userId}`)
+                .then(response => {
+                    console.log("Benutzer erfolgreich gelöscht:", response.data);
+
+                    // Benutzer aus der Liste entfernen
+                    const deletedUserIndex = this.user.findIndex(user => user.userId === userId);
+                    if (deletedUserIndex !== -1) {
+                        this.user.splice(deletedUserIndex, 1);
+                    }
                 })
+                .catch(error => {
+                    console.error("Fehler beim Löschen des Benutzers:", error);
+                });
         },
-        editUser(id, updatedUser){
-            console.log(updatedUser)
-            fetch(`http://localhost:8080/api/auth/editUser/${id}`, {
-                method: 'PUT',
+        editUser(id, updatedUser) {
+            console.log(updatedUser);
+
+            axios.put(`http://localhost:8080/api/auth/editUser/${id}`, updatedUser, {
                 headers: {
                     'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(
-                  updatedUser
-                )
+                }
             })
-                .then(result => result.json())
-                .then(data => {
+                .then(response => {
                     this.updatedMessage = "User is edited!";
-                    console.log("Empfangene Daten:", data); // Debugging
+                    console.log("Empfangene Daten:", response.data); // Debugging
                 })
                 .catch(error => {
-                    console.log(error)
-                })
+                    console.error("Fehler beim Bearbeiten des Benutzers:", error);
+                });
         }
     }
 })
