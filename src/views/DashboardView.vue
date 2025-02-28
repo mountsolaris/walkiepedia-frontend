@@ -46,11 +46,13 @@ watch(
     () => {
       console.log("Watcher ausgelöst", poiStore.poi);
 
-      if (!map.value) return; // Stelle sicher, dass die Karte existiert
+      if (!map.value) return;
 
-      // POI-Marker für jeden geladenen POI setzen
       poiStore.poi.forEach((poi) => {
-        L.marker([poi.poi.latitude, poi.poi.longitude])
+        console.log(`Füge POI Marker hinzu: lat=${poi.poi.latitude}, lon=${poi.poi.longitude}`);
+        console.log(poiStore.poi.latitude)
+
+        L.marker([poiStore.poi.latitude, poiStore.poi.longitude])
             .addTo(map.value)
             .bindPopup(poi.poi.title)
             .openPopup();
@@ -58,10 +60,8 @@ watch(
     },
     { deep: true }
 );
-// Store for file
 const file = ref(null);
 
-// Trigger file input programmatically when button is clicked
 const triggerFileInput = () => {
   const fileInput = $refs.fileInput;
   fileInput?.$el.querySelector('input').click();
@@ -90,7 +90,7 @@ const triggerFileInput = () => {
               <v-list-item v-for="user in poiStore.poi">
                 <v-row>
                   <v-col>
-                    {{ user.poi.title }}
+                    {{ user.poi }}
                   </v-col>
                   <v-col cols="auto" class="text-right">
                     <v-btn color="orange-darken-3" @click="deleteUser(user.userId)">

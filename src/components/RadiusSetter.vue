@@ -45,7 +45,11 @@ function savePOI() {
         :min="0"
         :step="10"
         thumb-label="always"
-      ></v-slider>
+      >
+        <template v-slot:thumb-label="{ modelValue }">
+          {{ modelValue }}m
+        </template>
+      </v-slider>
     </v-row>
     <v-row justify="center">
       <v-dialog max-width="500" variant="elevated">
