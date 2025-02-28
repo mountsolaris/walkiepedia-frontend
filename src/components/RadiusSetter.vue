@@ -27,6 +27,10 @@ function closeDialogAndEmptyPoi(isActive) {
   poiStore.emptyPoi();
 }
 
+function savePOI() {
+  poiStore.savePoi();
+}
+
 </script>
 
 <template>
@@ -62,6 +66,7 @@ function closeDialogAndEmptyPoi(isActive) {
               {{ poiStore.poi.body }}<br><br>
               <strong v-if="poiStore.poi.title"><a target="_blank" :href="poiStore.poi.url">Read More</a></strong>
             </v-card-text>
+            <v-btn color="blue-lighten-2" class="saveButton" @click="savePOI" ><v-icon >mdi-book</v-icon></v-btn>
             <v-btn display="block" @pointerdown="closeDialogAndEmptyPoi(isActive)">Cancel</v-btn>
           </v-card>
         </template>
