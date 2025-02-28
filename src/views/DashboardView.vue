@@ -117,17 +117,17 @@ const triggerFileInput = () => {
         <h2>Gallery</h2>
         <v-carousel>
           <v-carousel-item
-              src="src/assets/img/Buergermeister.jpg"
+              src="https://www.sacher.com/de/wp-content/uploads/sites/2/2023/01/original-sacher-torte-3-scaled-e1675171233668.jpg"
               cover
           ></v-carousel-item>
 
           <v-carousel-item
-              src="src/assets/img/Museumsquartier.jpeg"
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Wien_-_Museumsquartier.JPG/2560px-Wien_-_Museumsquartier.JPG"
               cover
           ></v-carousel-item>
 
           <v-carousel-item
-              src="src/assets/img/Stephansdom.jpeg"
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Wien_-_Stephansdom_%281%29.JPG/1024px-Wien_-_Stephansdom_%281%29.JPG"
               cover
           ></v-carousel-item>
         </v-carousel>
