@@ -28,3 +28,7 @@ coverage
 *.sw?
 
 *.tsbuildinfo
+
+src/assets/img/Buergermeister.jpg
+src/assets/img/Museumsquartier.jpeg
+src/assets/img/Stephansdom.jpeg
