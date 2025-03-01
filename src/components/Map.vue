@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, watch } from "vue";
+import { onMounted, watch, ref } from "vue";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { usePoiStore } from "@/stores/poi.js";
@@ -8,10 +8,18 @@ import "leaflet-routing-machine";
 const poiStore = usePoiStore();
 const url = "https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png";
 
+const props = defineProps({
+  radius: {
+    type: Number,
+    required: true,
+  },
+})
+
 let map;
 let poiMarker;
 let routingControl = null;
-let userLocation = { latitude: null, longitude: null };
+let userLocation = ref({ latitude: null, longitude: null });
+let radiusCircle = null;
 
 const redIcon = L.icon({
   iconUrl: "src/assets/img/Standort.png",
@@ -19,6 +27,22 @@ const redIcon = L.icon({
   iconAnchor: [12, 41],
   popupAnchor: [1, -34],
 });
+
+function drawRadiusCircle(lat, lng) {
+  if (!map) return;
+
+  if (radiusCircle) {
+    map.removeLayer(radiusCircle);
+  }
+
+  radiusCircle = L.circle([lat, lng], {
+    color: "black",
+    fillColor: "#ff9900",
+    fillOpacity: 0.2,
+    radius: props.radius, // Dynamischer Radius
+    weight: 1
+  }).addTo(map);
+}
 
 onMounted(() => {
   console.log("🚀 Map wird initialisiert...");
@@ -31,11 +55,14 @@ onMounted(() => {
   if (navigator.geolocation) {
     navigator.geolocation.getCurrentPosition(
         (position) => {
-          userLocation.latitude = position.coords.latitude;
-          userLocation.longitude = position.coords.longitude;
-          console.log(`📍 Nutzerposition: lat=${userLocation.latitude}, lon=${userLocation.longitude}`);
-          map.setView([userLocation.latitude, userLocation.longitude], 15);
-          L.marker([userLocation.latitude, userLocation.longitude] ).addTo(map).openPopup();
+          userLocation.value.latitude = position.coords.latitude;
+          userLocation.value.longitude = position.coords.longitude;
+          console.log(`📍 Nutzerposition: lat=${userLocation.value.latitude}, lon=${userLocation.value.longitude}`);
+          map.setView([userLocation.value.latitude, userLocation.value.longitude], 15);
+
+          L.marker([userLocation.value.latitude, userLocation.value.longitude]).addTo(map).openPopup();
+
+          drawRadiusCircle(userLocation.value.latitude, userLocation.value.longitude);
         },
         (error) => {
           console.error("Fehler beim Abrufen der Position:", error.code, error.message);
@@ -45,7 +72,6 @@ onMounted(() => {
     console.error("Geolocation wird nicht unterstützt");
   }
 });
-
 
 function removeRouting() {
   if (routingControl) {
@@ -70,19 +96,28 @@ watch(
 
       map.setView([poiStore.poi.latitude, poiStore.poi.longitude], 15);
 
-      if (userLocation.latitude !== null && userLocation.longitude !== null) {
+      if (userLocation.value.latitude !== null && userLocation.value.longitude !== null) {
         removeRouting();
 
         routingControl = L.Routing.control({
           waypoints: [
-            L.latLng(userLocation.latitude, userLocation.longitude), // Startpunkt (aktuelle Position)
-            L.latLng(poiStore.poi.latitude, poiStore.poi.longitude) // Zielpunkt (POI)
+            L.latLng(userLocation.value.latitude, userLocation.value.longitude),
+            L.latLng(poiStore.poi.latitude, poiStore.poi.longitude),
           ],
-          routeWhileDragging: true
+          routeWhileDragging: true,
         }).addTo(map);
       }
     },
     { deep: true }
+);
+
+watch(
+    () => props.radius,
+    () => {
+      if (userLocation.value.latitude && userLocation.value.longitude) {
+        drawRadiusCircle(userLocation.value.latitude, userLocation.value.longitude);
+      }
+    }
 );
 </script>
 

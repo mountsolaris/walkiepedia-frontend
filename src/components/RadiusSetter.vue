@@ -2,11 +2,17 @@
 import { ref } from 'vue';
 
 import { usePoiStore } from "@/stores/poi.js";
+import {watch} from "vue";
+
+const emit = defineEmits(["update:modelValue"]);
 
 const radius = ref(200);
 
-const poiStore = usePoiStore();
+watch(radius,(newRadius) => {
+  emit("update:modelValue", newRadius);
+});
 
+const poiStore = usePoiStore();
 
 function geoQuery(radius) {
   navigator.geolocation.getCurrentPosition(
