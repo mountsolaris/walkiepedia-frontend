@@ -1,46 +1,61 @@
 <script setup>
-
-import {RouterLink} from "vue-router";
-import {computed, onMounted, ref} from "vue";
-import router from "@/router/index.js";
-import {useAuthStore} from "@/stores/auth.js";
+import { ref } from "vue";
+import { useAuthStore } from "@/stores/auth.js";
+import { useRouter } from "vue-router";
 import {storeToRefs} from "pinia";
 
-import { watchEffect } from 'vue';
-
 const store = useAuthStore();
+const router = useRouter();
+const drawer = ref(false);
 const { isLoggedIn, token } = storeToRefs(store);
-console.log(store.token);
 
 
-function logout() {
-  store.logout();
-  router.push("/");
-}
+const logout = () => {
+store.logout();
+router.push("/");
+};
 
 
 </script>
-
 <template>
   <v-app-bar elevation="1">
     <v-app-bar-title>
       <RouterLink to="/">
-        <img id="logo" src="../assets/img/Walkiepedia-Logo-Klein.png">
+        <img id="logo" src="../assets/img/Walkiepedia-Logo-Klein.png" />
       </RouterLink>
     </v-app-bar-title>
-    <v-toolbar-items>
-      <v-btn to="/login">Login</v-btn>
-      <v-btn to="/register">Registration</v-btn>
-      <v-btn to="/about">About Us</v-btn>
-      <v-btn to="/" @click="logout" v-if="isLoggedIn">Logout</v-btn>
 
-    </v-toolbar-items>
+    <v-spacer></v-spacer>
+
+    <v-app-bar-nav-icon @click="drawer = !drawer"></v-app-bar-nav-icon>
   </v-app-bar>
-</template>
 
+  <v-navigation-drawer
+      v-model="drawer"
+      temporary
+      right
+      class="custom-drawer"
+  >
+    <v-list class="menu-list">
+      <v-list-item @click="router.push('/')">Home</v-list-item>
+      <v-list-item @click="router.push('/login')">Login</v-list-item>
+      <v-list-item @click="router.push('/register')">Registration</v-list-item>
+      <v-list-item @click="router.push('/about')">About Us</v-list-item>
+      <v-list-item v-if="isLoggedIn" @click="router.push('/dashboard')">
+        Dashboard
+      </v-list-item>
+      <v-list-item v-if="isLoggedIn" @click="logout">Logout</v-list-item>
+    </v-list>
+  </v-navigation-drawer>
+</template>
 <style scoped>
 #logo {
   max-width: 60px;
   margin-top: 15px;
 }
+
+.custom-drawer {
+  position: absolute !important;
+}
+
 </style>
