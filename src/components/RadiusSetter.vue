@@ -37,6 +37,7 @@ function savePOI() {
   poiStore.savePoi();
 }
 
+const switchOn = ref(false);
 </script>
 
 <template>
@@ -76,6 +77,14 @@ function savePOI() {
               {{ poiStore.poi.body }}<br><br>
               <strong v-if="poiStore.poi.title"><a target="_blank" :href="poiStore.poi.url">Read More</a></strong>
             </v-card-text>
+            <v-switch
+                v-model="switchOn"
+                color="blue"
+                label="public"
+                value="orange"
+                hide-details
+                class="switchButton"
+            ></v-switch>
             <v-btn color="blue-lighten-2" class="saveButton" @click="savePOI" ><v-icon >mdi-book</v-icon></v-btn>
             <v-btn display="block" @pointerdown="closeDialogAndEmptyPoi(isActive)">Cancel</v-btn>
           </v-card>
@@ -90,5 +99,11 @@ function savePOI() {
 .colorButtonPOI{
   background-color: #ff9900;
   font-size: 1.0rem;
+}
+
+.switchButton{
+  display: flex;
+  justify-content: flex-end;
+  margin-right: 10px;
 }
 </style>
