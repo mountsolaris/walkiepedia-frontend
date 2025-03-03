@@ -22,7 +22,7 @@ function register() {
     store.register(username.value, email.value, password.value);
 
     router.push("/login");
-    
+
     username.value = "";
     email.value = "";
     password.value = "";
