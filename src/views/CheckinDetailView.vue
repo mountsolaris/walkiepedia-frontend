@@ -14,12 +14,13 @@ const poiId = computed(() => parseInt(route.params.poiId));
 </script>
 
 <template>
-Checkin-Detail-View für POI mit der ID {{ poiId }}
+
 
   <v-container>
     <v-row>
       <v-card>
         <v-card-title>
+          <em>Checkin-Detail-View für POI mit der ID {{ poiId }}</em><br><br>
           {{ checkInStore.getCheckinByPoiId(poiId).checkinPoi.poiTitle }}
         </v-card-title>
         <v-card-text>
@@ -27,12 +28,29 @@ Checkin-Detail-View für POI mit der ID {{ poiId }}
         </v-card-text>
       </v-card>
     </v-row>
+    <v-row>
+      <v-card class="v-col-12 v-col-md-6">
+        <v-textarea label="My notes on the Point of Interest">
+        {{ checkInStore.getCheckinByPoiId(poiId).note }}
+        </v-textarea>
+        <v-btn>Save</v-btn>
+      </v-card>
+      <v-card class="v-col-12 v-col-md-6">
+        Hier soll das Bild hin bzw. Bild-Upload-Möglichkeit<br>
+        Image ID:
+        {{ checkInStore.getCheckinByPoiId(poiId).imageId }}
+      </v-card>
+    </v-row>
+    <v-row>
+      <br>
+    <h3>Hilfsansicht - Gesamter Checkin:</h3>
+      {{ poiId }}
+      {{ checkInStore.getCheckinByPoiId(poiId) }}
+
+    </v-row>
   </v-container>
 
-  <div>
-    {{ poiId }}
-    {{ checkInStore.getCheckinByPoiId(poiId) }}
-  </div>
+
 
 
 
