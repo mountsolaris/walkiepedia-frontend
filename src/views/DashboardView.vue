@@ -5,18 +5,19 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet-routing-machine";
 import {usePictureStore} from "@/stores/picture.js";
+import {useCheckInStore} from "@/stores/checkIn.js";
 
 const pictureStore = usePictureStore();
 const poiStore = usePoiStore();
 const map = ref(null);
 const userLocation = ref({ latitude: null, longitude: null });
 const url = "https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png";
-
+const checkInStore = useCheckInStore();
 
 console.log(poiStore.poi);
 
 onMounted(() => {
-  poiStore.loadPoiUser();
+  checkInStore.loadPoiUser();
   mapLoader();
 
 });
@@ -108,7 +109,7 @@ function openUploadDialog(checkin){
         <h2>My visited Points of Interest</h2>
           <v-list activatable="activatable">
             <v-list>
-              <v-list-item v-for="(checkin, index) in poiStore.checkins" :key="index">
+              <v-list-item v-for="(checkin, index) in checkInStore.checkins" :key="index">
                 <v-row>
                   <v-col>
                     {{checkin.checkinPoi.poiTitle}}

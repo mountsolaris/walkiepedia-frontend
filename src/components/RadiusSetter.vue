@@ -3,6 +3,7 @@ import { ref } from 'vue';
 
 import { usePoiStore } from "@/stores/poi.js";
 import {watch} from "vue";
+import {useCheckInStore} from "@/stores/checkIn.js";
 
 const emit = defineEmits(["update:modelValue"]);
 
@@ -13,6 +14,7 @@ watch(radius,(newRadius) => {
 });
 
 const poiStore = usePoiStore();
+const checkInStore = useCheckInStore();
 
 function geoQuery(radius) {
   navigator.geolocation.getCurrentPosition(
@@ -34,7 +36,7 @@ function closeDialogAndEmptyPoi(isActive) {
 }
 
 function savePOI() {
-  poiStore.savePoi();
+  checkInStore.savePoi();
 }
 
 const switchOn = ref(false);
@@ -87,7 +89,7 @@ const switchOn = ref(false);
             ></v-switch>
             <v-btn color="blue-lighten-2" class="saveButton" @click="savePOI" ><v-icon >mdi-book</v-icon></v-btn>
             <v-btn display="block" @pointerdown="closeDialogAndEmptyPoi(isActive)">Cancel</v-btn>
-            <p>{{poiStore.updatedMessagePOI}}</p>
+            <p>{{checkInStore.updatedMessageCheckIn}}</p>
           </v-card>
         </template>
       </v-dialog>
