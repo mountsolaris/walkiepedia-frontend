@@ -1,6 +1,5 @@
 <script setup>
 import Map from "@/components/Map.vue";
-import POIBtn from "@/components/POIBtn.vue";
 import RadiusSetter from "@/components/RadiusSetter.vue";
 import {red} from "vuetify/util/colors";
 import {ref} from "vue";

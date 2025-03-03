@@ -10,15 +10,11 @@
     authStore.user = [];
     authStore.getAllUsers();
 
-    console.log("Das sind meine User in meinem Piniastore: " + authStore.user);
-
     function deleteUser(userId) {
-      console.log(userId);
       authStore.deleteUser(userId);
     }
 
     function editUser(userId) {
-      console.log(userId);
       router.push(`/users/${userId}`);
     }
 

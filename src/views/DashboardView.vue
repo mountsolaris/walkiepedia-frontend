@@ -4,16 +4,18 @@ import {onMounted, ref, watch} from "vue";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet-routing-machine";
+import {usePictureStore} from "@/stores/picture.js";
 
+const pictureStore = usePictureStore();
 const poiStore = usePoiStore();
 const map = ref(null);
 const userLocation = ref({ latitude: null, longitude: null });
 const url = "https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png";
 
 poiStore.loadPoiUser();
+console.log(poiStore.poi);
 
 onMounted(() => {
-  console.log("🚀 Map wird initialisiert...");
   map.value = L.map("map").setView([48.184606, 16.420382], 15);
 
   L.tileLayer(url, {
@@ -25,7 +27,6 @@ onMounted(() => {
         (position) => {
           userLocation.value.latitude = position.coords.latitude;
           userLocation.value.longitude = position.coords.longitude;
-          console.log(`📍 Nutzerposition: lat=${userLocation.value.latitude}, lon=${userLocation.value.longitude}`);
           map.value.setView([userLocation.value.latitude, userLocation.value.longitude], 15);
           L.marker([userLocation.value.latitude, userLocation.value.longitude])
               .addTo(map.value)
@@ -41,17 +42,12 @@ onMounted(() => {
   }
 });
 
-watch(
+/*watch(
     () => poiStore.poi,
     () => {
-      console.log("Watcher ausgelöst", poiStore.poi);
-
       if (!map.value) return;
 
       poiStore.poi.forEach((poi) => {
-        console.log(`Füge POI Marker hinzu: lat=${poi.poi.latitude}, lon=${poi.poi.longitude}`);
-        console.log(poiStore.poi.latitude)
-
         L.marker([poiStore.poi.latitude, poiStore.poi.longitude])
             .addTo(map.value)
             .bindPopup(poi.poi.title)
@@ -60,16 +56,29 @@ watch(
     },
     { deep: true }
 );
-const file = ref(null);
 
-const triggerFileInput = () => {
-  const fileInput = $refs.fileInput;
-  fileInput?.$el.querySelector('input').click();
-};
+ */
+
+
+function onFileChanged(event) {
+  file.value = event.target.files[0];
+}
+
+const file = ref(null);
+const fileInput = ref(null);
+const dialogVisible = ref(false);
+
+function submitFileInput(){
+  const formData = new FormData();
+  formData.append("file", file.value);
+
+  const endpoint = "http://localhost:8080/api/upload";
+  pictureStore.uploadPicture(endpoint, formData);
+}
+
 </script>
 
 <template>
-  <!--Test-->
   <v-container>
     <v-row class="title">
       <h1>Dashboard</h1>
@@ -87,7 +96,7 @@ const triggerFileInput = () => {
         <h2>My visited Points of Interest</h2>
           <v-list activatable="activatable">
             <v-list>
-              <v-list-item v-for="user in poiStore.poi">
+              <v-list-item v-for="(user, index) in poiStore.poi" :key="index">
                 <v-row>
                   <v-col>
                     {{ user.poi }}
@@ -96,16 +105,9 @@ const triggerFileInput = () => {
                     <v-btn color="orange-darken-3" @click="deleteUser(user.userId)">
                       <v-icon>mdi-delete</v-icon>
                     </v-btn>
-                    <v-btn color="primary" @click="triggerFileInput" class="ml-1">
+                    <v-btn color="primary"  @click="dialogVisible = true" class="ml-1">
                       <v-icon>mdi-camera</v-icon>
                     </v-btn>
-                    <v-file-input
-                        ref="fileInput"
-                        v-model="file"
-                        class="d-none"
-                        accept="image/*"
-                        label="Choose an image"
-                    />
                   </v-col>
                 </v-row>
               </v-list-item>
@@ -120,12 +122,10 @@ const triggerFileInput = () => {
               src="https://www.sacher.com/de/wp-content/uploads/sites/2/2023/01/original-sacher-torte-3-scaled-e1675171233668.jpg"
               cover
           ></v-carousel-item>
-
           <v-carousel-item
               src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Wien_-_Museumsquartier.JPG/2560px-Wien_-_Museumsquartier.JPG"
               cover
           ></v-carousel-item>
-
           <v-carousel-item
               src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Wien_-_Stephansdom_%281%29.JPG/1024px-Wien_-_Stephansdom_%281%29.JPG"
               cover
@@ -135,15 +135,30 @@ const triggerFileInput = () => {
     </v-row>
 
   </v-container>
+  <v-dialog v-model="dialogVisible" max-width="500px">
+    <v-card>
+      <v-card-title>
+        <span class="headline">Upload a Picture</span>
+      </v-card-title>
+      <v-card-text>
+        <input
+            type="file"
+            ref="fileInput"
+            @change="onFileChanged($event)"
+            accept="image/*"
+            capture
+        />
+      </v-card-text>
+      <v-card-actions>
+        <v-btn text @click="dialogVisible = false">Cancel</v-btn>
+        <v-btn color="primary" @click="submitFileInput">Submit</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
 </template>
 
 
 <style scoped>
-
-
-.fieldheight {
-  height: 90%;
-}
 
 .title h1{
   display: flex;

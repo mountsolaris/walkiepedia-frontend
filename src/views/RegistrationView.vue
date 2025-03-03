@@ -12,13 +12,11 @@ const password = ref("");
 
 function register() {
   form.value.validate().then(result => {
-    console.log(result)
     if (!result.valid) {
       alert("Please enter valid inputs.");
       return;
     }
 
-    console.log("geklickt");
     store.register(username.value, email.value, password.value);
 
     router.push("/login");

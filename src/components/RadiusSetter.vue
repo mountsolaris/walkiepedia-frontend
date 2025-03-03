@@ -87,6 +87,7 @@ const switchOn = ref(false);
             ></v-switch>
             <v-btn color="blue-lighten-2" class="saveButton" @click="savePOI" ><v-icon >mdi-book</v-icon></v-btn>
             <v-btn display="block" @pointerdown="closeDialogAndEmptyPoi(isActive)">Cancel</v-btn>
+            <p>{{poiStore.updatedMessagePOI}}</p>
           </v-card>
         </template>
       </v-dialog>
