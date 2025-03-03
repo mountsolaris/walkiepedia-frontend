@@ -36,7 +36,7 @@ function closeDialogAndEmptyPoi(isActive) {
 }
 
 function savePOI() {
-  checkInStore.savePoi();
+  checkInStore.checkinAtPoi();
 }
 
 const switchOn = ref(false);

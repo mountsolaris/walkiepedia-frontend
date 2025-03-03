@@ -2,13 +2,15 @@ import api from "@/services/api.js";
 import { defineStore } from 'pinia';
 import {usePoiStore} from "@/stores/poi.js";
 
+
+
 export const useCheckInStore = defineStore('checkIn', {
   state:() =>({
-    checkIns: [],
+    checkins: [],
     updatedMessageCheckIn: ""
   }),
     actions:{
-        savePoi() {
+        checkinAtPoi() {
             const poiStore = usePoiStore(); // Move it here
             console.log('Saving:', poiStore.poi);
             api.post('/api/checkin', {
@@ -27,7 +29,7 @@ export const useCheckInStore = defineStore('checkIn', {
                     console.error('Error saving data:', error);
                 });
         },
-        loadPoiUser(){
+        getCheckinsByUser(){
             api.get('/api/checkin/user')
                 .then(result => {
                     this.checkins = result.data;
@@ -35,7 +37,11 @@ export const useCheckInStore = defineStore('checkIn', {
                 .catch(error => {
                     console.error('Error fetching data:', error);
                 });
+        },
+        getCheckinByPoiId(poiId){
+            return this.checkins.find(checkin => checkin.checkinPoi.poiId === poiId);
         }
+
     }
 })
 

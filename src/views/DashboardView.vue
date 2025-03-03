@@ -17,7 +17,7 @@ const checkInStore = useCheckInStore();
 console.log(poiStore.poi);
 
 onMounted(() => {
-  checkInStore.loadPoiUser();
+  checkInStore.getCheckinsByUser();
   mapLoader();
 
 });
@@ -99,7 +99,7 @@ function openUploadDialog(checkin){
     <v-row justify="center">
       <v-col cols="12" md="8">
         <div id="map" class="mapstyle"></div>
-        <POIBtn></POIBtn>
+
       </v-col>
     </v-row>
   </v-container>
@@ -107,9 +107,18 @@ function openUploadDialog(checkin){
     <v-row>
       <v-card elevation="1" class="v-col-12 v-col-md-6" id="POIDashboard">
         <h2>My visited Points of Interest</h2>
+
+          <table>
+            <tr v-for="checkin in checkInStore.checkins">
+              <td>{{ checkin.checkinPoi.poiTitle}}</td>
+              <td><RouterLink :to="'/user/' + checkin.checkinPoi.poiId">Details</RouterLink></td>
+            </tr>
+          </table>
+
+        <!-- AB HIER DER URSPRÜNGLICHE CODE: -->
           <v-list activatable="activatable">
             <v-list>
-              <v-list-item v-for="(checkin, index) in checkInStore.checkins" :key="index">
+              <v-list-item v-for="checkin in checkInStore.checkins"> <!-- ALT: v-for="(checkin, index) in checkInStore.checkins" :key="index"> -->
                 <v-row>
                   <v-col>
                     {{checkin.checkinPoi.poiTitle}}
