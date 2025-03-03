@@ -12,10 +12,16 @@ const map = ref(null);
 const userLocation = ref({ latitude: null, longitude: null });
 const url = "https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png";
 
-poiStore.loadPoiUser();
+
 console.log(poiStore.poi);
 
 onMounted(() => {
+  poiStore.loadPoiUser();
+  mapLoader();
+
+});
+
+function mapLoader(){
   map.value = L.map("map").setView([48.184606, 16.420382], 15);
 
   L.tileLayer(url, {
@@ -40,7 +46,7 @@ onMounted(() => {
   } else {
     console.error("Geolocation wird nicht unterstützt");
   }
-});
+}
 
 /*watch(
     () => poiStore.poi,
@@ -67,13 +73,19 @@ function onFileChanged(event) {
 const file = ref(null);
 const fileInput = ref(null);
 const dialogVisible = ref(false);
+const checkinToEdit = ref();
 
 function submitFileInput(){
   const formData = new FormData();
   formData.append("file", file.value);
 
-  const endpoint = "http://localhost:8080/api/upload";
-  pictureStore.uploadPicture(endpoint, formData);
+  pictureStore.uploadPicture(formData, checkinToEdit.value.checkinPoi.poiId);
+}
+
+function openUploadDialog(checkin){
+  checkinToEdit.value = checkin;
+  console.log(checkinToEdit.value)
+  dialogVisible.value = true;
 }
 
 </script>
@@ -96,16 +108,16 @@ function submitFileInput(){
         <h2>My visited Points of Interest</h2>
           <v-list activatable="activatable">
             <v-list>
-              <v-list-item v-for="(user, index) in poiStore.poi" :key="index">
+              <v-list-item v-for="(checkin, index) in poiStore.checkins" :key="index">
                 <v-row>
                   <v-col>
-                    {{ user.poi }}
+                    {{checkin.checkinPoi.poiTitle}}
                   </v-col>
                   <v-col cols="auto" class="text-right">
-                    <v-btn color="orange-darken-3" @click="deleteUser(user.userId)">
+                    <v-btn color="orange-darken-3" @click="deleteCheckin(checkin)">
                       <v-icon>mdi-delete</v-icon>
                     </v-btn>
-                    <v-btn color="primary"  @click="dialogVisible = true" class="ml-1">
+                    <v-btn color="primary"  @click="openUploadDialog(checkin)" class="ml-1">
                       <v-icon>mdi-camera</v-icon>
                     </v-btn>
                   </v-col>

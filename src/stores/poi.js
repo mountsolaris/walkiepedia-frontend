@@ -6,7 +6,8 @@ import api from '@/services/api.js';
 
 export const usePoiStore = defineStore('poi', {
     state: () => ({
-        poi: [],
+        poi: {},
+        checkins: [],
         updatedMessagePOI: ""
     }),
     actions: {
@@ -46,7 +47,7 @@ export const usePoiStore = defineStore('poi', {
         loadPoiUser(){
             api.get('/api/checkin/user')
                 .then(result => {
-                    this.poi = result.data;
+                    this.checkins = result.data;
                 })
                 .catch(error => {
                     console.error('Error fetching data:', error);
