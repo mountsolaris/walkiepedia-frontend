@@ -2,6 +2,7 @@
 import { useRoute } from "vue-router";
 import {computed} from "vue";
 import { useCheckInStore } from "@/stores/checkIn.js";
+import { VFileUpload } from 'vuetify/labs/VFileUpload';
 
 
 const route = useRoute();
@@ -25,8 +26,9 @@ const poiId = computed(() => parseInt(route.params.poiId));
           {{ checkInStore.getCheckinByPoiId(poiId).checkinPoi.poiBody }}
         </v-card-text>
       </v-card>
-      <v-card class="v-col-12 v-col-md-4">
-        <v-img :src="checkInStore.getCheckinByPoiId(poiId).checkinPoi.poiImageUrl"></v-img>
+      <!-- Nachfolgende Card wird nur angezeigt, wenn poiImageUrl nicht 0: -->
+      <v-card class="v-col-12 v-col-md-4" v-if="checkInStore.getCheckinByPoiId(poiId).checkinPoi.poiImageUrl">
+        <v-img max-height="250" :src="checkInStore.getCheckinByPoiId(poiId).checkinPoi.poiImageUrl"></v-img>
       </v-card>
     </v-row>
     <v-row>
@@ -38,8 +40,8 @@ const poiId = computed(() => parseInt(route.params.poiId));
       </v-card>
       <v-card class="v-col-12 v-col-md-6">
         Hier soll das Bild hin bzw. Bild-Upload-Möglichkeit<br>
-        Image ID:
-        {{ checkInStore.getCheckinByPoiId(poiId).imageId }}
+        Image ID: {{ checkInStore.getCheckinByPoiId(poiId).imageId }}
+        <v-file-input label="Upload image" clearable icon="mdi-cursor-pointer"></v-file-input>
       </v-card>
     </v-row>
     <v-row>

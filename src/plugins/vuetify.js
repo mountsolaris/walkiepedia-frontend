@@ -7,7 +7,8 @@ export const vuetify = createVuetify({
         themes: {
             light: {
                 colors: {
-
+                    primary: '#ff9900',
+                    secondary: '#64b5f6'
                 }
             }
         }

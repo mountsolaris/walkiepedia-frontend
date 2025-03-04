@@ -4,6 +4,7 @@ import axios from 'axios';
 import api from '@/services/api.js';
 
 
+
 export const usePoiStore = defineStore('poi', {
     state: () => ({
         poi: {},
@@ -23,7 +24,9 @@ export const usePoiStore = defineStore('poi', {
                 .catch(error => {
                     console.error('Error fetching data:', error);
                 });
-        }
+        },
+
+
     }
 })
 

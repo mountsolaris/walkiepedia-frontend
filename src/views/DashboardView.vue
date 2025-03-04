@@ -105,7 +105,7 @@ function openUploadDialog(checkin){
   </v-container>
   <v-container>
     <v-row>
-      <v-card elevation="1" class="v-col-12 v-col-md-6" id="POIDashboard">
+      <v-card elevation="1" class="v-col-12 v-col-md-6" id="POIDashboard" rounded="lg">
         <h2>My visited Points of Interest</h2>
         <!-- TEST - zu löschen:
           <table>
@@ -115,7 +115,7 @@ function openUploadDialog(checkin){
             </tr>
           </table>
         -->
-        
+
           <v-list activatable="activatable">
             <v-list>
               <v-list-item v-for="checkin in checkInStore.checkins"> <!-- ALT: v-for="(checkin, index) in checkInStore.checkins" :key="index"> -->
@@ -124,10 +124,10 @@ function openUploadDialog(checkin){
                     <RouterLink :to="'/checkin/' + checkin.checkinPoi.poiId">{{checkin.checkinPoi.poiTitle}}</RouterLink>
                   </v-col>
                   <v-col cols="auto" class="text-right">
-                    <v-btn color="orange-darken-3" @click="deleteCheckin(checkin)">
+                    <v-btn color="primary" @click="deleteCheckin(checkin)">
                       <v-icon>mdi-delete</v-icon>
                     </v-btn>
-                    <v-btn color="primary"  @click="openUploadDialog(checkin)" class="ml-1">
+                    <v-btn color="secondary"  @click="openUploadDialog(checkin)" class="ml-1">
                       <v-icon>mdi-camera</v-icon>
                     </v-btn>
                   </v-col>
@@ -137,7 +137,7 @@ function openUploadDialog(checkin){
 
           </v-list>
       </v-card>
-      <v-card elevation="1" class="v-col-12 v-col-md-6">
+      <v-card elevation="1" class="v-col-12 v-col-md-6" rounded="lg">
         <h2>Gallery</h2>
         <v-carousel>
           <v-carousel-item
