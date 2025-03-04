@@ -14,12 +14,10 @@ const poiId = computed(() => parseInt(route.params.poiId));
 </script>
 
 <template>
-
-
   <v-container>
-    <v-row>
+    <v-row class="mt-3">
       <v-card class="v-col-12 v-col-md-8">
-        <v-card-title>
+        <v-card-title> Detailansicht zu
           {{ checkInStore.getCheckinByPoiId(poiId).checkinPoi.poiTitle }}
         </v-card-title>
         <v-card-text>
@@ -31,7 +29,7 @@ const poiId = computed(() => parseInt(route.params.poiId));
         <v-img max-height="250" :src="checkInStore.getCheckinByPoiId(poiId).checkinPoi.poiImageUrl"></v-img>
       </v-card>
     </v-row>
-    <v-row>
+    <v-row class="pt-3">
       <v-card class="v-col-12 v-col-md-6">
         <v-textarea label="My notes on the Point of Interest">
         {{ checkInStore.getCheckinByPoiId(poiId).note }}
@@ -44,10 +42,8 @@ const poiId = computed(() => parseInt(route.params.poiId));
         <v-file-input label="Upload image" clearable icon="mdi-cursor-pointer"></v-file-input>
       </v-card>
     </v-row>
-    <v-row>
-      <v-card class="mt-5 v-col-12" elevation="0">
-      <v-btn block to="/dashboard">Return to Dashboard</v-btn>
-      </v-card>
+    <v-row justify="center">
+      <v-btn class="mt-7" to="/dashboard" color="secondary">Return to Dashboard</v-btn>
     </v-row>
     <v-row>
       <br>
@@ -62,5 +58,6 @@ const poiId = computed(() => parseInt(route.params.poiId));
 </template>
 
 <style scoped>
+
 
 </style>

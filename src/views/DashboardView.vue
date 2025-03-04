@@ -124,7 +124,8 @@ function openUploadDialog(checkin){
                     <RouterLink :to="'/checkin/' + checkin.checkinPoi.poiId">{{checkin.checkinPoi.poiTitle}}</RouterLink>
                   </v-col>
                   <v-col cols="auto" class="text-right">
-                    <v-btn color="primary" @click="deleteCheckin(checkin)">
+                    {{ checkin.checkinPoi.poiId }}
+                    <v-btn color="primary" @click="poiStore.deleteCheckin(checkin.checkinPoi.poiId)">
                       <v-icon>mdi-delete</v-icon>
                     </v-btn>
                     <v-btn color="secondary"  @click="openUploadDialog(checkin)" class="ml-1">

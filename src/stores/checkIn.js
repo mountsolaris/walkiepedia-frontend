@@ -40,8 +40,35 @@ export const useCheckInStore = defineStore('checkIn', {
         },
         getCheckinByPoiId(poiId){
             return this.checkins.find(checkin => checkin.checkinPoi.poiId === poiId);
+        },
+        deleteCheckin(poiId) {
+            api.delete('/api/checkin/' + `${poiId}`)
+                .then(result => {
+                    console.log(result);
+                    //Checkins neu laden oder checkin aus Array löschen.
+                })
+                .catch(error => {
+                    console.error('Error deleting checkin:', error);
+                })
         }
 
     }
 })
 
+
+/*
+loadPoi(lat, lon, radius = 200) {
+            axios.get('/api/random', {
+                params: {
+                    lat: lat,
+                    lon: lon,
+                    radius: radius
+                }
+            })
+                .then(result => {
+                    this.poi = result.data;
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                });
+ */
