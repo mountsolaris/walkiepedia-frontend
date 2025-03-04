@@ -10,7 +10,6 @@ const checkInStore = useCheckInStore();
 
 const poiId = computed(() => parseInt(route.params.poiId));
 
-
 </script>
 
 <template>
@@ -18,14 +17,16 @@ const poiId = computed(() => parseInt(route.params.poiId));
 
   <v-container>
     <v-row>
-      <v-card>
+      <v-card class="v-col-12 v-col-md-8">
         <v-card-title>
-          <em>Checkin-Detail-View für POI mit der ID {{ poiId }}</em><br><br>
           {{ checkInStore.getCheckinByPoiId(poiId).checkinPoi.poiTitle }}
         </v-card-title>
         <v-card-text>
           {{ checkInStore.getCheckinByPoiId(poiId).checkinPoi.poiBody }}
         </v-card-text>
+      </v-card>
+      <v-card class="v-col-12 v-col-md-4">
+        <v-img :src="checkInStore.getCheckinByPoiId(poiId).checkinPoi.poiImageUrl"></v-img>
       </v-card>
     </v-row>
     <v-row>

@@ -52,7 +52,7 @@ const router = createRouter({
       component: () => import('../views/AdminUserDetailsView.vue'),
         },
     {
-      path: '/user/:poiId',
+      path: '/checkin/:poiId',
       component: () => import('../views/CheckinDetailView.vue'),
 
     }
