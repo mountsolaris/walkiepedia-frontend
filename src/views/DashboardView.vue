@@ -49,12 +49,13 @@ function mapLoader(){
   }
 }
 
-/*watch(
+watch(
     () => poiStore.poi,
     () => {
       if (!map.value) return;
 
       poiStore.poi.forEach((poi) => {
+        console.log(poiStore.poi)
         L.marker([poiStore.poi.latitude, poiStore.poi.longitude])
             .addTo(map.value)
             .bindPopup(poi.poi.title)
@@ -64,7 +65,7 @@ function mapLoader(){
     { deep: true }
 );
 
- */
+
 
 
 function onFileChanged(event) {
