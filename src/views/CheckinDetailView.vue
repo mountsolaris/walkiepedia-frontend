@@ -2,6 +2,7 @@
 import { useRoute } from "vue-router";
 import {computed} from "vue";
 import { useCheckInStore } from "@/stores/checkIn.js";
+import { usePictureStore } from "@/stores/picture.js";
 import { VFileUpload } from 'vuetify/labs/VFileUpload';
 
 
@@ -15,9 +16,12 @@ const poiId = computed(() => parseInt(route.params.poiId));
 
 <template>
   <v-container>
+    <v-row justify="center">
+      <h1>I WAS HERE</h1>
+    </v-row>
     <v-row class="mt-3">
       <v-card class="v-col-12 v-col-md-8">
-        <v-card-title> Detailansicht zu
+        <v-card-title>
           {{ checkInStore.getCheckinByPoiId(poiId).checkinPoi.poiTitle }}
         </v-card-title>
         <v-card-text>
@@ -41,6 +45,9 @@ const poiId = computed(() => parseInt(route.params.poiId));
         Image ID: {{ checkInStore.getCheckinByPoiId(poiId).imageId }}
         <v-file-input label="Upload image" clearable icon="mdi-cursor-pointer"></v-file-input>
       </v-card>
+    </v-row>
+    <v-row justify="center">
+      <v-btn class="mt-7" to="/dashboard" color="primary" @click="checkInStore.deleteCheckin(poiId)">Delete from checklog</v-btn>
     </v-row>
     <v-row justify="center">
       <v-btn class="mt-7" to="/dashboard" color="secondary">Return to Dashboard</v-btn>

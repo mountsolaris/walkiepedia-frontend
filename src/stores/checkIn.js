@@ -42,16 +42,11 @@ export const useCheckInStore = defineStore('checkIn', {
             return this.checkins.find(checkin => checkin.checkinPoi.poiId === poiId);
         },
         deleteCheckin(poiId) {
-            api.delete('/api/checkin/' + `${poiId}`)
-                .then(result => {
-                    console.log(result);
-                    //Checkins neu laden oder checkin aus Array löschen.
-                })
-                .catch(error => {
-                    console.error('Error deleting checkin:', error);
-                })
+            api.delete('/api/checkin' + "/" + poiId)//'/api/checkin/' + `${poiId}`
+                .then(result => console.log(result))
+                .catch(error => console.log(error))
+            this.getCheckinsByUser();
         }
-
     }
 })
 
