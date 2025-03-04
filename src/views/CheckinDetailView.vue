@@ -43,16 +43,18 @@ const poiId = computed(() => parseInt(route.params.poiId));
       </v-card>
     </v-row>
     <v-row>
+      <v-card class="mt-5 v-col-12" elevation="0">
+      <v-btn block to="/dashboard">Return to Dashboard</v-btn>
+      </v-card>
+    </v-row>
+    <v-row>
       <br>
-    <h3>Hilfsansicht - Gesamter Checkin:</h3>
+      <h3>Hilfsansicht - ZU LÖSCHEN -Gesamter Checkin:</h3>
       {{ poiId }}
       {{ checkInStore.getCheckinByPoiId(poiId) }}
 
     </v-row>
   </v-container>
-
-
-
 
 
 </template>
