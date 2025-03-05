@@ -6,9 +6,8 @@ import {usePoiStore} from "@/stores/poi.js";
 
 export const useCheckInStore = defineStore('checkIn', {
   state:() =>({
-      checkins: [],
-      checkinNote: '', //für saveNote-Action - User kann eigene Notiz zum Checkin erstellen
-      updatedMessageCheckIn: ""
+    checkins: [],
+    updatedMessageCheckIn: ""
   }),
     actions:{
         checkinAtPoi() {
@@ -30,7 +29,14 @@ export const useCheckInStore = defineStore('checkIn', {
                     console.error('Error saving data:', error);
                 });
         },
-        getCheckinsByUser(){
+        saveNote(poiId, checkinNote) {
+            api.patch(`/api/checkin/${poiId}`, {
+                checkinNote: checkinNote
+            })
+                .then(result => console.log(result))
+                .catch(error => console.log(error))
+            },
+            getCheckinsByUser(){
             api.get('/api/checkin/user')
                 .then(result => {
                     this.checkins = result.data;
@@ -43,17 +49,13 @@ export const useCheckInStore = defineStore('checkIn', {
             return this.checkins.find(checkin => checkin.checkinPoi.poiId === poiId);
         },
         deleteCheckin(poiId) {
-            api.delete('/api/checkin' + "/" + poiId)//'/api/checkin/' + `${poiId}`
-                .then(result => console.log(result))
-                .catch(error => console.log(error))
-            this.getCheckinsByUser();
-        },
-        saveNote(poiId, checkinNote) {
-            api.patch(`/api/checkin/${poiId}`, {
-                checkinNote: checkinNote
-            })
-                .then(result => console.log(result))
-                .catch(error => console.log(error))
+            api.delete(`/api/checkin/${poiId}`)
+                .then(result => {
+                    this.checkins = this.checkins.filter(item => item.checkinPoi.poiId !== poiId);
+                })
+                .catch(error => {
+                    console.error('Error deleting checkin:', error);
+                })
         }
 
     }

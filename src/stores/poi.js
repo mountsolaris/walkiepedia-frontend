@@ -7,7 +7,7 @@ import api from '@/services/api.js';
 
 export const usePoiStore = defineStore('poi', {
     state: () => ({
-        poi: [],
+        poi: {},
     }),
     actions: {
         loadPoi(lat, lon, radius = 200) {
@@ -26,7 +26,9 @@ export const usePoiStore = defineStore('poi', {
                     console.error('Error fetching data:', error);
                 });
         },
-
+        emptyPoi() {
+            this.poi = {};
+        }
 
     }
 })

@@ -14,10 +14,10 @@ const pictureStore = usePictureStore();
 const poiId = computed(() => parseInt(route.params.poiId));
 
 //Speichern der Notiz:
-const note = ref('');
+const newNote = ref('');
 
 const saveNote = (poiId) => {
-  const checkinNote = note.value;
+  const checkinNote = newNote.value;
   checkInStore.saveNote(poiId, checkinNote)
 }
 
@@ -60,7 +60,7 @@ function submitFileInput(){
     </v-row>
     <v-row class="pt-3">
       <v-card class="v-col-12 v-col-md-6">
-        <v-textarea label="My notes on the Point of Interest" v-model="note"></v-textarea>
+        <v-textarea label="My notes on the Point of Interest" v-model="newNote"></v-textarea>
         <v-btn @click="saveNote(poiId)">Save</v-btn>
       </v-card>
       <v-card class="v-col-12 v-col-md-6">
