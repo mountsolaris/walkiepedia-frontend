@@ -6,7 +6,7 @@ import {usePoiStore} from "@/stores/poi.js";
 
 export const useCheckInStore = defineStore('checkIn', {
   state:() =>({
-    checkIns: [],
+    checkins: [],
     updatedMessageCheckIn: ""
   }),
     actions:{
@@ -17,7 +17,7 @@ export const useCheckInStore = defineStore('checkIn', {
                     latitude: poiStore.poi.latitude,
                     longitude: poiStore.poi.longitude,
                     note: "Checked in at " + poiStore.poi.title,
-                    visible: true
+                    visible: true,
                 },
             )
                 .then(result => {
