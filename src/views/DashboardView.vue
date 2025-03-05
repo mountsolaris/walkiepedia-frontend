@@ -23,6 +23,11 @@ onMounted(() => {
 });
 
 function mapLoader(){
+
+  if (map.value){
+    map.value.remove();
+    map.value = null;
+  }
   map.value = L.map("map").setView([48.184606, 16.420382], 15);
 
   L.tileLayer(url, {
@@ -47,6 +52,13 @@ function mapLoader(){
   } else {
     console.error("Geolocation wird nicht unterstützt");
   }
+  checkInStore.checkins.forEach((checkin) => {
+    if (checkin.checkinPoi) {
+      L.marker([checkin.checkinPoi.latitude, checkin.checkinPoi.longitude])
+          .addTo(map.value)
+          .bindPopup(checkin.checkinPoi.poiTitle);
+    }
+  });
 }
 
 watch(
@@ -64,6 +76,7 @@ watch(
     },
     { deep: true }
 );
+
 
 
 
@@ -88,6 +101,11 @@ function openUploadDialog(checkin){
   checkinToEdit.value = checkin;
   console.log(checkinToEdit.value)
   dialogVisible.value = true;
+}
+
+function handleDelete(id){
+  checkInStore.deleteCheckin(id)
+  window.location.reload();
 }
 
 </script>
@@ -126,7 +144,7 @@ function openUploadDialog(checkin){
                   </v-col>
                   <v-col cols="auto" class="text-right">
                     {{ checkin.checkinPoi.poiId }}
-                    <v-btn color="primary" @click="checkInStore.deleteCheckin(checkin.checkinPoi.poiId)">
+                    <v-btn color="primary" @click="handleDelete(checkin.checkinPoi.poiId)">
                       <v-icon>mdi-delete</v-icon>
                     </v-btn>
                     <v-btn color="secondary"  @click="openUploadDialog(checkin)" class="ml-1">
