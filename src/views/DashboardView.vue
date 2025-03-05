@@ -50,15 +50,15 @@ function mapLoader(){
 }
 
 watch(
-    () => poiStore.poi,
+    () => checkInStore.checkins,
     () => {
       if (!map.value) return;
 
-      poiStore.poi.forEach((poi) => {
-        console.log(poiStore.poi)
-        L.marker([poiStore.poi.latitude, poiStore.poi.longitude])
+      checkInStore.checkins.forEach((checkin) => {
+        console.log(checkInStore.checkins)
+        L.marker([checkin.checkinPoi.latitude, checkin.checkinPoi.longitude])
             .addTo(map.value)
-            .bindPopup(poi.poi.title)
+            .bindPopup(checkin.checkinPoi.poiTitle)
             .openPopup();
       });
     },
