@@ -1,6 +1,7 @@
 <script setup>
 import { useRoute } from "vue-router";
 import {computed} from "vue";
+import { ref } from 'vue';
 import { useCheckInStore } from "@/stores/checkIn.js";
 import { usePictureStore } from "@/stores/picture.js";
 import { VFileUpload } from 'vuetify/labs/VFileUpload';
@@ -8,18 +9,42 @@ import { VFileUpload } from 'vuetify/labs/VFileUpload';
 
 const route = useRoute();
 const checkInStore = useCheckInStore();
-
+const pictureStore = usePictureStore();
 
 const poiId = computed(() => parseInt(route.params.poiId));
+
+//Speichern der Notiz:
+const note = ref('');
+
+const saveNote = (poiId) => {
+  const checkinNote = note.value;
+  checkInStore.saveNote(poiId, checkinNote)
+}
+
+//Bild-Upload:
+const file = ref(null);
+const fileInput = ref(null);
+
+function onFileChanged(event) {
+  file.value = event.target.files[0];
+}
+
+function submitFileInput(){
+  const formData = new FormData();
+  formData.append("file", file.value);
+
+  pictureStore.uploadPicture(formData, poiId);
+}
+
 
 </script>
 
 <template>
   <v-container>
-    <v-row justify="center">
+    <v-row justify="center" class="mt-7">
       <h1>I WAS HERE</h1>
     </v-row>
-    <v-row class="mt-3">
+    <v-row class="mt-7">
       <v-card class="v-col-12 v-col-md-8">
         <v-card-title>
           {{ checkInStore.getCheckinByPoiId(poiId).checkinPoi.poiTitle }}
@@ -35,19 +60,22 @@ const poiId = computed(() => parseInt(route.params.poiId));
     </v-row>
     <v-row class="pt-3">
       <v-card class="v-col-12 v-col-md-6">
-        <v-textarea label="My notes on the Point of Interest">
-        {{ checkInStore.getCheckinByPoiId(poiId).note }}
-        </v-textarea>
-        <v-btn>Save</v-btn>
+        <v-textarea label="My notes on the Point of Interest" v-model="note"></v-textarea>
+        <v-btn @click="saveNote(poiId)">Save</v-btn>
       </v-card>
       <v-card class="v-col-12 v-col-md-6">
         Hier soll das Bild hin bzw. Bild-Upload-Möglichkeit<br>
         Image ID: {{ checkInStore.getCheckinByPoiId(poiId).imageId }}
-        <v-file-input label="Upload image" clearable icon="mdi-cursor-pointer"></v-file-input>
+        <v-form @submit.prevent="submitFileInput">
+          <v-file-input label="Upload image" clearable type="file" ref="fileInput" @change="onFileChanged($event)" accept="image/*"></v-file-input>
+          <v-btn type="submit">Save</v-btn>
+        </v-form>
       </v-card>
     </v-row>
     <v-row justify="center">
-      <v-btn class="mt-7" to="/dashboard" color="primary" @click="checkInStore.deleteCheckin(poiId)">Delete from checklog</v-btn>
+      <v-btn class="mt-7" to="/dashboard" color="primary" @click="checkInStore.deleteCheckin(poiId)">Delete from
+        checklog
+      </v-btn>
     </v-row>
     <v-row justify="center">
       <v-btn class="mt-7" to="/dashboard" color="secondary">Return to Dashboard</v-btn>

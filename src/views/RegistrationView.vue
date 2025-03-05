@@ -59,7 +59,7 @@ const passwordRules = [
             <v-container>
               <v-text-field
                   v-model="username"
-                  color="primary"
+                  color="secondary"
                   label="User-Name"
                   variant="underlined"
                   :rules="usernameRules"
@@ -67,7 +67,7 @@ const passwordRules = [
 
               <v-text-field
                   v-model="email"
-                  color="primary"
+                  color="secondary"
                   label="E-Mail"
                   variant="underlined"
                   :rules="emailRules"
@@ -76,7 +76,7 @@ const passwordRules = [
               <v-text-field
                   v-model="password"
                   type="password"
-                  color="primary"
+                  color="secondary"
                   label="Password"
                   placeholder="Bitte Passwort eingeben"
                   variant="underlined"

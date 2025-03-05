@@ -6,8 +6,9 @@ import {usePoiStore} from "@/stores/poi.js";
 
 export const useCheckInStore = defineStore('checkIn', {
   state:() =>({
-    checkins: [],
-    updatedMessageCheckIn: ""
+      checkins: [],
+      checkinNote: '', //für saveNote-Action - User kann eigene Notiz zum Checkin erstellen
+      updatedMessageCheckIn: ""
   }),
     actions:{
         checkinAtPoi() {
@@ -46,7 +47,15 @@ export const useCheckInStore = defineStore('checkIn', {
                 .then(result => console.log(result))
                 .catch(error => console.log(error))
             this.getCheckinsByUser();
+        },
+        saveNote(poiId, checkinNote) {
+            api.patch(`/api/checkin/${poiId}`, {
+                checkinNote: checkinNote
+            })
+                .then(result => console.log(result))
+                .catch(error => console.log(error))
         }
+
     }
 })
 
