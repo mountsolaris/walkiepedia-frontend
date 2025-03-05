@@ -4,6 +4,7 @@ import { ref } from 'vue';
 import { usePoiStore } from "@/stores/poi.js";
 import {watch} from "vue";
 import {useCheckInStore} from "@/stores/checkIn.js";
+import router from "../router/index.js";
 
 const emit = defineEmits(["update:modelValue"]);
 
@@ -99,7 +100,12 @@ function handleSave(){
             ></v-switch>
             <v-btn color="blue-lighten-2" class="saveButton" @click="handleSave" ><v-icon >mdi-book</v-icon></v-btn>
             <v-btn display="block" @pointerdown="closeDialogAndEmptyPoi(isActive)">Cancel</v-btn>
-            <p v-if="clickedSave">{{checkInStore.updatedMessageCheckIn}}</p>
+            <p v-if="clickedSave" class="updateMessage">{{checkInStore.updatedMessageCheckIn}}</p>
+            <p v-if="clickedSave">
+              <a>
+                <router-link to="/dashboard" class="goToDashboardMessage">Go to Dashboard</router-link>
+              </a>
+            </p>
           </v-card>
         </template>
       </v-dialog>
@@ -109,14 +115,25 @@ function handleSave(){
 
 <style scoped>
 
-.colorButtonPOI{
-  background-color: #ff9900;
-  font-size: 1.0rem;
-}
-
 .switchButton{
   display: flex;
   justify-content: flex-end;
   margin-right: 10px;
+}
+
+.updateMessage{
+  color: #ff9900;
+  font-size: 1.2rem;
+  font-weight: normal;
+  text-align: center;
+  padding: 10px;
+}
+
+.goToDashboardMessage{
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
 }
 </style>
