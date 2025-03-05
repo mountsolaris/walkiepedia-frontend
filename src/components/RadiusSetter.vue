@@ -5,6 +5,7 @@ import { usePoiStore } from "@/stores/poi.js";
 import {watch} from "vue";
 import {useCheckInStore} from "@/stores/checkIn.js";
 import {useAuthStore} from "@/stores/auth.js";
+import router from "@/router/index.js";
 
 const emit = defineEmits(["update:modelValue"]);
 
@@ -52,7 +53,9 @@ function handleSave(){
       clickedSave.value = false;
     }, 3000);
   } else {
-    alert("Please log in to save a Point of Interest");
+    if (confirm("Please log in to save a Point of Interest. Click OK to go to the login page.")) {
+      router.push("/login");
+    }
   }
 
 }
