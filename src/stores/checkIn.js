@@ -31,6 +31,7 @@ export const useCheckInStore = defineStore('checkIn', {
             api.get('/api/checkin/user')
                 .then(result => {
                     this.checkins = result.data;
+                    console.log(this.checkins)
                 })
                 .catch(error => {
                     console.error('Error fetching data:', error);

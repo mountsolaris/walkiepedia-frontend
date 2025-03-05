@@ -18,6 +18,8 @@ console.log(poiStore.poi);
 
 onMounted(() => {
   checkInStore.loadPoiUser();
+  console.log(poiStore.poi)
+  console.log(checkInStore.loadPoiUser())
   mapLoader();
 
 });
@@ -56,7 +58,7 @@ watch(
 
       poiStore.poi.forEach((poi) => {
         console.log(poiStore.poi)
-        L.marker([poiStore.poi.latitude, poiStore.poi.longitude])
+        L.marker([poiStore.poi.poi.latitude, poiStore.poi.poi.longitude])
             .addTo(map.value)
             .bindPopup(poi.poi.title)
             .openPopup();
