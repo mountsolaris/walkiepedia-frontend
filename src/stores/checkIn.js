@@ -2,13 +2,15 @@ import api from "@/services/api.js";
 import { defineStore } from 'pinia';
 import {usePoiStore} from "@/stores/poi.js";
 
+
+
 export const useCheckInStore = defineStore('checkIn', {
   state:() =>({
     checkIns: [],
     updatedMessageCheckIn: ""
   }),
     actions:{
-        savePoi() {
+        checkinAtPoi() {
             const poiStore = usePoiStore(); // Move it here
             console.log('Saving:', poiStore.poi);
             api.post('/api/checkin', {
@@ -27,7 +29,7 @@ export const useCheckInStore = defineStore('checkIn', {
                     console.error('Error saving data:', error);
                 });
         },
-        loadPoiUser(){
+        getCheckinsByUser(){
             api.get('/api/checkin/user')
                 .then(result => {
                     this.checkins = result.data;
@@ -36,7 +38,38 @@ export const useCheckInStore = defineStore('checkIn', {
                 .catch(error => {
                     console.error('Error fetching data:', error);
                 });
+        },
+        getCheckinByPoiId(poiId){
+            return this.checkins.find(checkin => checkin.checkinPoi.poiId === poiId);
+        },
+        deleteCheckin(poiId) {
+            api.delete('/api/checkin/' + `${poiId}`)
+                .then(result => {
+                    console.log(result);
+                    //Checkins neu laden oder checkin aus Array löschen.
+                })
+                .catch(error => {
+                    console.error('Error deleting checkin:', error);
+                })
         }
+
     }
 })
 
+
+/*
+loadPoi(lat, lon, radius = 200) {
+            axios.get('/api/random', {
+                params: {
+                    lat: lat,
+                    lon: lon,
+                    radius: radius
+                }
+            })
+                .then(result => {
+                    this.poi = result.data;
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                });
+ */

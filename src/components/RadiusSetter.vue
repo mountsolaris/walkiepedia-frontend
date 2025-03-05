@@ -36,7 +36,7 @@ function closeDialogAndEmptyPoi(isActive) {
 }
 
 function savePOI() {
-  checkInStore.savePoi();
+  checkInStore.checkinAtPoi();
 }
 
 const switchOn = ref(false);
@@ -74,7 +74,7 @@ function handleSave(){
     <v-row justify="center">
       <v-dialog max-width="500" variant="elevated">
         <template v-slot:activator="{ props: activate }">
-          <v-btn @pointerdown="geoQuery(radius)" v-bind="activate" elevation="1" class="colorButtonPOI">Go!</v-btn>
+          <v-btn @pointerdown="geoQuery(radius)" v-bind="activate" elevation="1" color="primary">Go!</v-btn>
         </template>
 
         <template v-slot:default="{ isActive }">

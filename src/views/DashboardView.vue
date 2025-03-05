@@ -58,7 +58,7 @@ watch(
 
       poiStore.poi.forEach((poi) => {
         console.log(poiStore.poi)
-        L.marker([poiStore.poi.poi.latitude, poiStore.poi.poi.longitude])
+        L.marker([poiStore.poi.latitude, poiStore.poi.longitude])
             .addTo(map.value)
             .bindPopup(poi.poi.title)
             .openPopup();

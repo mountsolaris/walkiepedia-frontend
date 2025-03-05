@@ -50,7 +50,12 @@ const router = createRouter({
       path: '/users/:userId',
       name: 'userDetails',
       component: () => import('../views/AdminUserDetailsView.vue'),
-        }
+        },
+    {
+      path: '/checkin/:poiId',
+      component: () => import('../views/CheckinDetailView.vue'),
+
+    }
   ],
 })
 
