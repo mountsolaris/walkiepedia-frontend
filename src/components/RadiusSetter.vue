@@ -4,11 +4,13 @@ import { ref } from 'vue';
 import { usePoiStore } from "@/stores/poi.js";
 import {watch} from "vue";
 import {useCheckInStore} from "@/stores/checkIn.js";
-import router from "../router/index.js";
+import {useAuthStore} from "@/stores/auth.js";
+import router from "@/router/index.js";
 
 const emit = defineEmits(["update:modelValue"]);
 
 const radius = ref(200);
+const authStore = useAuthStore();
 
 watch(radius,(newRadius) => {
   emit("update:modelValue", newRadius);
@@ -44,11 +46,18 @@ const switchOn = ref(false);
 const clickedSave = ref(false);
 
 function handleSave(){
-  savePOI();
-  clickedSave.value = true;
-  setTimeout(() => {
-    clickedSave.value = false;
-  }, 3000);
+  if (authStore.token){
+    savePOI();
+    clickedSave.value = true;
+    setTimeout(() => {
+      clickedSave.value = false;
+    }, 3000);
+  } else {
+    if (confirm("Please log in to save a Point of Interest. Click OK to go to the login page.")) {
+      router.push("/login");
+    }
+  }
+
 }
 
 </script>
@@ -114,6 +123,11 @@ function handleSave(){
 </template>
 
 <style scoped>
+
+.colorButtonPOI{
+  background-color: #ff9900;
+  font-size: 1.0rem;
+}
 
 .switchButton{
   display: flex;
