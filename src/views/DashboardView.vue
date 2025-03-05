@@ -17,9 +17,8 @@ const checkInStore = useCheckInStore();
 console.log(poiStore.poi);
 
 onMounted(() => {
-  checkInStore.loadPoiUser();
+  checkInStore.getCheckinsByUser;
   console.log(poiStore.poi)
-  console.log(checkInStore.loadPoiUser())
   mapLoader();
 
 });
