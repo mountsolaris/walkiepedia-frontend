@@ -7,7 +7,7 @@ export const usePictureStore = defineStore('picture', {
     }),
     actions:{
         uploadPicture(formdata, poiId){
-            axios.post( "api/uploads/images/" + poiId, formdata, {
+            axios.post( "/api/uploads/images/" + poiId, formdata, {
                 headers: { "Content-Type": "multipart/form-data" },
             })
                 .then((response) => {
