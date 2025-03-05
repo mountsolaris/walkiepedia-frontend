@@ -67,7 +67,6 @@ watch(
 
 
 
-
 function onFileChanged(event) {
   file.value = event.target.files[0];
 }
@@ -100,36 +99,26 @@ function openUploadDialog(checkin){
     <v-row justify="center">
       <v-col cols="12" md="8">
         <div id="map" class="mapstyle"></div>
-
+        <POIBtn></POIBtn>
       </v-col>
     </v-row>
   </v-container>
   <v-container>
     <v-row>
-      <v-card elevation="1" class="v-col-12 v-col-md-6" id="POIDashboard" rounded="lg">
+      <v-card elevation="1" class="v-col-12 v-col-md-6" id="POIDashboard">
         <h2>My visited Points of Interest</h2>
-        <!-- TEST - zu löschen:
-          <table>
-            <tr v-for="checkin in checkInStore.checkins">
-              <td>{{ checkin.checkinPoi.poiTitle}}</td>
-              <td><RouterLink :to="'/checkin/' + checkin.checkinPoi.poiId">Details</RouterLink></td>
-            </tr>
-          </table>
-        -->
-
           <v-list activatable="activatable">
             <v-list>
-              <v-list-item v-for="checkin in checkInStore.checkins"> <!-- ALT: v-for="(checkin, index) in checkInStore.checkins" :key="index"> -->
+              <v-list-item v-for="(checkin, index) in checkInStore.checkins" :key="index">
                 <v-row>
                   <v-col>
-                    <RouterLink :to="'/checkin/' + checkin.checkinPoi.poiId">{{checkin.checkinPoi.poiTitle}}</RouterLink>
+                    {{checkin.checkinPoi.poiTitle}}
                   </v-col>
                   <v-col cols="auto" class="text-right">
-                    {{ checkin.checkinPoi.poiId }}
-                    <v-btn color="primary" @click="poiStore.deleteCheckin(checkin.checkinPoi.poiId)">
+                    <v-btn color="orange-darken-3" @click="deleteCheckin(checkin)">
                       <v-icon>mdi-delete</v-icon>
                     </v-btn>
-                    <v-btn color="secondary"  @click="openUploadDialog(checkin)" class="ml-1">
+                    <v-btn color="primary"  @click="openUploadDialog(checkin)" class="ml-1">
                       <v-icon>mdi-camera</v-icon>
                     </v-btn>
                   </v-col>
@@ -139,7 +128,7 @@ function openUploadDialog(checkin){
 
           </v-list>
       </v-card>
-      <v-card elevation="1" class="v-col-12 v-col-md-6" rounded="lg">
+      <v-card elevation="1" class="v-col-12 v-col-md-6">
         <h2>Gallery</h2>
         <v-carousel>
           <v-carousel-item
