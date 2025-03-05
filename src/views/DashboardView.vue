@@ -90,7 +90,6 @@ function openUploadDialog(checkin){
   dialogVisible.value = true;
 }
 
-
 </script>
 
 <template>
@@ -127,7 +126,7 @@ function openUploadDialog(checkin){
                   </v-col>
                   <v-col cols="auto" class="text-right">
                     {{ checkin.checkinPoi.poiId }}
-                    <v-btn color="primary" @click="checkInStore.deleteCheckin(checkin.checkinPoi.poiId)">
+                    <v-btn color="primary" @click="poiStore.deleteCheckin(checkin.checkinPoi.poiId)">
                       <v-icon>mdi-delete</v-icon>
                     </v-btn>
                     <v-btn color="secondary"  @click="openUploadDialog(checkin)" class="ml-1">

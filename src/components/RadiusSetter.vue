@@ -39,6 +39,17 @@ function savePOI() {
 }
 
 const switchOn = ref(false);
+
+const clickedSave = ref(false);
+
+function handleSave(){
+  savePOI();
+  clickedSave.value = true;
+  setTimeout(() => {
+    clickedSave.value = false;
+  }, 3000);
+}
+
 </script>
 
 <template>
@@ -86,9 +97,9 @@ const switchOn = ref(false);
                 hide-details
                 class="switchButton"
             ></v-switch>
-            <v-btn color="blue-lighten-2" class="saveButton" @click="savePOI" ><v-icon >mdi-book</v-icon></v-btn>
+            <v-btn color="blue-lighten-2" class="saveButton" @click="handleSave" ><v-icon >mdi-book</v-icon></v-btn>
             <v-btn display="block" @pointerdown="closeDialogAndEmptyPoi(isActive)">Cancel</v-btn>
-            <p>{{checkInStore.updatedMessageCheckIn}}</p>
+            <p v-if="clickedSave">{{checkInStore.updatedMessageCheckIn}}</p>
           </v-card>
         </template>
       </v-dialog>
