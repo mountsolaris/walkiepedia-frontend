@@ -20,23 +20,31 @@ export const useAuthStore = defineStore('auth', {
         register(username, email, password) {
             this.loading = true;
             this.error = null;
-            axios.post("/api/auth/register", {
-                username,
-                email,
-                password
-            })
+
+            return axios.post("/api/auth/register", { username, email, password }) // Return the promise
                 .then((response) => {
                     this.user = response.data;
                     console.log('Erfolgreich registriert:', this.user);
+
+                    if (response.data.jwt && response.data.role) {
+                        this.token = response.data.jwt;
+                        this.role = response.data.role;
+                        localStorage.setItem('token', this.token);
+                        localStorage.setItem('role', this.role);
+                        console.log("Token gespeichert:", localStorage.getItem('token'));
+                        console.log("Rolle gespeichert:", localStorage.getItem('role'));
+                    }
                 })
                 .catch((error) => {
                     this.error = error.response ? error.response.data : 'Es gab einen Fehler';
                     console.error('Fehler bei der Registrierung:', this.error);
+                    throw error; // Ensure errors are propagated
                 })
                 .finally(() => {
                     this.loading = false;
-                })
-        },
+                });
+        }
+        ,
         login(username, password) {
             axios.post("http://localhost:8080/api/auth/login", {
                 username: username,

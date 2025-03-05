@@ -17,13 +17,22 @@ function register() {
       return;
     }
 
-    store.register(username.value, email.value, password.value);
+    store.register(username.value, email.value, password.value)
+  .then(() => {
+    if (store.token) {
+      router.push("/dashboard");
 
-    router.push("/login");
-
-    username.value = "";
-    email.value = "";
-    password.value = "";
+      setTimeout(() => {
+        username.value = "";
+        email.value = "";
+        password.value = "";
+      }, 3000);
+    }
+    })
+        .catch(error => {
+          console.error("Registration error:", error);
+          alert("Registration failed. Please try again.");
+        });
   });
 }
 
@@ -42,7 +51,6 @@ const passwordRules = [
     v => !!v || "Field is required",
   v => v.length >= 6 || "Password must be at least 6 characters"
 ]
-
 </script>
 <template>
     <v-main class="container">
@@ -62,8 +70,8 @@ const passwordRules = [
                   color="secondary"
                   label="User-Name"
                   variant="underlined"
-                  :rules="usernameRules"
-              ></v-text-field>
+                  :rules="usernameRules">
+              </v-text-field>
 
               <v-text-field
                   v-model="email"
