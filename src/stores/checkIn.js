@@ -61,7 +61,7 @@ export const useCheckInStore = defineStore('checkIn', {
                 })
         },
         getPersonsPubliclyCheckedInAtPoi(poiId) {
-            axios.get(`/api/checkin/poi/${poiId}`)
+            api.get(`/api/checkin/poi/${poiId}`)
                 .then(result => {
                     console.log(result)
                     for (let item of result.data) {
@@ -69,7 +69,7 @@ export const useCheckInStore = defineStore('checkIn', {
                         console.log(this.personsPubliclyCheckedInAtPoi);
                     }
                 })
-                .catch(error => console.log(error))
+
         }
 
     }

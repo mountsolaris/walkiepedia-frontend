@@ -26,6 +26,9 @@ function geoQuery(radius) {
         const lng = position.coords.longitude;
         console.log(`lat=${lat}, lon=${lng}`);
         poiStore.loadPoi(lat, lng, radius);
+        const poiId = poiStore.poi.poiId;
+        console.log(poiId);
+        checkInStore.getPersonsPubliclyCheckedInAtPoi(poiId);
       },
       (error) => {
         console.error("Fehler beim Abrufen der Position:", error);
@@ -102,15 +105,15 @@ function handleSave(){
               {{ poiStore.poi.body }}<br><br>
               <strong v-if="poiStore.poi.title"><a target="_blank" :href="poiStore.poi.url">Read More</a></strong>
             </v-card-text>
-            <!--
+
             <v-divider></v-divider>
             <v-row>
-              <v-col v-for="username in checkInStore.personsPubliclyCheckedInAtPoi" class="v-col-6 v-col-md-2">
+              <v-col v-for="username in checkInStore.personsPubliclyCheckedInAtPoi" class="v-col-6 v-col-md-2" justify="center">
               {{ username }}
               </v-col>
             </v-row>
             <v-divider></v-divider>
-            -->
+
             <v-switch
                 v-model="switchOn"
                 color="blue"

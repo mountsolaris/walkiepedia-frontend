@@ -12,6 +12,7 @@ const checkInStore = useCheckInStore();
 const pictureStore = usePictureStore();
 
 const poiId = computed(() => parseInt(route.params.poiId));
+checkInStore.getPersonsPubliclyCheckedInAtPoi(poiId);
 
 //Speichern der Notiz:
 const newNote = ref('');
@@ -72,6 +73,19 @@ function submitFileInput(){
         </v-form>
       </v-card>
     </v-row>
+
+    <v-row justify="center" class="mt-14">
+      <h2>SEE WHO ELSE WAS HERE</h2>
+    </v-row>
+    <v-row>
+      <v-col v-for="username in checkInStore.personsPubliclyCheckedInAtPoi">
+        {{ username }}
+      </v-col>
+    </v-row>
+    <v-divider></v-divider>
+    <v-row justify="center" class="mt-14">
+      <h2>ACTIONS</h2>
+    </v-row>
     <v-row justify="center">
       <v-btn class="mt-7" to="/dashboard" color="primary" @click="checkInStore.deleteCheckin(poiId)">Delete from
         checklog
@@ -80,15 +94,12 @@ function submitFileInput(){
     <v-row justify="center">
       <v-btn class="mt-7" to="/dashboard" color="secondary">Return to Dashboard</v-btn>
     </v-row>
-    <v-row justify="center">
-      <v-btn @click="loadCheckedInPersons(poiId)">See who else was here</v-btn>
-    </v-row>
     <v-row>
-      <v-col>Test</v-col>
-      <v-col v-for="username in checkInStore.getPersonsPubliclyCheckedInAtPoi(poiId)">
-        {{ username }}
-      </v-col>
+    <v-divider></v-divider>
     </v-row>
+
+    <!--
+    <br><br>
     <v-row>
       <br>
       <h3>Hilfsansicht - ZU LÖSCHEN -Gesamter Checkin:</h3>
@@ -96,6 +107,8 @@ function submitFileInput(){
       {{ checkInStore.getCheckinByPoiId(poiId) }}
 
     </v-row>
+    -->
+
   </v-container>
 
 
