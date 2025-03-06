@@ -1,5 +1,6 @@
 import {defineStore} from "pinia";
 import axios from "axios";
+import api from '@/services/api.js';
 
 export const usePictureStore = defineStore('picture', {
     state: () => ({
@@ -7,7 +8,7 @@ export const usePictureStore = defineStore('picture', {
     }),
     actions:{
         uploadPicture(formdata, poiId){
-            axios.post( "/api/uploads/images/" + poiId, formdata, {
+            api.post( "/api/uploads/images/" + poiId, formdata, {
                 headers: { "Content-Type": "multipart/form-data" },
             })
                 .then((response) => {
@@ -16,6 +17,17 @@ export const usePictureStore = defineStore('picture', {
                 .catch((error) => {
                     console.error("Upload fehlgeschlagen:", error);
                 });
+        },
+        getImage(imageId) {
+            api.get("/api/uploads/images/" + imageId, {responseType: 'blob'})
+                .then(response => {
+                    const str = URL.createObjectURL(response.data)
+                    this.pictures.push(str)
+                })
+                .catch((error) =>
+            {
+                console.error("Dingsbums:", error);
+            });
         }
     }
 })

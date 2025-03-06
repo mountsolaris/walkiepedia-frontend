@@ -6,6 +6,7 @@ import "leaflet/dist/leaflet.css";
 import "leaflet-routing-machine";
 import {usePictureStore} from "@/stores/picture.js";
 import {useCheckInStore} from "@/stores/checkIn.js";
+import DashboardCarousel from "@/views/DashboardCarousel.vue";
 
 const pictureStore = usePictureStore();
 const poiStore = usePoiStore();
@@ -108,6 +109,10 @@ function handleDelete(id){
   window.location.reload();
 }
 
+function testEndpoint() {
+  pictureStore.testEndpoint();
+}
+
 </script>
 
 <template>
@@ -150,6 +155,9 @@ function handleDelete(id){
                     <v-btn color="secondary"  @click="openUploadDialog(checkin)" class="ml-1">
                       <v-icon>mdi-camera</v-icon>
                     </v-btn>
+                    <v-btn color="secondary"  @click="testEndpoint" class="ml-1">
+                      <v-icon>mdi-eye</v-icon>
+                    </v-btn>
                   </v-col>
                 </v-row>
               </v-list-item>
@@ -157,23 +165,7 @@ function handleDelete(id){
 
           </v-list>
       </v-card>
-      <v-card elevation="1" class="v-col-12 v-col-md-6" rounded="lg">
-        <h2>Gallery</h2>
-        <v-carousel>
-          <v-carousel-item
-              src="https://www.sacher.com/de/wp-content/uploads/sites/2/2023/01/original-sacher-torte-3-scaled-e1675171233668.jpg"
-              cover
-          ></v-carousel-item>
-          <v-carousel-item
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Wien_-_Museumsquartier.JPG/2560px-Wien_-_Museumsquartier.JPG"
-              cover
-          ></v-carousel-item>
-          <v-carousel-item
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Wien_-_Stephansdom_%281%29.JPG/1024px-Wien_-_Stephansdom_%281%29.JPG"
-              cover
-          ></v-carousel-item>
-        </v-carousel>
-      </v-card>
+      <DashboardCarousel/>
     </v-row>
 
   </v-container>
