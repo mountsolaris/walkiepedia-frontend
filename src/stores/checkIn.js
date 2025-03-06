@@ -1,14 +1,16 @@
 import api from "@/services/api.js";
+import axios from "axios";
 import { defineStore } from 'pinia';
 import {usePoiStore} from "@/stores/poi.js";
 
 
 
 export const useCheckInStore = defineStore('checkIn', {
-  state:() =>({
-    checkins: [],
-    updatedMessageCheckIn: ""
-  }),
+    state: () => ({
+        checkins: [],
+        personsPubliclyCheckedInAtPoi: [],
+        updatedMessageCheckIn: ""
+    }),
     actions:{
         checkinAtPoi() {
             const poiStore = usePoiStore(); // Move it here
@@ -57,7 +59,19 @@ export const useCheckInStore = defineStore('checkIn', {
                 .catch(error => {
                     console.error('Error deleting checkin:', error);
                 })
+        },
+        getPersonsPubliclyCheckedInAtPoi(poiId) {
+            axios.get(`/api/checkin/${poiId}`)
+                .then(result => {
+                    for (let item of result.data) {
+                        this.personsPubliclyCheckedInAtPoi = item.username;  //stimmt das so oder in Array pushen?
+                        console.log(this.personsPubliclyCheckedInAtPoi);
+                    }
+                })
+            .catch(error => console.log(error))
+
         }
+
 
     }
 })

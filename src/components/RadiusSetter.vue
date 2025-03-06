@@ -33,6 +33,10 @@ function geoQuery(radius) {
   )
 }
 
+function loadCheckedInPersons(poiId) {
+  checkInStore.getPersonsPubliclyCheckedInAtPoi(poiId)
+}
+
 function closeDialogAndEmptyPoi(isActive) {
   isActive.value = false;
 }
@@ -60,6 +64,8 @@ function handleSave(){
 
 }
 
+
+
 </script>
 
 <template>
@@ -83,7 +89,7 @@ function handleSave(){
     <v-row justify="center">
       <v-dialog max-width="500" variant="elevated">
         <template v-slot:activator="{ props: activate }">
-          <v-btn @pointerdown="geoQuery(radius)" v-bind="activate" elevation="1" color="primary">Go!</v-btn>
+          <v-btn @pointerdown="geoQuery(radius), loadCheckedInPersons(poiId)" v-bind="activate" elevation="1" color="primary">Go!</v-btn>
         </template>
 
         <template v-slot:default="{ isActive }">
@@ -99,6 +105,24 @@ function handleSave(){
               {{ poiStore.poi.body }}<br><br>
               <strong v-if="poiStore.poi.title"><a target="_blank" :href="poiStore.poi.url">Read More</a></strong>
             </v-card-text>
+            <v-divider></v-divider>
+            <v-container>
+              <row>
+                <v-card-title>See who was here</v-card-title>
+              </row>
+              <v-row>
+                <v-col class="v-col-6 v-col-md-2">
+                  User 1
+                </v-col>
+                <v-col class="v-col-6 v-col-md-2">
+                  User 2
+                </v-col>
+                <v-col v-for="person in checkInStore.personsPubliclyCheckedInAtPoi" class="v-col-6 v-col-md-2">
+                  {{ person}}
+                </v-col>
+              </v-row>
+            </v-container>
+            <v-divider></v-divider>
             <v-switch
                 v-model="switchOn"
                 color="blue"
