@@ -80,6 +80,15 @@ function submitFileInput(){
     <v-row justify="center">
       <v-btn class="mt-7" to="/dashboard" color="secondary">Return to Dashboard</v-btn>
     </v-row>
+    <v-row justify="center">
+      <v-btn @click="loadCheckedInPersons(poiId)">See who else was here</v-btn>
+    </v-row>
+    <v-row>
+      <v-col>Test</v-col>
+      <v-col v-for="username in checkInStore.getPersonsPubliclyCheckedInAtPoi(poiId)">
+        {{ username }}
+      </v-col>
+    </v-row>
     <v-row>
       <br>
       <h3>Hilfsansicht - ZU LÖSCHEN -Gesamter Checkin:</h3>

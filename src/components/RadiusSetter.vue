@@ -33,6 +33,7 @@ function geoQuery(radius) {
   )
 }
 
+
 function closeDialogAndEmptyPoi(isActive) {
   isActive.value = false;
 }
@@ -59,6 +60,8 @@ function handleSave(){
   }
 
 }
+
+
 
 </script>
 
@@ -99,6 +102,15 @@ function handleSave(){
               {{ poiStore.poi.body }}<br><br>
               <strong v-if="poiStore.poi.title"><a target="_blank" :href="poiStore.poi.url">Read More</a></strong>
             </v-card-text>
+            <!--
+            <v-divider></v-divider>
+            <v-row>
+              <v-col v-for="username in checkInStore.personsPubliclyCheckedInAtPoi" class="v-col-6 v-col-md-2">
+              {{ username }}
+              </v-col>
+            </v-row>
+            <v-divider></v-divider>
+            -->
             <v-switch
                 v-model="switchOn"
                 color="blue"
