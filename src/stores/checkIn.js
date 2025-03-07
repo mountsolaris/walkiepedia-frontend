@@ -25,20 +25,21 @@ export const useCheckInStore = defineStore('checkIn', {
             )
                 .then(result => {
                     console.log('Saved:', result.data);
-                    result.data = this.checkIns;
+                    //result.data = this.checkIns;
                     this.updatedMessageCheckIn = "Saved!";
                 })
                 .catch(error => {
                     console.error('Error saving data:', error);
                 });
         },
-        saveNote(poiId, checkinNote) {
-            api.patch(`/api/checkin/${poiId}`, {
-                checkinNote: checkinNote
-            })
+        saveNote(poiId) {
+            api.patch(`/api/checkin/${poiId}`/*, {
+                //checkinNote: checkinNote
+            }*/
+            )
                 .then(result => {
                     console.log(result.data)
-                    this.note = result.data;
+                    //this.note = result.data;
                 })
                 .catch(error => console.log(error))
             },

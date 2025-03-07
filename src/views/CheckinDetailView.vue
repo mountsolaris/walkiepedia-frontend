@@ -14,16 +14,17 @@ const pictureStore = usePictureStore();
 const poiId = computed(() => parseInt(route.params.poiId));
 
 console.log(checkInStore.getCheckinByPoiId(poiId.value));
+const checkin = checkInStore.getCheckinByPoiId(poiId.value);
 
-const checkin = checkInStore.getCheckinByPoiId(poiId);
-
-//Speichern der Notiz:
+/*
+Speichern der Notiz:
 const newNote = ref('');
 
-//async function notwendig?
+ */
+
+
 async function saveNote(poiId) {
-  const checkinNote = newNote.value;
-  await checkInStore.saveNote(poiId, checkinNote);
+  await checkInStore.saveNote(poiId);
 }
 
 /*
@@ -66,19 +67,14 @@ function submitFileInput(){
         </v-card-text>
       </v-card>
       <!-- Nachfolgende Card wird nur angezeigt, wenn poiImageUrl nicht 0: -->
-      <v-card class="v-col-12 v-col-md-4" v-if="checkin.checkinPoi.poiImageUrl">
+      <v-card class="v-col-12 v-col-md-4">
         <v-img max-height="250" :src="checkin.checkinPoi.poiImageUrl"></v-img>
       </v-card>
     </v-row>
     <v-row class="pt-3">
       <v-card class="v-col-12 v-col-md-6">
-        <v-textarea v-model="newNote">
-          {{ checkin.note }}
-        </v-textarea>
         <v-btn @click="saveNote(poiId)">Save / Change</v-btn>
-        <div>
-          {{ noteToBeDisplayed }}
-        </div>
+        <v-textarea v-model="checkin.note"></v-textarea>
       </v-card>
       <v-card class="v-col-12 v-col-md-6">
         Hier soll das Bild hin bzw. Bild-Upload-Möglichkeit<br>

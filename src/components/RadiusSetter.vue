@@ -19,7 +19,7 @@ watch(radius,(newRadius) => {
 const poiStore = usePoiStore();
 const checkInStore = useCheckInStore();
 
-function geoQuery(radius) {
+async function geoQuery(radius) {
   navigator.geolocation.getCurrentPosition(
       (position) => {
         const lat = position.coords.latitude;
@@ -71,7 +71,7 @@ function handleSave(){
 <template>
   <v-container max-width="600px">
     <v-row class="mt-16 mb-10" justify="center">
-      Choose the radius of your Point of Interest
+      Choose the radius for your Point of Interest search
     </v-row>
     <v-row>
       <v-slider
