@@ -12,15 +12,26 @@ const checkInStore = useCheckInStore();
 const pictureStore = usePictureStore();
 
 const poiId = computed(() => parseInt(route.params.poiId));
-checkInStore.getPersonsPubliclyCheckedInAtPoi(poiId);
+
+console.log(checkInStore.getCheckinByPoiId(poiId.value));
+
+const checkin = checkInStore.getCheckinByPoiId(poiId);
 
 //Speichern der Notiz:
 const newNote = ref('');
 
+//async function notwendig?
+async function saveNote(poiId) {
+  const checkinNote = newNote.value;
+  await checkInStore.saveNote(poiId, checkinNote);
+}
+
+/*
 const saveNote = (poiId) => {
   const checkinNote = newNote.value;
   checkInStore.saveNote(poiId, checkinNote)
 }
+ */
 
 //Bild-Upload:
 const file = ref(null);
@@ -48,21 +59,26 @@ function submitFileInput(){
     <v-row class="mt-7">
       <v-card class="v-col-12 v-col-md-8">
         <v-card-title>
-          {{ checkInStore.getCheckinByPoiId(poiId).checkinPoi.poiTitle }}
+          {{ checkin.checkinPoi.poiTitle }}
         </v-card-title>
         <v-card-text>
-          {{ checkInStore.getCheckinByPoiId(poiId).checkinPoi.poiBody }}
+          {{ checkin.checkinPoi.poiBody }}
         </v-card-text>
       </v-card>
       <!-- Nachfolgende Card wird nur angezeigt, wenn poiImageUrl nicht 0: -->
-      <v-card class="v-col-12 v-col-md-4" v-if="checkInStore.getCheckinByPoiId(poiId).checkinPoi.poiImageUrl">
-        <v-img max-height="250" :src="checkInStore.getCheckinByPoiId(poiId).checkinPoi.poiImageUrl"></v-img>
+      <v-card class="v-col-12 v-col-md-4" v-if="checkin.checkinPoi.poiImageUrl">
+        <v-img max-height="250" :src="checkin.checkinPoi.poiImageUrl"></v-img>
       </v-card>
     </v-row>
     <v-row class="pt-3">
       <v-card class="v-col-12 v-col-md-6">
-        <v-textarea label="My notes on the Point of Interest" v-model="newNote"></v-textarea>
-        <v-btn @click="saveNote(poiId)">Save</v-btn>
+        <v-textarea v-model="newNote">
+          {{ checkin.note }}
+        </v-textarea>
+        <v-btn @click="saveNote(poiId)">Save / Change</v-btn>
+        <div>
+          {{ noteToBeDisplayed }}
+        </div>
       </v-card>
       <v-card class="v-col-12 v-col-md-6">
         Hier soll das Bild hin bzw. Bild-Upload-Möglichkeit<br>

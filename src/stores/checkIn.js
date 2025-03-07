@@ -7,9 +7,10 @@ import {usePoiStore} from "@/stores/poi.js";
 
 export const useCheckInStore = defineStore('checkIn', {
   state:() =>({
-    checkins: [],
-    personsPubliclyCheckedInAtPoi: [],
-    updatedMessageCheckIn: ""
+      checkins: [],
+      personsPubliclyCheckedInAtPoi: [],
+      note: '',
+      updatedMessageCheckIn: ""
   }),
     actions:{
         checkinAtPoi() {
@@ -35,7 +36,10 @@ export const useCheckInStore = defineStore('checkIn', {
             api.patch(`/api/checkin/${poiId}`, {
                 checkinNote: checkinNote
             })
-                .then(result => console.log(result))
+                .then(result => {
+                    console.log(result.data)
+                    this.note = result.data;
+                })
                 .catch(error => console.log(error))
             },
             getCheckinsByUser(){
