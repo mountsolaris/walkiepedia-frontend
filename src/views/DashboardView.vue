@@ -145,10 +145,9 @@ function testEndpoint() {
               <v-list-item v-for="checkin in checkInStore.checkins"> <!-- ALT: v-for="(checkin, index) in checkInStore.checkins" :key="index"> -->
                 <v-row>
                   <v-col>
-                    <RouterLink :to="'/checkin/' + checkin.checkinPoi.poiId">{{checkin.checkinPoi.poiTitle}}</RouterLink>
+                    <RouterLink :to="'/checkin/' + checkin.checkinPoi.poiId" class="checkInPOITitle">{{checkin.checkinPoi.poiTitle}}</RouterLink>
                   </v-col>
                   <v-col cols="auto" class="text-right">
-                    {{ checkin.checkinPoi.poiId }}
                     <v-btn color="primary" @click="handleDelete(checkin.checkinPoi.poiId)">
                       <v-icon>mdi-delete</v-icon>
                     </v-btn>
@@ -193,6 +192,10 @@ function testEndpoint() {
 
 
 <style scoped>
+
+.checkInPOITitle {
+  color: black;
+}
 
 .title h1{
   display: flex;
