@@ -74,6 +74,7 @@ watch(
             .bindPopup(checkin.checkinPoi.poiTitle)
             .openPopup();
       });
+      mapLoader();
     },
     { deep: true }
 );
@@ -106,7 +107,6 @@ function openUploadDialog(checkin){
 
 function handleDelete(id){
   checkInStore.deleteCheckin(id)
-  window.location.reload();
 }
 
 function testEndpoint() {
