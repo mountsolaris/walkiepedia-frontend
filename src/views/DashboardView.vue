@@ -1,6 +1,6 @@
 <script setup>
 import {usePoiStore} from "@/stores/poi.js";
-import {onMounted, ref, watch} from "vue";
+import {onMounted, ref, watch, computed } from "vue";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet-routing-machine";
@@ -113,6 +113,12 @@ function testEndpoint() {
   pictureStore.testEndpoint();
 }
 
+function showCheckinsAtPoi() {
+  checkInStore.getCheckinByPoiId(2)
+}
+
+const usernames = computed(() => checkInStore.checkins?.map(item => item.username));
+
 </script>
 
 <template>
@@ -188,6 +194,11 @@ function testEndpoint() {
       </v-card-actions>
     </v-card>
   </v-dialog>
+  <button @click="showCheckinsAtPoi">Yes</button>
+  <ul v-if="usernames.length">
+    <li v-for="name in usernames" :key="name">{{ name }}</li>
+  </ul>
+  <p v-else>Loading...</p>
 </template>
 
 

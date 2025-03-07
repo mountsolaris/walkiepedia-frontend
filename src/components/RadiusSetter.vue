@@ -6,6 +6,7 @@ import {watch} from "vue";
 import {useCheckInStore} from "@/stores/checkIn.js";
 import {useAuthStore} from "@/stores/auth.js";
 import router from "@/router/index.js";
+import CheckedinUsers from "@/components/CheckedinUsers.vue";
 
 const emit = defineEmits(["update:modelValue"]);
 
@@ -99,6 +100,9 @@ function handleSave(){
               {{ poiStore.poi.body }}<br><br>
               <strong v-if="poiStore.poi.title"><a target="_blank" :href="poiStore.poi.url">Read More</a></strong>
             </v-card-text>
+
+            <CheckedinUsers :poi-id="poiStore.poi.poiId" />
+
             <v-switch
                 v-model="switchOn"
                 color="blue"

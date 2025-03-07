@@ -47,8 +47,19 @@ export const useCheckInStore = defineStore('checkIn', {
                 });
         },
         getCheckinByPoiId(poiId){
-            return this.checkins.find(checkin => checkin.checkinPoi.poiId === poiId);
+            api.get(`/api/checkin/poi/${poiId}`)
+                .then(result => {
+                    console.log(result);
+                    console.log(result.data)
+                    this.checkins = result.data;
+                    console.log(this.checkins)
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                })
+            // return this.checkins.find(checkin => checkin.checkinPoi.poiId === poiId);
         },
+
         deleteCheckin(poiId) {
             api.delete(`/api/checkin/${poiId}`)
                 .then(result => {
