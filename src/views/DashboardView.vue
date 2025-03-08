@@ -194,11 +194,7 @@ const usernames = computed(() => checkInStore.checkins?.map(item => item.usernam
       </v-card-actions>
     </v-card>
   </v-dialog>
-  <button @click="showCheckinsAtPoi">Yes</button>
-  <ul v-if="usernames.length">
-    <li v-for="name in usernames" :key="name">{{ name }}</li>
-  </ul>
-  <p v-else>Loading...</p>
+
 </template>
 
 

@@ -23,12 +23,22 @@ const usernames = computed(() => checkinStore.checkins?.map(item => item.usernam
 </script>
 
 <template>
-<h4>Hier waren vor dir:</h4>
-  <!-- Das Element, um die Namen/Daten anzuzeigen, kann geändert werden -->
-  <ul>
-    <li v-for="name in usernames" :key="name">{{ name }}</li>
-  </ul>
-
+  <v-card>
+    <v-expansion-panels>
+    <v-expansion-panel>
+      <v-expansion-panel-title>
+        <h4>Hier waren vor dir:</h4>
+      </v-expansion-panel-title>
+      <v-expansion-panel-text>
+        <v-row>
+          <v-col v-for="name in usernames" :key="name" class="v-col-4 text-center">
+            {{ name }}
+          </v-col>
+          </v-row>
+      </v-expansion-panel-text>
+    </v-expansion-panel>
+    </v-expansion-panels>
+  </v-card>
 </template>
 
 <style scoped>

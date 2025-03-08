@@ -4,6 +4,7 @@ import {computed} from "vue";
 import { ref } from 'vue';
 import { useCheckInStore } from "@/stores/checkIn.js";
 import { usePictureStore } from "@/stores/picture.js";
+import CheckedinUsers from "@/components/CheckedinUsers.vue"
 import { VFileUpload } from 'vuetify/labs/VFileUpload';
 
 
@@ -81,6 +82,7 @@ function submitFileInput(){
       <v-btn class="mt-7" to="/dashboard" color="secondary">Return to Dashboard</v-btn>
     </v-row>
     <v-row>
+      <CheckedinUsers></CheckedinUsers>
       <br>
       <h3>Hilfsansicht - ZU LÖSCHEN -Gesamter Checkin:</h3>
       {{ poiId }}
