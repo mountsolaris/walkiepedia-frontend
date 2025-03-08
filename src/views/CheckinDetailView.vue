@@ -15,12 +15,9 @@ const poiId = computed(() => parseInt(route.params.poiId));
 
 const checkin = checkInStore.getCheckinByPoiId(poiId.value);
 
-//Speichern der Notiz:
-const newNote = ref('');
 
-const saveNote = (poiId) => {
-  const checkinNote = newNote.value;
-  checkInStore.saveNote(poiId, checkinNote)
+async function saveNote(poiId, note) {
+  await checkInStore.saveNote(poiId, note);
 }
 
 //Bild-Upload:
@@ -62,8 +59,8 @@ function submitFileInput(){
     </v-row>
     <v-row class="pt-3">
       <v-card class="v-col-12 v-col-md-6">
-        <v-textarea label="My notes on the Point of Interest" v-model="newNote"></v-textarea>
-        <v-btn @click="saveNote(poiId)">Save</v-btn>
+        <v-textarea v-model="checkin.note"></v-textarea>
+        <v-btn @click="saveNote(poiId, checkin.note)">Save</v-btn>
       </v-card>
       <v-card class="v-col-12 v-col-md-6">
         Hier soll das Bild hin bzw. Bild-Upload-Möglichkeit<br>
@@ -83,10 +80,12 @@ function submitFileInput(){
       <v-btn class="mt-7" to="/dashboard" color="secondary">Return to Dashboard</v-btn>
     </v-row>
     <v-row>
+      <!--
       <br>
       <h3>Hilfsansicht - ZU LÖSCHEN -Gesamter Checkin:</h3>
       {{ poiId }}
       {{ checkInStore.getCheckinByPoiId(poiId) }}
+      -->
 
     </v-row>
   </v-container>
