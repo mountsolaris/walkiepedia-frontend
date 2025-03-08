@@ -13,6 +13,8 @@ const pictureStore = usePictureStore();
 
 const poiId = computed(() => parseInt(route.params.poiId));
 
+const checkin = checkInStore.getCheckinByPoiId(poiId.value);
+
 //Speichern der Notiz:
 const newNote = ref('');
 
@@ -47,15 +49,15 @@ function submitFileInput(){
     <v-row class="mt-7">
       <v-card class="v-col-12 v-col-md-8">
         <v-card-title>
-          {{ checkInStore.getCheckinByPoiId(poiId).checkinPoi.poiTitle }}
+          {{ checkin.checkinPoi.poiTitle }}
         </v-card-title>
         <v-card-text>
-          {{ checkInStore.getCheckinByPoiId(poiId).checkinPoi.poiBody }}
+          {{ checkin.checkinPoi.poiBody }}
         </v-card-text>
       </v-card>
       <!-- Nachfolgende Card wird nur angezeigt, wenn poiImageUrl nicht 0: -->
-      <v-card class="v-col-12 v-col-md-4" v-if="checkInStore.getCheckinByPoiId(poiId).checkinPoi.poiImageUrl">
-        <v-img max-height="250" :src="checkInStore.getCheckinByPoiId(poiId).checkinPoi.poiImageUrl"></v-img>
+      <v-card class="v-col-12 v-col-md-4" v-if="checkin.checkinPoi.poiImageUrl">
+        <v-img max-height="250" :src="checkin.checkinPoi.poiImageUrl"></v-img>
       </v-card>
     </v-row>
     <v-row class="pt-3">
