@@ -15,7 +15,6 @@ const poiId = computed(() => parseInt(route.params.poiId));
 
 const checkin = checkInStore.getCheckinByPoiId(poiId.value);
 
-
 async function saveNote(poiId, note) {
   await checkInStore.saveNote(poiId, note);
 }
