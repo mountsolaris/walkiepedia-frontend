@@ -79,10 +79,6 @@ watch(
     { deep: true }
 );
 
-
-
-
-
 function onFileChanged(event) {
   file.value = event.target.files[0];
 }
@@ -97,6 +93,10 @@ function submitFileInput(){
   formData.append("file", file.value);
 
   pictureStore.uploadPicture(formData, checkinToEdit.value.checkinPoi.poiId);
+
+  cancelWindow();
+  window.location.reload();
+
 }
 
 function openUploadDialog(checkin){
@@ -107,10 +107,16 @@ function openUploadDialog(checkin){
 
 function handleDelete(id){
   checkInStore.deleteCheckin(id)
+  window.location.reload();
 }
 
 function testEndpoint() {
   pictureStore.testEndpoint();
+}
+
+function cancelWindow(){
+  fileInput.value.value = null; // Setzt das Datei-Input zurück
+  dialogVisible.value = false;  // Schließt das Dialog
 }
 
 </script>
@@ -183,7 +189,7 @@ function testEndpoint() {
         />
       </v-card-text>
       <v-card-actions>
-        <v-btn text @click="dialogVisible = false">Cancel</v-btn>
+        <v-btn text @click="cancelWindow">Cancel</v-btn>
         <v-btn color="primary" @click="submitFileInput">Submit</v-btn>
       </v-card-actions>
     </v-card>

@@ -8,7 +8,7 @@ export const usePictureStore = defineStore('picture', {
     }),
     actions:{
         uploadPicture(formdata, poiId){
-            api.post( "/api/uploads/images/" + poiId, formdata, {
+            api.post( "/api/images/checkin/" + poiId, formdata, {
                 headers: { "Content-Type": "multipart/form-data" },
             })
                 .then((response) => {
@@ -19,7 +19,7 @@ export const usePictureStore = defineStore('picture', {
                 });
         },
         getImage(imageId) {
-            api.get("/api/uploads/images/" + imageId, {responseType: 'blob'})
+            api.get("/api/images/images/" + imageId, {responseType: 'blob'})
                 .then(response => {
                     const str = URL.createObjectURL(response.data)
                     this.pictures.push(str)
@@ -28,6 +28,18 @@ export const usePictureStore = defineStore('picture', {
             {
                 console.error("Dingsbums:", error);
             });
+        },
+        async getAllImages() {
+            try {
+                const response = await api.get("/api/images/user");
+                console.log("Bilder:", response.data);  // Debugging
+
+                // Falls das Antwortobjekt eine Liste enthält, zurückgeben
+                return Array.isArray(response.data) ? response.data : [];
+            } catch (error) {
+                console.error("Dingsbums:", error);
+                return [];  // Fehlerfall, zurückgeben eines leeren Arrays
+            }
         }
     }
 })
