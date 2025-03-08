@@ -30,7 +30,9 @@ export const useCheckInStore = defineStore('checkIn', {
                 });
         },
         saveNote(poiId, note) {
-            api.patch(`/api/checkin/${poiId}`)
+            api.patch(`/api/checkin/${poiId}`, {
+                checkinNote : note
+            })
                 .then(result => console.log(result))
                 .catch(error => console.log(error))
             },
