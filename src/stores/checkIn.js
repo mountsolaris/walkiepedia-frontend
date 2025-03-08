@@ -29,9 +29,9 @@ export const useCheckInStore = defineStore('checkIn', {
                     console.error('Error saving data:', error);
                 });
         },
-        saveNote(poiId, checkinNote) {
+        saveNote(poiId, note) {
             api.patch(`/api/checkin/${poiId}`, {
-                checkinNote: checkinNote
+                checkinNote : note
             })
                 .then(result => console.log(result))
                 .catch(error => console.log(error))
