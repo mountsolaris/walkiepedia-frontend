@@ -1,11 +1,10 @@
 <script setup>
-import {usePoiStore} from "@/stores/poi.js";
+import { usePoiStore, useCheckInStore, useAuthStore, useGeoStore } from "@/stores";
 import {onMounted, ref, watch} from "vue";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet-routing-machine";
 import {usePictureStore} from "@/stores/picture.js";
-import {useCheckInStore} from "@/stores/checkIn.js";
 import DashboardCarousel from "@/views/DashboardCarousel.vue";
 
 const pictureStore = usePictureStore();

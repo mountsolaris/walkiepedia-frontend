@@ -2,13 +2,8 @@
 import {onMounted, watch, ref} from "vue";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import {usePoiStore} from "@/stores/poi.js";
-import {useGeoStore} from "@/stores/geo.js";
+import { usePoiStore, useGeoStore } from "@/stores";
 import "leaflet-routing-machine";
-
-const geoStore = useGeoStore();
-const poiStore = usePoiStore();
-const url = "https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png";
 
 const props = defineProps({
   radius: {
@@ -16,6 +11,10 @@ const props = defineProps({
     required: true,
   },
 })
+const geoStore = useGeoStore();
+const poiStore = usePoiStore();
+const url = "https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png";
+
 
 let map;
 let poiMarker;
@@ -46,7 +45,7 @@ function drawRadiusCircle(lat, lng) {
   }).addTo(map);
 }
 
-// FUNKTION FÜR DAS SETZEN DER KARTE
+// Funktion für das Setzen der Karte
 
 function setMapAndRadius(lat, lon) {
   map.setView([lat, lon], 15);

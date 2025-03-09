@@ -11,7 +11,7 @@ export const usePoiStore = defineStore('poi', {
     }),
     actions: {
         loadPoi(lat, lon, radius = 200) {
-            axios.get('/api/random', {
+            return axios.get('/api/random', {
                 params: {
                     lat: lat,
                     lon: lon,
