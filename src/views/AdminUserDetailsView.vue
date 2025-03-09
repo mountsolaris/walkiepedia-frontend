@@ -16,7 +16,6 @@ const user = computed(() => store.user.find((u) => u.userId === userId));
 const username = ref('');
 const email = ref('');
 
-// **Werte aktualisieren, wenn `user` sich ändert**
 watch(user, (newUser) => {
   if (newUser) {
     username.value = newUser.username;
@@ -24,7 +23,6 @@ watch(user, (newUser) => {
   }
 }, { immediate: true });
 
-// **Funktion zum Speichern**
 const editUser = () => {
   const updatedUser = {
     username: username.value,
@@ -44,8 +42,8 @@ const editUser = () => {
                         <v-text-field hint="Name" v-model="username" /><br>
                         <v-text-field hint="E-Mail-Addresse" v-model="email"/>
                         <v-btn type="submit" color="blue-lighten-2">Save</v-btn>
+                  <p>{{store.updatedMessage}}</p>
                 </v-card-text>
-              <p>{{store.updatedMessage}}</p>
             </v-card>
         </v-row>
       </v-form>

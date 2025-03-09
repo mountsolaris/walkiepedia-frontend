@@ -7,7 +7,6 @@ import { usePictureStore } from "@/stores/picture.js";
 import { VFileUpload } from 'vuetify/labs/VFileUpload';
 import {usePoiStore} from "@/stores/poi.js";
 
-
 const route = useRoute();
 const checkInStore = useCheckInStore();
 const pictureStore = usePictureStore();
@@ -21,6 +20,12 @@ const checkin = checkInStore.getCheckinByPoiId(poiId.value);
 
 async function saveNote(poiId, note) {
   await checkInStore.saveNote(poiId, note);
+  checkInStore.successMessage = true;
+  setTimeout(
+      () => {
+        checkInStore.successMessage = false;
+      }, 60000
+  )
 }
 
 //Bild-Upload:
@@ -40,6 +45,7 @@ async function submitFileInput(){
   console.log("POI-ID:", poiId.value);
   await pictureStore.uploadPicture(formData, poiId.value);
 }
+
 
 </script>
 
@@ -65,7 +71,10 @@ async function submitFileInput(){
     <v-row class="pt-3">
       <v-card class="v-col-12 v-col-md-6">
         <v-textarea v-model="checkin.note"></v-textarea>
-        <v-btn @click="saveNote(poiId, checkin.note)">Save</v-btn>
+        <v-btn @click="saveNote(poiId, checkin.note)">
+          Save
+        </v-btn>
+        <span class="mdi mdi-check-outline" v-if="checkInStore.successMessage"></span>
       </v-card>
       <v-card class="v-col-12 v-col-md-6">
         <!--<v-form @submit.prevent="submitFileInput" v-if="!checkInStore.getCheckinByPoiId(poiId).imageId">
