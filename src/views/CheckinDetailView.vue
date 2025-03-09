@@ -1,10 +1,11 @@
 <script setup>
 import { useRoute } from "vue-router";
-import {computed} from "vue";
+import {computed, onMounted} from "vue";
 import { ref } from 'vue';
 import { useCheckInStore } from "@/stores/checkIn.js";
 import { usePictureStore } from "@/stores/picture.js";
 import { VFileUpload } from 'vuetify/labs/VFileUpload';
+import {usePoiStore} from "@/stores/poi.js";
 
 
 const route = useRoute();
@@ -15,6 +16,9 @@ const poiId = computed(() => parseInt(route.params.poiId));
 
 const checkin = checkInStore.getCheckinByPoiId(poiId.value);
 
+//const userImage = pictureStore.getImageUrl(1);
+//console.log("User-Image:", userImage);
+
 async function saveNote(poiId, note) {
   await checkInStore.saveNote(poiId, note);
 }
@@ -22,23 +26,25 @@ async function saveNote(poiId, note) {
 //Bild-Upload:
 const file = ref(null);
 const fileInput = ref(null);
+const picture = ref(null);
 
 function onFileChanged(event) {
   file.value = event.target.files[0];
 }
 
-function submitFileInput(){
+async function submitFileInput(){
   const formData = new FormData();
   formData.append("file", file.value);
+  console.log(pictureStore.pictures)
 
-  pictureStore.uploadPicture(formData, poiId);
+  console.log("POI-ID:", poiId.value);
+  await pictureStore.uploadPicture(formData, poiId.value);
 }
-
 
 </script>
 
 <template>
-  <v-container>
+  <v-container >
     <v-row justify="center" class="mt-7">
       <h1>I WAS HERE</h1>
     </v-row>
@@ -52,7 +58,7 @@ function submitFileInput(){
         </v-card-text>
       </v-card>
       <!-- Nachfolgende Card wird nur angezeigt, wenn poiImageUrl nicht 0: -->
-      <v-card class="v-col-12 v-col-md-4" v-if="checkin.checkinPoi.poiImageUrl">
+      <v-card class="v-col-12 v-col-md-4" v-if="checkin">
         <v-img max-height="250" :src="checkin.checkinPoi.poiImageUrl"></v-img>
       </v-card>
     </v-row>
@@ -62,12 +68,13 @@ function submitFileInput(){
         <v-btn @click="saveNote(poiId, checkin.note)">Save</v-btn>
       </v-card>
       <v-card class="v-col-12 v-col-md-6">
-        Hier soll das Bild hin bzw. Bild-Upload-Möglichkeit<br>
-        Image ID: {{ checkInStore.getCheckinByPoiId(poiId).imageId }}
-        <v-form @submit.prevent="submitFileInput">
+        <!--<v-form @submit.prevent="submitFileInput" v-if="!checkInStore.getCheckinByPoiId(poiId).imageId">
           <v-file-input label="Upload image" clearable type="file" ref="fileInput" @change="onFileChanged($event)" accept="image/*"></v-file-input>
           <v-btn type="submit">Save</v-btn>
-        </v-form>
+        </v-form>-->
+        <v-card v-if="checkInStore.getCheckinByPoiId(poiId).imageId">
+          <v-img max-height="250" :src="'http://localhost:8080/api/images/images/' + checkInStore.getCheckinByPoiId(poiId).imageId"></v-img>
+        </v-card>
       </v-card>
     </v-row>
     <v-row justify="center">
@@ -79,6 +86,7 @@ function submitFileInput(){
       <v-btn class="mt-7" to="/dashboard" color="secondary">Return to Dashboard</v-btn>
     </v-row>
     <v-row>
+
       <!--
       <br>
       <h3>Hilfsansicht - ZU LÖSCHEN -Gesamter Checkin:</h3>

@@ -96,6 +96,7 @@ function submitFileInput(){
 
   cancelWindow();
   window.location.reload();
+  console.log("Picturestore:" + pictureStore.pictures);
 
 }
 
