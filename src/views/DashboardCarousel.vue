@@ -34,11 +34,11 @@ onMounted(async () => {
     <!-- Überprüfen, ob es Bilder gibt -->
     <v-carousel v-if="allImages.length > 0">
       <v-carousel-item
-          v-for="(image, index) in allImages" :key="index"
+          v-for="(image, index) in allImages"
+          :key="index"
           :src="image.url"
           cover
       >
-        <img :src="image.url" alt="Bild" class="w-100" />
       </v-carousel-item>
     </v-carousel>
 
@@ -48,5 +48,12 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+@media (max-width: 600px) {
+  v-carousel-item img{
+    object-fit: contain;
+    width: 100%;
+    height: auto;
+  }
 
+}
 </style>

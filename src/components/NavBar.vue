@@ -34,7 +34,7 @@ router.push("/");
       v-model="drawer"
       temporary
       location="right"
-      class="custom-drawer"
+      class="custom-drawer hidden-md-and-up"
   >
     <v-list class="menu-list">
       <v-list-item @click="router.push('/')">Home</v-list-item>
@@ -55,8 +55,7 @@ router.push("/");
 }
 
 .custom-drawer {
-  position: absolute !important;
-  ;
+  overflow: hidden;
 }
 
 </style>
