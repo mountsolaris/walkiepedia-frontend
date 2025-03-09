@@ -33,7 +33,7 @@ router.push("/");
   <v-navigation-drawer
       v-model="drawer"
       temporary
-      right
+      location="right"
       class="custom-drawer"
   >
     <v-list class="menu-list">
@@ -56,6 +56,7 @@ router.push("/");
 
 .custom-drawer {
   position: absolute !important;
+  ;
 }
 
 </style>

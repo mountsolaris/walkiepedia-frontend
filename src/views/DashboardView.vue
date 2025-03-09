@@ -88,13 +88,13 @@ const fileInput = ref(null);
 const dialogVisible = ref(false);
 const checkinToEdit = ref();
 
-function submitFileInput(){
+async function submitFileInput(){
   const formData = new FormData();
   formData.append("file", file.value);
 
   pictureStore.uploadPicture(formData, checkinToEdit.value.checkinPoi.poiId);
 
-  cancelWindow();
+  //cancelWindow();
   window.location.reload();
   console.log("Picturestore:" + pictureStore.pictures);
 
