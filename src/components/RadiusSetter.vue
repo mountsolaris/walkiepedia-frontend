@@ -110,6 +110,7 @@ function geoQuery(radius) {
 
 function closeDialogAndEmptyPoi() {
   isActive.value = false;
+  poiStore.emptyPoi();
 }
 
 function savePoi() {
