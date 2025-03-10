@@ -52,7 +52,7 @@ async function submitFileInput(){
 <template>
   <v-container >
     <v-row justify="center" class="mt-7">
-      <h1>I WAS HERE</h1>
+      <h1>Details</h1>
     </v-row>
     <v-row class="mt-7">
       <v-card class="v-col-12 v-col-md-8">
