@@ -117,11 +117,6 @@ function geoQuery(radius) {
   )
 }
 
-function closeDialogAndEmptyPoi() {
-  isActive.value = false;
-  poiStore.emptyPoi();
-}
-
 function saveCheckin() {
   checkInStore.checkinAtPoi(publicCheckin.value);
 }
@@ -136,7 +131,7 @@ function handleSave() {
     }
     if (isNear.value === true) {
       if (authStore.token) {
-        savePoi();
+        saveCheckin();
         clickedSave.value = true;
       } else if (authStore.token === null) {
         if (confirm("Please log in to save a Point of Interest. Click OK to go to the login page.")) {
