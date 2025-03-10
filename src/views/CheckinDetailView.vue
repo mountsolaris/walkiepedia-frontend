@@ -97,7 +97,7 @@ async function submitFileInput(){
     </v-row>
     <v-row>
       <v-row>
-        <CheckedinUsers/>
+        <!-- <CheckedinUsers :poi-id="poiStore.poi.poiId" /> -->
       </v-row>
 
       <!--
