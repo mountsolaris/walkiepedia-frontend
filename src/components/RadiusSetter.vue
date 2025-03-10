@@ -1,6 +1,5 @@
 <script setup>
-import {watch, onUnmounted, ref, nextTick} from 'vue';
-import { usePoiStore, useCheckInStore, useAuthStore, useGeoStore } from "@/stores";
+import {nextTick} from 'vue';
 import {watch, onUnmounted, ref, computed} from 'vue';
 import {usePoiStore, useCheckInStore, useAuthStore, usePictureStore, useGeoStore} from "@/stores";
 import router from "@/router/index.js";
@@ -115,11 +114,6 @@ function geoQuery(radius) {
         loadPoi();
       }
   )
-}
-
-function closeDialogAndEmptyPoi() {
-  isActive.value = false;
-  poiStore.emptyPoi();
 }
 
 function savePoi() {
