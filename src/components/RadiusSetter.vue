@@ -2,6 +2,7 @@
 import {watch, onUnmounted, ref, computed} from 'vue';
 import {usePoiStore, useCheckInStore, useAuthStore, usePictureStore, useGeoStore} from "@/stores";
 import router from "@/router/index.js";
+import CheckedinUsers from "@/components/CheckedinUsers.vue";
 
 const emit = defineEmits(["update:modelValue"]);
 
@@ -200,6 +201,9 @@ async function closeDialogAndEmptyPoi(isActive) {
               {{ poiStore.poi.body }}<br><br>
               <strong v-if="poiStore.poi.title"><a target="_blank" :href="poiStore.poi.url">Read More</a></strong>
             </v-card-text>
+
+            <CheckedinUsers :poi-id="poiStore.poi.poiId" />
+
             <v-switch
                 v-model="publicCheckin"
                 color="blue"

@@ -4,6 +4,7 @@ import {computed, onMounted} from "vue";
 import { ref } from 'vue';
 import { useCheckInStore } from "@/stores/checkIn.js";
 import { usePictureStore } from "@/stores/picture.js";
+import CheckedinUsers from "@/components/CheckedinUsers.vue";
 import { VFileUpload } from 'vuetify/labs/VFileUpload';
 import {usePoiStore} from "@/stores/poi.js";
 
@@ -70,7 +71,7 @@ async function submitFileInput(){
     </v-row>
     <v-row class="pt-3">
       <v-card class="v-col-12 v-col-md-6">
-        <v-textarea v-model="checkin.note"></v-textarea>
+        <v-textarea v-model="checkin.note" clearable></v-textarea>
         <v-btn @click="saveNote(poiId, checkin.note)">
           Save
         </v-btn>
@@ -94,6 +95,10 @@ async function submitFileInput(){
     <v-row justify="center">
       <v-btn class="mt-7" to="/dashboard" color="secondary">Return to Dashboard</v-btn>
     </v-row>
+
+    <CheckedinUsers :poiId="poiId" class="mt-10"></CheckedinUsers>
+
+
     <v-row>
 
       <!--
