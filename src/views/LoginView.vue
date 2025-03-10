@@ -42,6 +42,7 @@ import router from "@/router/index.js";
                 placeholder="Bitte Passwort eingeben"
                 variant="underlined"
             ></v-text-field>
+            <p class="errorMessage">{{store.errorMessage}}</p>
           </v-container>
 
           <v-divider></v-divider>
@@ -65,7 +66,11 @@ import router from "@/router/index.js";
   display: flex;
   justify-content: center; /* Centers horizontally */
   align-items: center; /* Centers vertically */
+}
 
+.errorMessage {
+  color: red;
+  text-align: center;
 }
 
 </style>
