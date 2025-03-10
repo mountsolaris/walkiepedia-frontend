@@ -1,7 +1,64 @@
 <script setup>
-import { ref } from 'vue';
+import {computed, onUnmounted, ref, defineEmits, watch, nextTick} from 'vue';
+import { usePoiStore, useCheckInStore } from "@/stores";
+import router from "@/router/index.js";
 
+const poiStore = usePoiStore();
+const checkInStore = useCheckInStore();
+const publicCheckin = ref(false);
+const clickedSave = ref(false);
 const isExpanded = ref(false);
+
+const poiImageUrl = computed(() =>
+    poiStore.poi.imageUrl || (poiStore.poi.imageId > 0
+        ? pictureStore.getImage(poiStore.poi.imageId)
+        : new URL("/img/Symbolbild.jpg", window.location.origin).href)
+);
+
+watch(
+    () => poiStore.poi,
+    (newValue) => {
+      console.log("Watcher ausgelöst", newValue);
+    }
+);
+
+function saveCheckin() {
+  checkInStore.checkinAtPoi(publicCheckin.value);
+}
+
+
+function handleSave() {
+  setTimeout(() =>
+      {
+        if (!isNear.value) {
+          alert("You have to be near the Point of Interest to check in!");
+          return
+        }
+        if (isNear.value === true) {
+          if (authStore.token) {
+            saveCheckin();
+            clickedSave.value = true;
+          } else if (authStore.token === null) {
+            if (confirm("Please log in to save a Point of Interest. Click OK to go to the login page.")) {
+              nextTick(() => {
+                console.log("Redirecting to login...");
+                router.push("/login").catch((error) => {
+                  console.error("Navigation error:", error);
+                });
+              });
+            }
+          }
+        }
+      }, 1500
+  )
+}
+
+
+async function closeDialogAndEmptyPoi(isActive) {
+  await poiStore.emptyPoi();
+  isActive.value = false;
+}
+
 </script>
 
 <template>
@@ -22,7 +79,36 @@ const isExpanded = ref(false);
       </div>
 
       <v-card>
-        <!-- Inhalt hier einfügen -->
+        <v-img :src="poiImageUrl"/>
+        <v-card-item>
+          <v-card-title>
+            <v-text-field variant="underlined" loading v-if="!poiStore.poi.title">Please wait, your Point of
+              Interest is loading...
+            </v-text-field>
+            {{ poiStore.poi.title }}
+          </v-card-title>
+        </v-card-item>
+        <v-card-text>
+          {{ poiStore.poi.body }}<br><br>
+          <strong v-if="poiStore.poi.title"><a target="_blank" :href="poiStore.poi.url">Read More</a></strong>
+        </v-card-text>
+        <v-switch
+            v-model="publicCheckin"
+            color="blue"
+            label="public"
+            hide-details
+            class="switchButton"
+        ></v-switch>
+        <v-btn color="green" @click="handleSave">
+          Check-in
+        </v-btn>
+        <v-btn display="block" @pointerdown="closeDialogAndEmptyPoi(isActive)">Cancel</v-btn>
+        <p v-if="clickedSave" class="updateMessage">{{ checkInStore.updatedMessageCheckIn }}</p>
+        <p v-if="clickedSave">
+          <a>
+            <router-link to="/dashboard" class="goToDashboardMessage">Go to Dashboard</router-link>
+          </a>
+        </p>
       </v-card>
 
     </v-navigation-drawer>

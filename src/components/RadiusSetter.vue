@@ -2,8 +2,7 @@
 import {watch, onUnmounted, ref, computed} from 'vue';
 import {usePoiStore, useCheckInStore, useAuthStore, usePictureStore, useGeoStore} from "@/stores";
 import router from "@/router/index.js";
-
-const emit = defineEmits(["update:modelValue"]);
+import Drawer from "@/components/Drawer.vue";
 
 const authStore = useAuthStore();
 const geoStore = useGeoStore();
@@ -20,7 +19,7 @@ const radius = ref(200);
 const intervalId = ref(null);
 const clickedSave = ref(false);
 const publicCheckin = ref(false);
-
+const emit = defineEmits(["update:modelValue"]);
 
 
 // Watcher für den Radius, der an die Map und den Poi-Store übergeben wird.
@@ -227,6 +226,9 @@ async function closeDialogAndEmptyPoi(isActive) {
       </v-dialog>
     </v-row>
   </v-container>
+
+  <drawer />
+
 </template>
 
 <style scoped>
