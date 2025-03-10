@@ -4,6 +4,7 @@ import {computed, onMounted} from "vue";
 import { ref } from 'vue';
 import { useCheckInStore } from "@/stores/checkIn.js";
 import { usePictureStore } from "@/stores/picture.js";
+import CheckedinUsers from "@/components/CheckedinUsers.vue";
 import { VFileUpload } from 'vuetify/labs/VFileUpload';
 import {usePoiStore} from "@/stores/poi.js";
 
@@ -95,6 +96,9 @@ async function submitFileInput(){
       <v-btn class="mt-7" to="/dashboard" color="secondary">Return to Dashboard</v-btn>
     </v-row>
     <v-row>
+      <v-row>
+        <CheckedinUsers/>
+      </v-row>
 
       <!--
       <br>
