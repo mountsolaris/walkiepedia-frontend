@@ -49,9 +49,6 @@ function handleSave(){
   if (authStore.token){
     savePOI();
     clickedSave.value = true;
-    setTimeout(() => {
-      clickedSave.value = false;
-    }, 3000);
   } else {
     if (confirm("Please log in to save a Point of Interest. Click OK to go to the login page.")) {
       router.push("/login");
