@@ -18,8 +18,10 @@ const targetLon = ref(null)
 const isNear = ref(false)
 const radius = ref(200);
 const intervalId = ref(null);
-const switchOn = ref(false);
 const clickedSave = ref(false);
+const publicCheckin = ref(false);
+
+
 
 // Watcher für den Radius, der an die Map und den Poi-Store übergeben wird.
 // Sowie Watcher für die aktuellen Koordinaten (durch Geolocation oder Fallback).
@@ -121,7 +123,7 @@ function closeDialogAndEmptyPoi() {
 }
 
 function saveCheckin() {
-  checkInStore.checkinAtPoi();
+  checkInStore.checkinAtPoi(publicCheckin.value);
 }
 
 
@@ -187,10 +189,9 @@ onUnmounted(() => {
               <strong v-if="poiStore.poi.title"><a target="_blank" :href="poiStore.poi.url">Read More</a></strong>
             </v-card-text>
             <v-switch
-                v-model="switchOn"
+                v-model="publicCheckin"
                 color="blue"
                 label="public"
-                value="orange"
                 hide-details
                 class="switchButton"
             ></v-switch>
