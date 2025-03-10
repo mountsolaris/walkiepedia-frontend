@@ -66,11 +66,9 @@ export const useAuthStore = defineStore('auth', {
                         if (data.role === 'Administrator') {
                             console.log("Navigiere zu Admin...");
                             console.log("Das ist in meinem Store " + this.user);
-                            this.errorMessage = ""
                             router.push({ name: 'admin' });
                         } else {
                             console.log("Navigiere zu Dashboard...");
-                            this.errorMessage = ""
                             router.push({ name: 'dashboard' });
                         }
                     } else {
@@ -78,8 +76,8 @@ export const useAuthStore = defineStore('auth', {
                     }
                 })
                 .catch(error => {
-                    this.errorMessage = "Username or password is incorrect!";
-                });
+                    console.error("Fehler beim Einloggen:", error);
+                            });
         },
         logout() {
             this.token = null;

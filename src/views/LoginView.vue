@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import {ref, watch} from 'vue';
 import {useAuthStore} from "@/stores/auth.js";
 import router from "@/router/index.js";
 
@@ -13,6 +13,16 @@ import router from "@/router/index.js";
   function login() {
     store.login(username.value, password.value)
   }
+
+  watch: {
+    console.log("Ich war hier :)")
+    if (true){
+      setTimeout(() => {
+        console.log("Ich war auch hier :)")
+        store.errorMessage = ''
+      }, 9000)
+    }
+}
 </script>
 
 <template>
