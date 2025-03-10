@@ -7,7 +7,8 @@ import {usePoiStore} from "@/stores/poi.js";
 export const useCheckInStore = defineStore('checkIn', {
   state:() =>({
     checkins: [],
-    updatedMessageCheckIn: ""
+    updatedMessageCheckIn: "",
+    successMessage: false
   }),
     actions:{
         checkinAtPoi() {
@@ -33,7 +34,10 @@ export const useCheckInStore = defineStore('checkIn', {
             api.patch(`/api/checkin/${poiId}`, {
                 checkinNote : note
             })
-                .then(result => console.log(result))
+                .then(result => {
+                    console.log(result)
+                    this.successMessage = true;
+                })
                 .catch(error => console.log(error))
             },
             getCheckinsByUser(){
@@ -47,12 +51,14 @@ export const useCheckInStore = defineStore('checkIn', {
                 });
         },
         getCheckinByPoiId(poiId){
+            console.log(this.checkins)
             return this.checkins.find(checkin => checkin.checkinPoi.poiId === poiId);
         },
         deleteCheckin(poiId) {
             api.delete(`/api/checkin/${poiId}`)
                 .then(result => {
                     this.checkins = this.checkins.filter(item => item.checkinPoi.poiId !== poiId);
+                    window.location.reload()
                 })
                 .catch(error => {
                     console.error('Error deleting checkin:', error);

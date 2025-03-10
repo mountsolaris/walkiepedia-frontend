@@ -1,6 +1,8 @@
 <script setup>
 import { RouterLink, RouterView } from 'vue-router'
 import NavBar from "@/components/NavBar.vue";
+import {onMounted} from "vue";
+
 </script>
 
 <template>

@@ -87,14 +87,15 @@ const fileInput = ref(null);
 const dialogVisible = ref(false);
 const checkinToEdit = ref();
 
-function submitFileInput(){
+async function submitFileInput(){
   const formData = new FormData();
   formData.append("file", file.value);
 
   pictureStore.uploadPicture(formData, checkinToEdit.value.checkinPoi.poiId);
 
-  cancelWindow();
+  //cancelWindow();
   window.location.reload();
+  console.log("Picturestore:" + pictureStore.pictures);
 
 }
 
@@ -148,18 +149,18 @@ function cancelWindow(){
           <v-list activatable="activatable">
             <v-list>
               <v-list-item v-for="checkin in checkInStore.checkins"> <!-- ALT: v-for="(checkin, index) in checkInStore.checkins" :key="index"> -->
-                <v-row>
-                  <v-col>
+                <v-row class="d-flex align-center">
+                  <v-col class="d-flex" style="flex-grow: 1; width: 100%;">
                     <RouterLink :to="'/checkin/' + checkin.checkinPoi.poiId" class="checkInPOITitle">{{checkin.checkinPoi.poiTitle}}</RouterLink>
                   </v-col>
-                  <v-col cols="auto" class="text-right">
-                    <v-btn color="primary" @click="handleDelete(checkin.checkinPoi.poiId)">
+                  <v-col cols="auto" class="d-flex justify-start button-group">
+                    <v-btn color="primary" @click="handleDelete(checkin.checkinPoi.poiId)" class="mb-2 mb-md-0">
                       <v-icon>mdi-delete</v-icon>
                     </v-btn>
-                    <v-btn color="secondary"  @click="openUploadDialog(checkin)" class="ml-1">
+                    <v-btn color="secondary"  @click="openUploadDialog(checkin)" class="ml-1 mb-2 mb-md-0">
                       <v-icon>mdi-camera</v-icon>
                     </v-btn>
-                    <v-btn color="secondary"  @click="testEndpoint" class="ml-1">
+                    <v-btn color="secondary"  @click="testEndpoint" class="ml-1 mb-2 mb-md-0">
                       <v-icon>mdi-eye</v-icon>
                     </v-btn>
                   </v-col>
@@ -197,9 +198,17 @@ function cancelWindow(){
 
 
 <style scoped>
+@media (max-width: 600px){
+  .button-group{
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+}
 
 .checkInPOITitle {
   color: black;
+  width: 100%;
 }
 
 .title h1{
@@ -215,12 +224,6 @@ function cancelWindow(){
   margin-bottom: 20px;
 }
 
-.container{
-display: flex;
-  justify-content: flex-end;
-  width: 100%;
-}
-
 .text-right{
   display: flex;
   justify-content: flex-end;
@@ -233,5 +236,13 @@ display: flex;
 }
 .d-none {
   display: none;
+}
+
+.checkInPOITitle{
+  color: black;
+  text-align: left; /* Sicherstellen, dass der Titel immer links ausgerichtet ist */
+  white-space: nowrap; /* Verhindert, dass der Text umbricht, falls zu lang */
+  overflow: hidden; /* Verhindert Überlauf */
+  text-overflow: ellipsis;
 }
 </style>

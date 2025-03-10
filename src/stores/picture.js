@@ -13,6 +13,8 @@ export const usePictureStore = defineStore('picture', {
             })
                 .then((response) => {
                     console.log("Upload erfolgreich:", response.data);
+                    console.log("Picturestore: " + this.pictures)
+                    return response.data;
                 })
                 .catch((error) => {
                     console.error("Upload fehlgeschlagen:", error);
@@ -23,12 +25,24 @@ export const usePictureStore = defineStore('picture', {
                 .then(response => {
                     const str = URL.createObjectURL(response.data)
                     this.pictures.push(str)
+                    //console.log(this.pictures)
                 })
                 .catch((error) =>
             {
                 console.error("Dingsbums:", error);
             });
-        },
+        }
+        /*getImageUrl(imageId) {
+            api.get("/api/images/images/imgUrl/" + imageId)
+                .then(response => {
+                    return response.data;
+                })
+                .catch((error) =>
+            {
+                console.error("Dingsbums:", error);
+            });
+
+        }*/,
         async getAllImages() {
             try {
                 const response = await api.get("/api/images/user");
