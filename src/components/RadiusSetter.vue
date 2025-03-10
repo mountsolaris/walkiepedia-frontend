@@ -49,7 +49,7 @@ watch(
 
         intervalId.value = setInterval(() => {
           calculateDistanceToPoi();
-        }, 5000);
+        }, 1500);
       } else if (!lat || !lon) {
         // Falls kein POI mehr da ist → Intervall stoppen
         if (intervalId.value) {
@@ -128,25 +128,42 @@ function saveCheckin() {
 
 
 function handleSave() {
-  if (authStore.token) {
-    saveCheckin();
-    clickedSave.value = true;
-  } else {
-    if (confirm("Please log in to save a Point of Interest. Click OK to go to the login page.")) {
-      router.push("/login");
+  setTimeout(() =>
+  {
+    if (!isNear.value) {
+      alert("You have to be near the Point of Interest to check in!");
+      return
     }
-  }
-
+    if (isNear.value === true) {
+      if (authStore.token) {
+        savePoi();
+        clickedSave.value = true;
+      } else if (authStore.token === null) {
+        if (confirm("Please log in to save a Point of Interest. Click OK to go to the login page.")) {
+          nextTick(() => {
+            console.log("Redirecting to login...");
+            router.push("/login").catch((error) => {
+              console.error("Navigation error:", error);
+            });
+          });
+        }
+      }
+    }
+  }, 1500
+)
 }
 
-onUnmounted(() => {
-  if (intervalId.value) {
-    clearInterval(intervalId.value);
-    intervalId.value = null; // Interval-ID zurücksetzen
-  }
-});
+  onUnmounted(() => {
+    if (intervalId.value) {
+      clearInterval(intervalId.value);
+      intervalId.value = null; // Interval-ID zurücksetzen
+    }
+  });
 
-
+async function closeDialogAndEmptyPoi(isActive) {
+  await poiStore.emptyPoi();
+  isActive.value = false;
+}
 </script>
 
 <template>
@@ -195,10 +212,12 @@ onUnmounted(() => {
                 hide-details
                 class="switchButton"
             ></v-switch>
+            <!--
             <v-btn color="blue-lighten-2" class="saveButton" @click="handleSave">
               <v-icon>mdi-book</v-icon>
-            </v-btn>
-            <v-btn :disabled="!isNear" color="green" @click="handleSave">
+            </v-btn>-->
+            <!-- :disabled="!isNear"-->
+            <v-btn color="green" @click="handleSave">
               Check-in
             </v-btn>
             <v-btn display="block" @pointerdown="closeDialogAndEmptyPoi(isActive)">Cancel</v-btn>

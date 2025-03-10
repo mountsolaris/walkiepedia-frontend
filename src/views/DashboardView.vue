@@ -90,11 +90,11 @@ const checkinToEdit = ref();
 async function submitFileInput(){
   const formData = new FormData();
   formData.append("file", file.value);
-
+  console.log(formData)
   pictureStore.uploadPicture(formData, checkinToEdit.value.checkinPoi.poiId);
 
   //cancelWindow();
-  window.location.reload();
+  //window.location.reload();
   console.log("Picturestore:" + pictureStore.pictures);
 
 }
@@ -159,9 +159,6 @@ function cancelWindow(){
                     </v-btn>
                     <v-btn color="secondary"  @click="openUploadDialog(checkin)" class="ml-1 mb-2 mb-md-0">
                       <v-icon>mdi-camera</v-icon>
-                    </v-btn>
-                    <v-btn color="secondary"  @click="testEndpoint" class="ml-1 mb-2 mb-md-0">
-                      <v-icon>mdi-eye</v-icon>
                     </v-btn>
                   </v-col>
                 </v-row>
