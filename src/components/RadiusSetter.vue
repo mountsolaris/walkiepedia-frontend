@@ -1,7 +1,6 @@
 <script setup>
 import {watch, onUnmounted, ref, computed} from 'vue';
 import {usePoiStore, useCheckInStore, useAuthStore, usePictureStore, useGeoStore} from "@/stores";
-import router from "@/router/index.js";
 import Drawer from "@/components/Drawer.vue";
 
 const authStore = useAuthStore();
@@ -14,7 +13,6 @@ const lat = ref(null);
 const lon = ref(null);
 const targetLat = ref(null)
 const targetLon = ref(null)
-const isNear = ref(false)
 const radius = ref(200);
 const intervalId = ref(null);
 const clickedSave = ref(false);
@@ -78,11 +76,11 @@ function loadPoi() {
       });
 }
 
-const poiImageUrl = computed(() =>
-    poiStore.poi.imageUrl || (poiStore.poi.imageId > 0
-        ? pictureStore.getImage(poiStore.poi.imageId)
-        : new URL("/img/Symbolbild.jpg", window.location.origin).href)
-);
+// const poiImageUrl = computed(() =>
+//     poiStore.poi.imageUrl || (poiStore.poi.imageId > 0
+//         ? pictureStore.getImage(poiStore.poi.imageId)
+//         : new URL("/img/Symbolbild.jpg", window.location.origin).href)
+// );
 
 function calculateDistanceToPoi() {
   if (!navigator.geolocation) {
@@ -95,7 +93,7 @@ function calculateDistanceToPoi() {
         lon.value = position.coords.longitude;
         console.log(`lat=${lat.value}, lon=${lon.value}`);
         const distance = geoStore.calculateDistance(lat.value, lon.value, targetLat.value, targetLon.value);
-        isNear.value = distance < 500;
+        geoStore.isNear = distance < 500;
       },
       (error) => {
         console.error(error.message)
@@ -116,36 +114,37 @@ function geoQuery(radius) {
   )
 }
 
-function saveCheckin() {
-  checkInStore.checkinAtPoi(publicCheckin.value);
-}
+//
+// function saveCheckin() {
+//   checkInStore.checkinAtPoi(publicCheckin.value);
+// }
 
 
-function handleSave() {
-  setTimeout(() =>
-  {
-    if (!isNear.value) {
-      alert("You have to be near the Point of Interest to check in!");
-      return
-    }
-    if (isNear.value === true) {
-      if (authStore.token) {
-        saveCheckin();
-        clickedSave.value = true;
-      } else if (authStore.token === null) {
-        if (confirm("Please log in to save a Point of Interest. Click OK to go to the login page.")) {
-          nextTick(() => {
-            console.log("Redirecting to login...");
-            router.push("/login").catch((error) => {
-              console.error("Navigation error:", error);
-            });
-          });
-        }
-      }
-    }
-  }, 1500
-)
-}
+// function handleSave() {
+//   setTimeout(() =>
+//   {
+//     if (!isNear.value) {
+//       alert("You have to be near the Point of Interest to check in!");
+//       return
+//     }
+//     if (isNear.value === true) {
+//       if (authStore.token) {
+//         saveCheckin();
+//         clickedSave.value = true;
+//       } else if (authStore.token === null) {
+//         if (confirm("Please log in to save a Point of Interest. Click OK to go to the login page.")) {
+//           nextTick(() => {
+//             console.log("Redirecting to login...");
+//             router.push("/login").catch((error) => {
+//               console.error("Navigation error:", error);
+//             });
+//           });
+//         }
+//       }
+//     }
+//   }, 1500
+// )
+// }
 
   onUnmounted(() => {
     if (intervalId.value) {
@@ -153,17 +152,17 @@ function handleSave() {
       intervalId.value = null; // Interval-ID zurücksetzen
     }
   });
-
-async function closeDialogAndEmptyPoi(isActive) {
-  await poiStore.emptyPoi();
-  isActive.value = false;
-}
+//
+// async function closeDialogAndEmptyPoi(isActive) {
+//   await poiStore.emptyPoi();
+//   isActive.value = false;
+// }
 </script>
 
 <template>
   <v-container max-width="600px">
     <v-row class="mt-16 mb-10" justify="center">
-      Choose the radius of your Point of Interest
+Wie weit möchtest du wandern?
     </v-row>
     <v-row>
       <v-slider
@@ -179,52 +178,57 @@ async function closeDialogAndEmptyPoi(isActive) {
       </v-slider>
     </v-row>
     <v-row justify="center">
-      <v-dialog max-width="500" variant="elevated">
-        <template v-slot:activator="{ props: activate }">
-          <v-btn @click="poiStore.drawer = true">Buhuhu</v-btn>
-          <v-btn @pointerdown="geoQuery(radius)" v-bind="activate" elevation="1" color="primary" class="">Go!</v-btn>
-        </template>
+          <v-btn @pointerdown="geoQuery(radius); poiStore.drawer = true" elevation="1" color="primary">Auf geht's!</v-btn>
 
-        <template v-slot:default="{ isActive }">
-          <v-card>
-            <v-img :src="poiImageUrl"/>
-            <v-card-item>
-              <v-card-title>
-                <v-text-field variant="underlined" loading v-if="!poiStore.poi.title">Please wait, your Point of
-                  Interest is loading...
-                </v-text-field>
-                {{ poiStore.poi.title }}
-              </v-card-title>
-            </v-card-item>
-            <v-card-text>
-              {{ poiStore.poi.body }}<br><br>
-              <strong v-if="poiStore.poi.title"><a target="_blank" :href="poiStore.poi.url">Read More</a></strong>
-            </v-card-text>
-            <v-switch
-                v-model="publicCheckin"
-                color="blue"
-                label="public"
-                hide-details
-                class="switchButton"
-            ></v-switch>
-            <!--
-            <v-btn color="blue-lighten-2" class="saveButton" @click="handleSave">
-              <v-icon>mdi-book</v-icon>
-            </v-btn>-->
-            <!-- :disabled="!isNear"-->
-            <v-btn color="green" @click="handleSave">
-              Check-in
-            </v-btn>
-            <v-btn display="block" @pointerdown="closeDialogAndEmptyPoi(isActive)">Cancel</v-btn>
-            <p v-if="clickedSave" class="updateMessage">{{ checkInStore.updatedMessageCheckIn }}</p>
-            <p v-if="clickedSave">
-              <a>
-                <router-link to="/dashboard" class="goToDashboardMessage">Go to Dashboard</router-link>
-              </a>
-            </p>
-          </v-card>
-        </template>
-      </v-dialog>
+
+<!--      <v-dialog max-width="500" variant="elevated">-->
+<!--        <template v-slot:activator="{ props: activate }">-->
+<!--          <v-btn @pointerdown="geoQuery(radius); poiStore.drawer = true" v-bind="activate" elevation="1" color="primary" class="">Go!</v-btn>-->
+<!--        </template>-->
+
+<!--        <template v-slot:default="{ isActive }">-->
+<!--          <v-card>-->
+<!--            <v-img :src="poiImageUrl"/>-->
+<!--            <v-card-item>-->
+<!--              <v-card-title>-->
+<!--                <v-text-field variant="underlined" loading v-if="!poiStore.poi.title">Please wait, your Point of-->
+<!--                  Interest is loading...-->
+<!--                </v-text-field>-->
+<!--                {{ poiStore.poi.title }}-->
+<!--              </v-card-title>-->
+<!--            </v-card-item>-->
+<!--            <v-card-text>-->
+<!--              {{ poiStore.poi.body }}<br><br>-->
+<!--              <strong v-if="poiStore.poi.title"><a target="_blank" :href="poiStore.poi.url">Read More</a></strong>-->
+<!--            </v-card-text>-->
+<!--            <v-switch-->
+<!--                v-model="publicCheckin"-->
+<!--                color="blue"-->
+<!--                label="public"-->
+<!--                hide-details-->
+<!--                class="switchButton"-->
+<!--            ></v-switch>-->
+<!--            &lt;!&ndash;-->
+<!--            <v-btn color="blue-lighten-2" class="saveButton" @click="handleSave">-->
+<!--              <v-icon>mdi-book</v-icon>-->
+<!--            </v-btn>&ndash;&gt;-->
+<!--            &lt;!&ndash; :disabled="!isNear"&ndash;&gt;-->
+<!--            <v-btn color="green" @click="handleSave">-->
+<!--              Check-in-->
+<!--            </v-btn>-->
+<!--            <v-btn display="block" @pointerdown="closeDialogAndEmptyPoi(isActive)">Cancel</v-btn>-->
+<!--            <p v-if="clickedSave" class="updateMessage">{{ checkInStore.updatedMessageCheckIn }}</p>-->
+<!--            <p v-if="clickedSave">-->
+<!--              <a>-->
+<!--                <router-link to="/dashboard" class="goToDashboardMessage">Go to Dashboard</router-link>-->
+<!--              </a>-->
+<!--            </p>-->
+<!--          </v-card>-->
+<!--        </template>-->
+
+<!--      </v-dialog>-->
+
+
     </v-row>
   </v-container>
 

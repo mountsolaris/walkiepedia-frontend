@@ -1,4 +1,5 @@
 <template>
+
     <v-container>
       <v-row>
         <v-col class="v-col-12"><h1>About Us</h1></v-col>
@@ -21,11 +22,12 @@
         </v-col>
       </v-row>
     </v-container>
+
 </template>
 
 <style scoped>
 
 </style>
 <script setup lang="ts">
-import Drawer from "@/components/Drawer.vue";
+
 </script>
