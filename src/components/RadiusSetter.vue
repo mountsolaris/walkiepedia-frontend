@@ -181,6 +181,7 @@ async function closeDialogAndEmptyPoi(isActive) {
     <v-row justify="center">
       <v-dialog max-width="500" variant="elevated">
         <template v-slot:activator="{ props: activate }">
+          <v-btn @click="poiStore.drawer = true">Buhuhu</v-btn>
           <v-btn @pointerdown="geoQuery(radius)" v-bind="activate" elevation="1" color="primary" class="">Go!</v-btn>
         </template>
 

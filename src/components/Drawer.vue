@@ -7,7 +7,6 @@ const poiStore = usePoiStore();
 const checkInStore = useCheckInStore();
 const publicCheckin = ref(false);
 const clickedSave = ref(false);
-const isExpanded = ref(false);
 
 const poiImageUrl = computed(() =>
     poiStore.poi.imageUrl || (poiStore.poi.imageId > 0
@@ -67,15 +66,15 @@ async function closeDialogAndEmptyPoi(isActive) {
 
     <!-- Slide-in Panel von LINKS -->
     <v-navigation-drawer
-        v-model="isExpanded"
+        v-model="poiStore.drawer"
         temporary
         left
         class="custom-drawer"
         width="500"
     >
       <!-- Ziehbare Lasche (RELATIV zum Drawer) -->
-      <div class="drawer-handle" @click="isExpanded = !isExpanded">
-        <v-icon>{{ isExpanded ? 'mdi-chevron-left' : 'mdi-chevron-right' }}</v-icon>
+      <div class="drawer-handle" @click="poiStore.drawer = !poiStore.drawer">
+        <v-icon>{{ poiStore.drawer ? 'mdi-chevron-left' : 'mdi-chevron-right' }}</v-icon>
       </div>
 
       <v-card>
