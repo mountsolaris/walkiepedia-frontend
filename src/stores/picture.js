@@ -8,12 +8,14 @@ export const usePictureStore = defineStore('picture', {
     }),
     actions:{
         uploadPicture(formdata, poiId){
+            console.log("Upload Picture: " + formdata)
             api.post( "/api/images/checkin/" + poiId, formdata, {
                 headers: { "Content-Type": "multipart/form-data" },
             })
                 .then((response) => {
                     console.log("Upload erfolgreich:", response.data);
                     console.log("Picturestore: " + this.pictures)
+                    window.location.reload();
                     return response.data;
                 })
                 .catch((error) => {

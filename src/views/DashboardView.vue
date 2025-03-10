@@ -90,11 +90,11 @@ const checkinToEdit = ref();
 async function submitFileInput(){
   const formData = new FormData();
   formData.append("file", file.value);
-
+  console.log(formData)
   pictureStore.uploadPicture(formData, checkinToEdit.value.checkinPoi.poiId);
 
   //cancelWindow();
-  window.location.reload();
+  //window.location.reload();
   console.log("Picturestore:" + pictureStore.pictures);
 
 }
