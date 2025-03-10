@@ -235,11 +235,6 @@ async function closeDialogAndEmptyPoi(isActive) {
 
 <style scoped>
 
-.colorButtonPOI {
-  background-color: #ff9900;
-  font-size: 1.0rem;
-}
-
 .switchButton {
   display: flex;
   justify-content: flex-end;

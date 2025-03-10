@@ -74,11 +74,19 @@ import Entdecken from '@/assets/img/Entdecken.png';
       <v-col cols="12" class="d-flex justify-center mb-5">
         <v-img :src="Entdecken" alt="Teilen" max-width="250px" to="/" />
       </v-col>
+      <v-btn @click="$router.push('/')" class="startseiteButton">
+          Zur Startseite
+      </v-btn>
+
     </v-row>
   </v-container>
 </template>
 
 <style scoped>
+
+.startseiteButton{
+    background-color: #ff9900;
+}
 .text-center {
   text-align: center;
 }
