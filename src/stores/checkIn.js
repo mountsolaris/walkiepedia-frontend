@@ -58,6 +58,7 @@ export const useCheckInStore = defineStore('checkIn', {
             api.delete(`/api/checkin/${poiId}`)
                 .then(result => {
                     this.checkins = this.checkins.filter(item => item.checkinPoi.poiId !== poiId);
+                    window.location.reload()
                 })
                 .catch(error => {
                     console.error('Error deleting checkin:', error);
