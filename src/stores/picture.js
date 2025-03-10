@@ -6,10 +6,10 @@ export const usePictureStore = defineStore('picture', {
     state: () => ({
         pictures: [],
     }),
-    actions:{
-        uploadPicture(formdata, poiId){
-            api.post( "/api/images/checkin/" + poiId, formdata, {
-                headers: { "Content-Type": "multipart/form-data" },
+    actions: {
+        uploadPicture(formdata, poiId) {
+            api.post("/api/images/checkin/" + poiId, formdata, {
+                headers: {"Content-Type": "multipart/form-data"},
             })
                 .then((response) => {
                     console.log("Upload erfolgreich:", response.data);
@@ -21,28 +21,27 @@ export const usePictureStore = defineStore('picture', {
                 });
         },
         getImage(imageId) {
-            api.get("/api/images/images/" + imageId, {responseType: 'blob'})
+            api.get("/api/images/" + imageId, {responseType: 'blob'})
                 .then(response => {
                     const str = URL.createObjectURL(response.data)
                     this.pictures.push(str)
                     //console.log(this.pictures)
                 })
-                .catch((error) =>
-            {
-                console.error("Dingsbums:", error);
-            });
-        }
-        /*getImageUrl(imageId) {
-            api.get("/api/images/images/imgUrl/" + imageId)
-                .then(response => {
-                    return response.data;
-                })
-                .catch((error) =>
-            {
-                console.error("Dingsbums:", error);
-            });
+                .catch((error) => {
+                    console.error("Dingsbums:", error);
+                });
+        },
 
-        }*/,
+        getThumbnail(userId) {
+            api.get("/api/images/thumbnails" + userId, {responseType: 'blob'})
+                .then(response => {
+                    const str = URL.createObjectURL(response.data)
+                })
+                .catch((error) => {
+                    console.error("Fehler beim Thumbnail:", error);
+                });
+        },
+
         async getAllImages() {
             try {
                 const response = await api.get("/api/images/user");
