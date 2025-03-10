@@ -1,12 +1,14 @@
 import api from "@/services/api.js";
 import { defineStore } from 'pinia';
 import {usePoiStore} from "@/stores/poi.js";
+import axios from "axios";
 
 
 
 export const useCheckInStore = defineStore('checkIn', {
   state:() =>({
     checkins: [],
+      personsPubliclyCheckedInAtPoi: [],
     updatedMessageCheckIn: "",
     successMessage: false
   }),
@@ -64,6 +66,20 @@ export const useCheckInStore = defineStore('checkIn', {
                     console.error('Error deleting checkin:', error);
                 })
         }
+        /*
+        ,
+        getPersonsPubliclyCheckedInAtPoi(poiId) {
+            axios.get(`/api/checkin/poi/${poiId}`)
+                .then(result => {
+                    console.log(result)
+                    for (let item of result.data) {
+                        this.personsPubliclyCheckedInAtPOI.push(item.username);
+                    }
+                })
+
+        }
+
+         */
 
     }
 })
