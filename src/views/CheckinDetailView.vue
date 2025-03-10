@@ -73,7 +73,7 @@ async function submitFileInput(){
       <v-card class="v-col-12 v-col-md-6">
         <v-textarea v-model="checkin.note" clearable></v-textarea>
         <v-btn @click="saveNote(poiId, checkin.note)">
-          Save
+          Speichern
         </v-btn>
         <span class="mdi mdi-check-outline" v-if="checkInStore.successMessage"></span>
       </v-card>
@@ -88,12 +88,14 @@ async function submitFileInput(){
       </v-card>
     </v-row>
     <v-row justify="center">
-      <v-btn class="mt-7" to="/dashboard" color="primary" @click="checkInStore.deleteCheckin(poiId)">Delete from
-        checklog
+      <v-btn class="mt-7" to="/dashboard" color="primary" @click="checkInStore.deleteCheckin(poiId)">
+        Check-Log Löschen
       </v-btn>
     </v-row>
     <v-row justify="center">
-      <v-btn class="mt-7" to="/dashboard" color="secondary">Return to Dashboard</v-btn>
+      <v-btn class="mt-7" to="/dashboard" color="secondary">
+        Zurück
+      </v-btn>
     </v-row>
 
     <CheckedinUsers :poiId="poiId" class="mt-10"></CheckedinUsers>

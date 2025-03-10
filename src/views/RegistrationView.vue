@@ -63,7 +63,7 @@ const passwordRules = [
             height="200px"
             class="rounded-lg"
         ></v-img>
-          <v-card class="mx-auto mt-4" max-width="450" title="User-Registration">
+          <v-card class="mx-auto mt-4" max-width="450" title="Registrierung">
             <v-container>
               <v-text-field
                   v-model="username"
@@ -85,7 +85,7 @@ const passwordRules = [
                   v-model="password"
                   type="password"
                   color="secondary"
-                  label="Password"
+                  label="Passwort"
                   placeholder="Bitte Passwort eingeben"
                   variant="underlined"
                   :rules="passwordRules"
@@ -98,7 +98,7 @@ const passwordRules = [
               <v-spacer></v-spacer>
 
               <v-btn color="#64B5F6" type="submit">
-                Submit
+                Absenden
                 <v-icon icon="mdi-chevron-right" end></v-icon>
               </v-btn>
             </v-card-actions>

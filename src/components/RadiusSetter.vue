@@ -165,7 +165,7 @@ async function closeDialogAndEmptyPoi(isActive) {
 <template>
   <v-container max-width="600px">
     <v-row class="mt-16 mb-10" justify="center">
-      Choose the radius of your Point of Interest
+      Wähle den Radius deines Points of Interests
     </v-row>
     <v-row>
       <v-slider
@@ -183,7 +183,7 @@ async function closeDialogAndEmptyPoi(isActive) {
     <v-row justify="center">
       <v-dialog max-width="500" variant="elevated">
         <template v-slot:activator="{ props: activate }">
-          <v-btn @pointerdown="geoQuery(radius)" v-bind="activate" elevation="1" color="primary" class="">Go!</v-btn>
+          <v-btn @pointerdown="geoQuery(radius)" v-bind="activate" elevation="1" color="primary" class="">Los!</v-btn>
         </template>
 
         <template v-slot:default="{ isActive }">
@@ -191,15 +191,15 @@ async function closeDialogAndEmptyPoi(isActive) {
             <v-img :src="poiImageUrl"/>
             <v-card-item>
               <v-card-title>
-                <v-text-field variant="underlined" loading v-if="!poiStore.poi.title">Please wait, your Point of
-                  Interest is loading...
+                <v-text-field variant="underlined" loading v-if="!poiStore.poi.title">
+                  Ein Moment, dein Point of Interest wird geladen...
                 </v-text-field>
                 {{ poiStore.poi.title }}
               </v-card-title>
             </v-card-item>
             <v-card-text>
               {{ poiStore.poi.body }}<br><br>
-              <strong v-if="poiStore.poi.title"><a target="_blank" :href="poiStore.poi.url">Read More</a></strong>
+              <strong v-if="poiStore.poi.title"><a target="_blank" :href="poiStore.poi.url">Mehr lesen</a></strong>
             </v-card-text>
 
             <CheckedinUsers :poi-id="poiStore.poi.poiId" />
@@ -219,11 +219,11 @@ async function closeDialogAndEmptyPoi(isActive) {
             <v-btn color="green" @click="handleSave">
               Check-in
             </v-btn>
-            <v-btn display="block" @pointerdown="closeDialogAndEmptyPoi(isActive)">Cancel</v-btn>
+            <v-btn display="block" @pointerdown="closeDialogAndEmptyPoi(isActive)">Abbrechen</v-btn>
             <p v-if="clickedSave" class="updateMessage">{{ checkInStore.updatedMessageCheckIn }}</p>
             <p v-if="clickedSave">
               <a>
-                <router-link to="/dashboard" class="goToDashboardMessage">Go to Dashboard</router-link>
+                <router-link to="/dashboard" class="goToDashboardMessage">Geh zum Dashboard</router-link>
               </a>
             </p>
           </v-card>

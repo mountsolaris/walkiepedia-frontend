@@ -132,7 +132,7 @@ function cancelWindow(){
   <v-container>
     <v-row>
       <v-card elevation="1" class="v-col-12 v-col-md-6" id="POIDashboard" rounded="lg">
-        <h2>My visited Points of Interest</h2>
+        <h2>Meine besuchten Orte</h2>
         <!-- TEST - zu löschen:
           <table>
             <tr v-for="checkin in checkInStore.checkins">
@@ -160,7 +160,6 @@ function cancelWindow(){
                 </v-row>
               </v-list-item>
             </v-list>
-
           </v-list>
       </v-card>
       <DashboardCarousel/>
@@ -170,7 +169,7 @@ function cancelWindow(){
   <v-dialog v-model="dialogVisible" max-width="500px">
     <v-card>
       <v-card-title>
-        <span class="headline">Upload a Picture</span>
+        <span class="headline">Lade ein Bild hoch</span>
       </v-card-title>
       <v-card-text>
         <input
@@ -182,8 +181,8 @@ function cancelWindow(){
         />
       </v-card-text>
       <v-card-actions>
-        <v-btn text @click="cancelWindow">Cancel</v-btn>
-        <v-btn color="primary" @click="submitFileInput">Submit</v-btn>
+        <v-btn text @click="cancelWindow">Abbrechen</v-btn>
+        <v-btn color="primary" @click="submitFileInput">Absenden</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>

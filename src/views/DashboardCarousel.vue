@@ -23,7 +23,7 @@ onMounted(async () => {
 
 <template>
   <v-card elevation="1" class="v-col-12 v-col-md-6" rounded="lg">
-    <h2>Gallery</h2>
+    <h2>Gallerie</h2>
 
     <v-carousel v-if="allImages.length > 0">
       <v-carousel-item

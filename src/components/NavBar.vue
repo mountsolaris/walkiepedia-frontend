@@ -39,8 +39,8 @@ router.push("/");
     <v-list class="menu-list">
       <v-list-item @click="router.push('/')">Home</v-list-item>
       <v-list-item @click="router.push('/login')">Login</v-list-item>
-      <v-list-item @click="router.push('/register')">Registration</v-list-item>
-      <v-list-item @click="router.push('/about')">About Us</v-list-item>
+      <v-list-item @click="router.push('/register')">Registrierung</v-list-item>
+      <v-list-item @click="router.push('/about')">Über uns</v-list-item>
       <v-list-item v-if="isLoggedIn" @click="router.push('/dashboard')">
         Dashboard
       </v-list-item>
