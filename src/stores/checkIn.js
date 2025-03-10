@@ -7,7 +7,8 @@ import {usePoiStore} from "@/stores/poi.js";
 export const useCheckInStore = defineStore('checkIn', {
   state:() =>({
     checkins: [],
-    updatedMessageCheckIn: ""
+    updatedMessageCheckIn: "",
+    successMessage: false
   }),
     actions:{
         checkinAtPoi() {
@@ -29,11 +30,14 @@ export const useCheckInStore = defineStore('checkIn', {
                     console.error('Error saving data:', error);
                 });
         },
-        saveNote(poiId, checkinNote) {
+        saveNote(poiId, note) {
             api.patch(`/api/checkin/${poiId}`, {
-                checkinNote: checkinNote
+                checkinNote : note
             })
-                .then(result => console.log(result))
+                .then(result => {
+                    console.log(result)
+                    this.successMessage = true;
+                })
                 .catch(error => console.log(error))
             },
             getCheckinsByUser(){
@@ -47,19 +51,9 @@ export const useCheckInStore = defineStore('checkIn', {
                 });
         },
         getCheckinByPoiId(poiId){
-            api.get(`/api/checkin/poi/${poiId}`)
-                .then(result => {
-                    console.log(result);
-                    console.log(result.data)
-                    this.checkins = result.data;
-                    console.log(this.checkins)
-                })
-                .catch(error => {
-                    console.error('Error fetching data:', error);
-                })
-            // return this.checkins.find(checkin => checkin.checkinPoi.poiId === poiId);
+            console.log(this.checkins)
+            return this.checkins.find(checkin => checkin.checkinPoi.poiId === poiId);
         },
-
         deleteCheckin(poiId) {
             api.delete(`/api/checkin/${poiId}`)
                 .then(result => {

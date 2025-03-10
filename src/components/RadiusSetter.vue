@@ -1,58 +1,128 @@
 <script setup>
-import { ref } from 'vue';
-
-import { usePoiStore } from "@/stores/poi.js";
-import {watch} from "vue";
-import {useCheckInStore} from "@/stores/checkIn.js";
-import {useAuthStore} from "@/stores/auth.js";
+import { watch, onUnmounted, ref } from 'vue';
+import { usePoiStore, useCheckInStore, useAuthStore, useGeoStore } from "@/stores";
 import router from "@/router/index.js";
 import CheckedinUsers from "@/components/CheckedinUsers.vue";
 
 const emit = defineEmits(["update:modelValue"]);
 
-const radius = ref(200);
 const authStore = useAuthStore();
+const geoStore = useGeoStore();
+const poiStore = usePoiStore();
+const checkInStore = useCheckInStore();
 
-watch(radius,(newRadius) => {
+const lat = ref(null);
+const lon = ref(null);
+const targetLat = ref(null)
+const targetLon = ref(null)
+const isNear = ref(false)
+const radius = ref(200);
+const intervalId = ref(null);
+const switchOn = ref(false);
+const clickedSave = ref(false);
+
+// Watcher für den Radius, der an die Map und den Poi-Store übergeben wird.
+// Sowie Watcher für die aktuellen Koordinaten (durch Geolocation oder Fallback).
+
+watch(radius, (newRadius) => {
   emit("update:modelValue", newRadius);
 });
 
-const poiStore = usePoiStore();
-const checkInStore = useCheckInStore();
+watch(
+    () => geoStore.fallback,
+    (newVal) => {
+      if (newVal && !lat.value && !lon.value) { // Nur setzen, wenn sie leer sind
+        console.log(`Fallback aktiviert: lat=${geoStore.latitude}, lon=${geoStore.longitude}`);
+        lat.value = geoStore.latitude;
+        lon.value = geoStore.longitude;
+      }
+    }
+);
+
+watch(
+    () => [targetLat.value, targetLon.value],
+    ([lat, lon]) => {
+      if (lat && lon && !intervalId.value) {
+        console.log("🎯 Zielkoordinaten erhalten, starte Intervall!");
+
+        intervalId.value = setInterval(() => {
+          calculateDistanceToPoi();
+        }, 5000);
+      } else if (!lat || !lon) {
+        // Falls kein POI mehr da ist → Intervall stoppen
+        if (intervalId.value) {
+          console.log("⏹️ Keine Zielkoordinaten mehr, stoppe Intervall!");
+          clearInterval(intervalId.value);
+          intervalId.value = null;
+        }
+      }
+    }
+);
+
+// Funktionen zum Anzeigen und Speichern der POIs.
+
+function loadPoi() {
+  if (!lat.value || !lon.value) {
+    console.error("🌍 Koordinaten fehlen, API-Request abgebrochen!");
+    return;
+  }
+
+  poiStore.loadPoi(lat.value, lon.value, radius.value)
+      .then(() => {
+        targetLat.value = poiStore.poi.latitude;
+        targetLon.value = poiStore.poi.longitude;
+      })
+      .catch(error => {
+        console.error("⚠️ Fehler beim Laden der POIs:", error);
+      });
+}
+
+function calculateDistanceToPoi() {
+  if (!navigator.geolocation) {
+    console.log("Distanzberechnung geht nicht.");
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+      (position) => {
+        lat.value = position.coords.latitude;
+        lon.value = position.coords.longitude;
+        console.log(`lat=${lat.value}, lon=${lon.value}`);
+        const distance = geoStore.calculateDistance(lat.value, lon.value, targetLat.value, targetLon.value);
+        isNear.value = distance < 500;
+      },
+      (error) => {
+        console.error(error.message)
+      });
+}
 
 function geoQuery(radius) {
   navigator.geolocation.getCurrentPosition(
       (position) => {
-        const lat = position.coords.latitude;
-        const lng = position.coords.longitude;
-        console.log(`lat=${lat}, lon=${lng}`);
-        poiStore.loadPoi(lat, lng, radius);
+        lat.value = position.coords.latitude;
+        lon.value = position.coords.longitude;
+        console.log(`lat=${lat.value}, lon=${lon.value}`);
+        loadPoi();
       },
       (error) => {
-        console.error("Fehler beim Abrufen der Position:", error);
+        loadPoi();
       }
   )
 }
 
-function closeDialogAndEmptyPoi(isActive) {
+function closeDialogAndEmptyPoi() {
   isActive.value = false;
+  poiStore.emptyPoi();
 }
 
-function savePOI() {
+function savePoi() {
   checkInStore.checkinAtPoi();
 }
 
-const switchOn = ref(false);
 
-const clickedSave = ref(false);
-
-function handleSave(){
-  if (authStore.token){
-    savePOI();
+function handleSave() {
+  if (authStore.token) {
+    savePoi();
     clickedSave.value = true;
-    setTimeout(() => {
-      clickedSave.value = false;
-    }, 3000);
   } else {
     if (confirm("Please log in to save a Point of Interest. Click OK to go to the login page.")) {
       router.push("/login");
@@ -60,6 +130,14 @@ function handleSave(){
   }
 
 }
+
+onUnmounted(() => {
+  if (intervalId.value) {
+    clearInterval(intervalId.value);
+    intervalId.value = null; // Interval-ID zurücksetzen
+  }
+});
+
 
 </script>
 
@@ -70,11 +148,11 @@ function handleSave(){
     </v-row>
     <v-row>
       <v-slider
-        v-model="radius"
-        :max="2000"
-        :min="0"
-        :step="10"
-        thumb-label="always"
+          v-model="radius"
+          :max="2000"
+          :min="0"
+          :step="10"
+          thumb-label="always"
       >
         <template v-slot:thumb-label="{ modelValue }">
           {{ modelValue }}m
@@ -92,7 +170,9 @@ function handleSave(){
             <v-img :src="poiStore.poi.imageUrl"></v-img>
             <v-card-item>
               <v-card-title>
-                <v-text-field variant="underlined" loading v-if="!poiStore.poi.title">Please wait, your Point of Interest is loading...</v-text-field>
+                <v-text-field variant="underlined" loading v-if="!poiStore.poi.title">Please wait, your Point of
+                  Interest is loading...
+                </v-text-field>
                 {{ poiStore.poi.title }}
               </v-card-title>
             </v-card-item>
@@ -111,9 +191,14 @@ function handleSave(){
                 hide-details
                 class="switchButton"
             ></v-switch>
-            <v-btn color="blue-lighten-2" class="saveButton" @click="handleSave" ><v-icon >mdi-book</v-icon></v-btn>
+            <v-btn color="blue-lighten-2" class="saveButton" @click="handleSave">
+              <v-icon>mdi-book</v-icon>
+            </v-btn>
+            <v-btn :disabled="!isNear" color="green" @click="handleSave">
+              Check-in
+            </v-btn>
             <v-btn display="block" @pointerdown="closeDialogAndEmptyPoi(isActive)">Cancel</v-btn>
-            <p v-if="clickedSave" class="updateMessage">{{checkInStore.updatedMessageCheckIn}}</p>
+            <p v-if="clickedSave" class="updateMessage">{{ checkInStore.updatedMessageCheckIn }}</p>
             <p v-if="clickedSave">
               <a>
                 <router-link to="/dashboard" class="goToDashboardMessage">Go to Dashboard</router-link>
@@ -128,18 +213,18 @@ function handleSave(){
 
 <style scoped>
 
-.colorButtonPOI{
+.colorButtonPOI {
   background-color: #ff9900;
   font-size: 1.0rem;
 }
 
-.switchButton{
+.switchButton {
   display: flex;
   justify-content: flex-end;
   margin-right: 10px;
 }
 
-.updateMessage{
+.updateMessage {
   color: #ff9900;
   font-size: 1.2rem;
   font-weight: normal;
@@ -147,7 +232,7 @@ function handleSave(){
   padding: 10px;
 }
 
-.goToDashboardMessage{
+.goToDashboardMessage {
   font-size: 1.2rem;
   font-weight: bold;
   padding: 10px;

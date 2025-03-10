@@ -2,11 +2,8 @@
 import {onMounted, watch, ref} from "vue";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import {usePoiStore} from "@/stores/poi.js";
+import { usePoiStore, useGeoStore } from "@/stores";
 import "leaflet-routing-machine";
-
-const poiStore = usePoiStore();
-const url = "https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png";
 
 const props = defineProps({
   radius: {
@@ -14,6 +11,10 @@ const props = defineProps({
     required: true,
   },
 })
+const geoStore = useGeoStore();
+const poiStore = usePoiStore();
+const url = "https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png";
+
 
 let map;
 let poiMarker;
@@ -44,7 +45,7 @@ function drawRadiusCircle(lat, lng) {
   }).addTo(map);
 }
 
-// FUNKTION FÜR DAS SETZEN DER KARTE
+// Funktion für das Setzen der Karte
 
 function setMapAndRadius(lat, lon) {
   map.setView([lat, lon], 15);
@@ -52,18 +53,12 @@ function setMapAndRadius(lat, lon) {
   drawRadiusCircle(lat, lon);
 }
 
-
-// FALLBACK-KOORDINATEN FÜR ÖSTERREICH
-
-function getRandomCoordinates() {
-  const minLat = 46.4;
-  const maxLat = 49.0;
-  const minLon = 9.5;
-  const maxLon = 17.2;
-
-  userLocation.value = {
-    latitude: Number((Math.random() * (maxLat - minLat) + minLat).toFixed(6)),
-    longitude: Number((Math.random() * (maxLon - minLon) + minLon).toFixed(6))
+function handleFallback() {
+  const useFallback = window.confirm("Deine Standortbestimmung ist nicht möglich. Möchtest du zufällige Koordinaten verwenden?");
+  if (useFallback) {
+    userLocation.value = geoStore.generateFallbackCoordinates()
+    console.log(`📍 Zufällige Nutzerposition: lat=${userLocation.value.latitude}, lon=${userLocation.value.longitude}`);
+    setMapAndRadius(userLocation.value.latitude, userLocation.value.longitude)
   }
 }
 
@@ -85,24 +80,12 @@ onMounted(() => {
         },
         (error) => {
           console.error("Fehler beim Abrufen der Position:", error.code, error.message);
-          const useFallback = window.confirm("Deine Standortbestimmung ist nicht möglich. Möchtest du zufällige Koordinaten verwenden?");
-
-          if (useFallback) {
-            getRandomCoordinates();
-            console.log(`📍 Zufällige Nutzerposition: lat=${userLocation.value.latitude}, lon=${userLocation.value.longitude}`);
-            setMapAndRadius(userLocation.value.latitude, userLocation.value.longitude)
-          }
+          handleFallback();
         }
     )
   } else {
     console.error("Geolocation wird nicht unterstützt");
-    const useFallback = window.confirm("Geolocation ist nicht möglich. Möchtest du zufällige Koordinaten verwenden?");
-
-    if (useFallback) {
-      getRandomCoordinates();
-      console.log(`📍 Zufällige Nutzerposition: lat=${userLocation.value.latitude}, lon=${userLocation.value.longitude}`);
-      setMapAndRadius(userLocation.value.latitude, userLocation.value.longitude)
-    }
+    handleFallback();
   }
 });
 
@@ -139,6 +122,8 @@ watch(
           ],
           routeWhileDragging: true,
         }).addTo(map);
+
+        routingControl.getContainer().style.display = 'none';
       }
     },
     {deep: true}

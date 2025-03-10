@@ -8,26 +8,52 @@ export const usePictureStore = defineStore('picture', {
     }),
     actions:{
         uploadPicture(formdata, poiId){
-            api.post( "/api/uploads/images/" + poiId, formdata, {
+            api.post( "/api/images/checkin/" + poiId, formdata, {
                 headers: { "Content-Type": "multipart/form-data" },
             })
                 .then((response) => {
                     console.log("Upload erfolgreich:", response.data);
+                    console.log("Picturestore: " + this.pictures)
+                    return response.data;
                 })
                 .catch((error) => {
                     console.error("Upload fehlgeschlagen:", error);
                 });
         },
         getImage(imageId) {
-            api.get("/api/uploads/images/" + imageId, {responseType: 'blob'})
+            api.get("/api/images/images/" + imageId, {responseType: 'blob'})
                 .then(response => {
                     const str = URL.createObjectURL(response.data)
                     this.pictures.push(str)
+                    //console.log(this.pictures)
                 })
                 .catch((error) =>
             {
                 console.error("Dingsbums:", error);
             });
+        }
+        /*getImageUrl(imageId) {
+            api.get("/api/images/images/imgUrl/" + imageId)
+                .then(response => {
+                    return response.data;
+                })
+                .catch((error) =>
+            {
+                console.error("Dingsbums:", error);
+            });
+
+        }*/,
+        async getAllImages() {
+            try {
+                const response = await api.get("/api/images/user");
+                console.log("Bilder:", response.data);  // Debugging
+
+                // Falls das Antwortobjekt eine Liste enthält, zurückgeben
+                return Array.isArray(response.data) ? response.data : [];
+            } catch (error) {
+                console.error("Dingsbums:", error);
+                return [];  // Fehlerfall, zurückgeben eines leeren Arrays
+            }
         }
     }
 })
