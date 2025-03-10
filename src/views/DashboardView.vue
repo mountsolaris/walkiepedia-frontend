@@ -110,10 +110,6 @@ function handleDelete(id){
   window.location.reload();
 }
 
-function testEndpoint() {
-  pictureStore.testEndpoint();
-}
-
 function cancelWindow(){
   fileInput.value.value = null; // Setzt das Datei-Input zurück
   dialogVisible.value = false;  // Schließt das Dialog

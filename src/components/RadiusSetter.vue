@@ -1,5 +1,4 @@
 <script setup>
-import {nextTick} from 'vue';
 import {watch, onUnmounted, ref, computed} from 'vue';
 import {usePoiStore, useCheckInStore, useAuthStore, usePictureStore, useGeoStore} from "@/stores";
 import router from "@/router/index.js";
@@ -20,8 +19,10 @@ const targetLon = ref(null)
 const isNear = ref(false)
 const radius = ref(200);
 const intervalId = ref(null);
-const switchOn = ref(false);
 const clickedSave = ref(false);
+const publicCheckin = ref(false);
+
+
 
 // Watcher für den Radius, der an die Map und den Poi-Store übergeben wird.
 // Sowie Watcher für die aktuellen Koordinaten (durch Geolocation oder Fallback).
@@ -117,8 +118,8 @@ function geoQuery(radius) {
   )
 }
 
-function savePoi() {
-  checkInStore.checkinAtPoi();
+function saveCheckin() {
+  checkInStore.checkinAtPoi(publicCheckin.value);
 }
 
 
@@ -131,7 +132,7 @@ function handleSave() {
     }
     if (isNear.value === true) {
       if (authStore.token) {
-        savePoi();
+        saveCheckin();
         clickedSave.value = true;
       } else if (authStore.token === null) {
         if (confirm("Please log in to save a Point of Interest. Click OK to go to the login page.")) {
@@ -204,10 +205,9 @@ async function closeDialogAndEmptyPoi(isActive) {
             <CheckedinUsers :poi-id="poiStore.poi.poiId" />
 
             <v-switch
-                v-model="switchOn"
+                v-model="publicCheckin"
                 color="blue"
                 label="public"
-                value="orange"
                 hide-details
                 class="switchButton"
             ></v-switch>
@@ -219,7 +219,7 @@ async function closeDialogAndEmptyPoi(isActive) {
             <v-btn color="green" @click="handleSave">
               Check-in
             </v-btn>
-            <v-btn display="block" @click="closeDialogAndEmptyPoi(isActive)">Cancel</v-btn>
+            <v-btn display="block" @pointerdown="closeDialogAndEmptyPoi(isActive)">Cancel</v-btn>
             <p v-if="clickedSave" class="updateMessage">{{ checkInStore.updatedMessageCheckIn }}</p>
             <p v-if="clickedSave">
               <a>

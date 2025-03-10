@@ -22,6 +22,28 @@ export const usePictureStore = defineStore('picture', {
                     console.error("Upload fehlgeschlagen:", error);
                 });
         },
+        getImage(imageId) {
+            api.get("/api/images/" + imageId, {responseType: 'blob'})
+                .then(response => {
+                    const str = URL.createObjectURL(response.data)
+                    this.pictures.push(str)
+                    //console.log(this.pictures)
+                })
+                .catch((error) => {
+                    console.error("Dingsbums:", error);
+                });
+        },
+
+        getThumbnail(userId) {
+            api.get("/api/images/thumbnails" + userId, {responseType: 'blob'})
+                .then(response => {
+                    const str = URL.createObjectURL(response.data)
+                })
+                .catch((error) => {
+                    console.error("Fehler beim Thumbnail:", error);
+                });
+        },
+
         async getAllImages() {
             try {
                 const response = await api.get("/api/images/user");

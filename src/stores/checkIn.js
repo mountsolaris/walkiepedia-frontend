@@ -13,14 +13,14 @@ export const useCheckInStore = defineStore('checkIn', {
     successMessage: false
   }),
     actions:{
-        checkinAtPoi() {
+        checkinAtPoi(publicCheckin) {
             const poiStore = usePoiStore(); // Move it here
             console.log('Saving:', poiStore.poi);
             api.post('/api/checkin', {
                     latitude: poiStore.poi.latitude,
                     longitude: poiStore.poi.longitude,
                     note: "Checked in at " + poiStore.poi.title,
-                    visible: true,
+                    visible: publicCheckin,
                 },
             )
                 .then(result => {
