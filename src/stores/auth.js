@@ -76,6 +76,7 @@ export const useAuthStore = defineStore('auth', {
                     }
                 })
                 .catch(error => {
+                    this.errorMessage = "Login fehlgeschlagen!";
                     console.error("Fehler beim Einloggen:", error);
                             });
         },
