@@ -127,7 +127,7 @@ function handleSave() {
   setTimeout(() =>
   {
     if (!isNear.value) {
-      alert("You have to be near the Point of Interest to check in!");
+      alert("Du musst in der Nähe des Point of Interests sein, um dich einzuchecken.");
       return
     }
     if (isNear.value === true) {
@@ -135,7 +135,7 @@ function handleSave() {
         saveCheckin();
         clickedSave.value = true;
       } else if (authStore.token === null) {
-        if (confirm("Please log in to save a Point of Interest. Click OK to go to the login page.")) {
+        if (confirm("Bitte logge dich zuerst ein. Klicke auf Ok um zur Login-Seite zu gelangen.")) {
           nextTick(() => {
             console.log("Redirecting to login...");
             router.push("/login").catch((error) => {
