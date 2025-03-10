@@ -1,6 +1,6 @@
 <script setup>
-import { watch, onUnmounted, ref } from 'vue';
-import { usePoiStore, useCheckInStore, useAuthStore, useGeoStore } from "@/stores";
+import {watch, onUnmounted, ref, computed} from 'vue';
+import {usePoiStore, useCheckInStore, useAuthStore, usePictureStore, useGeoStore} from "@/stores";
 import router from "@/router/index.js";
 
 const emit = defineEmits(["update:modelValue"]);
@@ -8,6 +8,7 @@ const emit = defineEmits(["update:modelValue"]);
 const authStore = useAuthStore();
 const geoStore = useGeoStore();
 const poiStore = usePoiStore();
+const pictureStore = usePictureStore();
 const checkInStore = useCheckInStore();
 
 const lat = ref(null);
@@ -76,6 +77,12 @@ function loadPoi() {
       });
 }
 
+const poiImageUrl = computed(() =>
+    poiStore.poi.imageUrl || (poiStore.poi.imageId > 0
+        ? pictureStore.getImage(poiStore.poi.imageId)
+        : new URL("/img/Symbolbild.jpg", window.location.origin).href)
+);
+
 function calculateDistanceToPoi() {
   if (!navigator.geolocation) {
     console.log("Distanzberechnung geht nicht.");
@@ -113,18 +120,15 @@ function closeDialogAndEmptyPoi() {
   poiStore.emptyPoi();
 }
 
-function savePoi() {
+function saveCheckin() {
   checkInStore.checkinAtPoi();
 }
 
 
 function handleSave() {
   if (authStore.token) {
-    savePoi();
+    saveCheckin();
     clickedSave.value = true;
-    setTimeout(() => {
-      clickedSave.value = false;
-    }, 3000);
   } else {
     if (confirm("Please log in to save a Point of Interest. Click OK to go to the login page.")) {
       router.push("/login");
@@ -169,7 +173,7 @@ onUnmounted(() => {
 
         <template v-slot:default="{ isActive }">
           <v-card>
-            <v-img :src="poiStore.poi.imageUrl"></v-img>
+            <v-img :src="poiImageUrl"/>
             <v-card-item>
               <v-card-title>
                 <v-text-field variant="underlined" loading v-if="!poiStore.poi.title">Please wait, your Point of
