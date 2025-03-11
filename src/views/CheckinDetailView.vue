@@ -120,7 +120,7 @@ const pic = pictureStore.getImage(1);
                   <v-img src="{{ pictureStore.getImage(userImageId) }}">
                   </v-img>
                   <br>
-                  ImageId: {{ checkin.userImageId }}
+                 <!-- ImageId: {{ checkin.userImageId }} -->
                 </v-col>
               </v-row>
               <v-row>
