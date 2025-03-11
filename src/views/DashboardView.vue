@@ -133,16 +133,7 @@ function cancelWindow(){
     <v-row>
       <v-card elevation="1" class="v-col-12 v-col-md-6" id="POIDashboard" rounded="lg">
         <h2>Meine besuchten Orte</h2>
-        <!-- TEST - zu löschen:
-          <table>
-            <tr v-for="checkin in checkInStore.checkins">
-              <td>{{ checkin.checkinPoi.poiTitle}}</td>
-              <td><RouterLink :to="'/checkin/' + checkin.checkinPoi.poiId">Details</RouterLink></td>
-            </tr>
-          </table>
-        -->
-
-          <v-list activatable="activatable">
+          <v-list activatable="activatable" v-if="checkInStore.checkins.length > 0">
             <v-list>
               <v-list-item v-for="checkin in checkInStore.checkins"> <!-- ALT: v-for="(checkin, index) in checkInStore.checkins" :key="index"> -->
                 <v-row class="d-flex align-center">
@@ -161,6 +152,8 @@ function cancelWindow(){
               </v-list-item>
             </v-list>
           </v-list>
+        <p v-else>Noch keine gespeicherten Orte</p>
+        <!-- <p v-else>Keine Bilder verfügbar</p> -->
       </v-card>
       <DashboardCarousel/>
     </v-row>
@@ -212,8 +205,9 @@ function cancelWindow(){
   margin-top: 20px;
 }
 
+
 #POIDashboard h2{
-  margin-bottom: 20px;
+  margin-bottom: 15px;
 }
 
 .text-right{

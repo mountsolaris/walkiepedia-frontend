@@ -62,4 +62,8 @@ onMounted(async () => {
   }
 
 }
+
+h2 {
+  margin-bottom: 15px;
+}
 </style>
