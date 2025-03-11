@@ -3,6 +3,7 @@ import {computed, onUnmounted, ref, defineEmits, watch, nextTick} from 'vue';
 import {usePoiStore, useCheckInStore, useGeoStore, useAuthStore} from "@/stores";
 import router from "@/router/index.js";
 import WikipediaIframe from "@/components/WikipediaIframe.vue";
+import CheckedinUsers from "@/components/CheckedinUsers.vue";
 
 
 const poiStore = usePoiStore();
@@ -114,6 +115,7 @@ function cancelAndEmptyPoi() {
         </p>
 </div>
 
+        <CheckedinUsers v-if="poiStore.poi.poiId" :poi-id="poiStore.poi.poiId" />
 
         <v-switch
             v-model="publicCheckin"
