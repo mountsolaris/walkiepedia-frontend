@@ -5,6 +5,7 @@ export const useGeoStore = defineStore('geo', {
         latitude: null,
         longitude: null,
         fallback: false,
+        isNear: false,
     }),
     actions: {
         generateFallbackCoordinates() {

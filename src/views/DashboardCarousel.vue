@@ -1,6 +1,6 @@
 <script setup>
 import {usePictureStore} from "@/stores/picture.js";
-import {computed, onMounted, ref} from "vue";
+import {computed, onMounted, ref, watch} from "vue";
 
 const pictureStore = usePictureStore()
 
@@ -9,16 +9,30 @@ const imageUrl = ref('');
 const images = pictureStore.pictures
 const allImages = ref([])
 
-onMounted(async () => {
+watch(() => pictureStore.pictures, (newVal) => {
+  console.log("📷 Bilder aktualisiert:", newVal);
+});
 
+onMounted(async () => {
+  console.log("🟡 Bilder werden geladen...");
   const result = await pictureStore.getAllImages();
 
+  console.log("📡 API Response:", result);
+
   if (!result || !Array.isArray(result)) {
+    console.error("❌ Fehler: API liefert keine Liste!", result);
     return;
   }
 
   allImages.value = result;
+  console.log("✅ Gespeicherte Bilder (allImages):", allImages.value);
+
+  setTimeout(() => {
+    console.log("⏳ Nach 2 Sekunden: allImages =", allImages.value);
+  }, 2000);
 });
+
+
 </script>
 
 <template>
@@ -29,7 +43,7 @@ onMounted(async () => {
       <v-carousel-item
           v-for="(image, index) in allImages"
           :key="index"
-          :src="image.url"
+          :src="image"
           cover
       >
       </v-carousel-item>
