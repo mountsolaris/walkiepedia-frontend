@@ -17,7 +17,11 @@ const publicCheckinsStore = usePublicCheckinsStore();
 const poiId = computed(() => parseInt(route.params.poiId));
 
 const checkin = checkInStore.getCheckinByPoiId(poiId.value);
+
+//GET PUBLIC CHECKINS OF USERS BY POI ID (TO BE DISPLAYED IN EXPANSION PANEL):
 publicCheckinsStore.getPublicCheckinsAtPoi(poiId.value);
+
+
 
 //const userImage = pictureStore.getImageUrl(1);
 //console.log("User-Image:", userImage);
@@ -109,8 +113,9 @@ async function submitFileInput(){
             </v-expansion-panel-title>
             <v-expansion-panel-text>
               <v-row>
-                <v-col v-for="checkin in publicCheckinsStore.publicCheckins" class="v-col-4 text-center">
-                  {{ checkin.username }}
+                <v-col v-for="checkin in publicCheckinsStore.publicCheckins.slice(0, 8)" class="v-col-md-4 v-col-6 text-center">
+                  {{ (checkin.username).toUpperCase() }}<br>
+                  ImageId: {{ checkin.userImageId }}
                 </v-col>
               </v-row>
             </v-expansion-panel-text>
