@@ -6,11 +6,11 @@ export const usePictureStore = defineStore('picture', {
     state: () => ({
         pictures: [],
     }),
-    actions:{
-        uploadPicture(formdata, poiId){
+    actions: {
+        uploadPicture(formdata, poiId) {
             console.log("Upload Picture: " + formdata)
-            api.post( "/api/images/checkin/" + poiId, formdata, {
-                headers: { "Content-Type": "multipart/form-data" },
+            api.post("/api/images/checkin/" + poiId, formdata, {
+                headers: {"Content-Type": "multipart/form-data"},
             })
                 .then((response) => {
                     console.log("Upload erfolgreich:", response.data);
@@ -45,15 +45,31 @@ export const usePictureStore = defineStore('picture', {
         },
 
         async getAllImages() {
+            console.log("📡 API Request gestartet...");
             try {
-                const response = await api.get("/api/images/user");
-                console.log("Bilder:", response.data);  // Debugging
+                const response = await api.get("api/images/user");
+                console.log("📡 API Response (Pinia Store):", response.data);
 
-                // Falls das Antwortobjekt eine Liste enthält, zurückgeben
-                return Array.isArray(response.data) ? response.data : [];
+                if (Array.isArray(response.data)) {
+                    this.pictures = response.data;
+                    return response.data;
+                } else {
+                    console.error("❌ API liefert keine Liste!", response.data);
+                    return [];
+                }
+            } catch (error) {
+                console.error("❌ Fehler beim Abrufen der Bilder:", error);
+                return [];
+            }
+        },
+
+        async getCheckinImage(poiId) {
+            try {
+                const response = await api.get("/api/images/checkin/" + poiId, { responseType: 'blob' });
+                return URL.createObjectURL(response.data);
             } catch (error) {
                 console.error("Dingsbums:", error);
-                return [];  // Fehlerfall, zurückgeben eines leeren Arrays
+                return null;
             }
         }
     }
