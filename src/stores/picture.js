@@ -48,17 +48,13 @@ export const usePictureStore = defineStore('picture', {
             console.log("📡 API Request gestartet...");
             try {
                 const response = await api.get("api/images/user");
-                console.log("📡 API Response (Pinia Store):", response.data);
-
                 if (Array.isArray(response.data)) {
                     this.pictures = response.data;
                     return response.data;
                 } else {
-                    console.error("❌ API liefert keine Liste!", response.data);
                     return [];
                 }
             } catch (error) {
-                console.error("❌ Fehler beim Abrufen der Bilder:", error);
                 return [];
             }
         },

@@ -19,6 +19,13 @@ const checkin = checkInStore.getCheckinByPoiId(poiId.value);
 //const userImage = pictureStore.getImageUrl(1);
 //console.log("User-Image:", userImage);
 
+const pictureUrl = ref(null);
+
+onMounted(async () => {
+  // Lade das Bild für diesen POI
+  pictureUrl.value = await pictureStore.getCheckinImage(poiId.value);
+});
+
 async function saveNote(poiId, note) {
   await checkInStore.saveNote(poiId, note);
   checkInStore.successMessage = true;
@@ -82,8 +89,8 @@ async function submitFileInput(){
           <v-file-input label="Upload image" clearable type="file" ref="fileInput" @change="onFileChanged($event)" accept="image/*"></v-file-input>
           <v-btn type="submit">Save</v-btn>
         </v-form>-->
-        <v-card v-if="checkInStore.getCheckinByPoiId(poiId).imageId">
-          <v-img max-height="250" :src="'http://localhost:8080/api/images/images/' + checkInStore.getCheckinByPoiId(poiId).imageId"></v-img>
+        <v-card v-if="pictureUrl">
+          <v-img max-height="250" :src="pictureUrl"></v-img>
         </v-card>
       </v-card>
     </v-row>
