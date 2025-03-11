@@ -54,6 +54,7 @@ async function submitFileInput(){
   await pictureStore.uploadPicture(formData, poiId.value);
 }
 
+const pic = pictureStore.getImage(1);
 
 </script>
 
@@ -113,10 +114,16 @@ async function submitFileInput(){
             </v-expansion-panel-title>
             <v-expansion-panel-text>
               <v-row>
-                <v-col v-for="checkin in publicCheckinsStore.publicCheckins.slice(0, 8)" class="v-col-md-4 v-col-6 text-center">
-                  {{ (checkin.username).toUpperCase() }}<br>
+                <v-col v-for="checkin in publicCheckinsStore.publicCheckins" class="v-col-md-4 v-col-6 text-center">
+                  {{ (checkin.username).toUpperCase() }}
+                  <!-- BILDAUSGABE NOCH NICHT FUNKTIONELL bzw MUSS AUF THUMBNAIL UMGESTELLT WERDEN: -->
+                  <v-img src="{{ pictureStore.getImage(userImageId) }}">
+                  </v-img>
+                  <br>
                   ImageId: {{ checkin.userImageId }}
                 </v-col>
+              </v-row>
+              <v-row>
               </v-row>
             </v-expansion-panel-text>
           </v-expansion-panel>
