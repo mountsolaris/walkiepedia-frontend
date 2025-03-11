@@ -4,17 +4,20 @@ import {computed, onMounted} from "vue";
 import { ref } from 'vue';
 import { useCheckInStore } from "@/stores/checkIn.js";
 import { usePictureStore } from "@/stores/picture.js";
-import CheckedinUsers from "@/components/CheckedinUsers.vue";
+import { usePublicCheckinsStore } from "@/stores/publicCheckins.js";
+
 import { VFileUpload } from 'vuetify/labs/VFileUpload';
 import {usePoiStore} from "@/stores/poi.js";
 
 const route = useRoute();
 const checkInStore = useCheckInStore();
 const pictureStore = usePictureStore();
+const publicCheckinsStore = usePublicCheckinsStore();
 
 const poiId = computed(() => parseInt(route.params.poiId));
 
 const checkin = checkInStore.getCheckinByPoiId(poiId.value);
+publicCheckinsStore.getPublicCheckinsAtPoi(poiId.value);
 
 //const userImage = pictureStore.getImageUrl(1);
 //console.log("User-Image:", userImage);
@@ -97,8 +100,26 @@ async function submitFileInput(){
         Zurück
       </v-btn>
     </v-row>
+    <v-container class="mt-10">
+      <v-row>
+        <v-expansion-panels>
+          <v-expansion-panel>
+            <v-expansion-panel-title class="v-col-12">
+              <h4>Hier waren vor dir:</h4>
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <v-row>
+                <v-col v-for="checkin in publicCheckinsStore.publicCheckins" class="v-col-4 text-center">
+                  {{ checkin.username }}
+                </v-col>
+              </v-row>
+            </v-expansion-panel-text>
+          </v-expansion-panel>
+        </v-expansion-panels>
+      </v-row>
+    </v-container>
 
-    <CheckedinUsers :poiId="poiId" class="mt-10"></CheckedinUsers>
+    <!-- <CheckedinUsers :poiId="poiId" class="mt-10"></CheckedinUsers> -->
 
 
     <v-row>

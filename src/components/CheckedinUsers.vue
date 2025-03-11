@@ -2,7 +2,7 @@
 import {computed, watch} from "vue";
 import {useCheckInStore} from "@/stores/checkIn.js";
 
-
+/*
 const props = defineProps({
   poiId: {
     type: Number
@@ -23,11 +23,12 @@ watch(
 
 const usernames = computed(() => checkinStore.checkins?.map(item => item.username) || [])
 
-
+*/
 
 </script>
 
 <template>
+  <!-- ALT:
   <v-container>
     <v-row>
     <v-expansion-panels>
@@ -46,6 +47,7 @@ const usernames = computed(() => checkinStore.checkins?.map(item => item.usernam
     </v-expansion-panels>
   </v-row>
   </v-container>
+  -->
 </template>
 
 <style scoped>
