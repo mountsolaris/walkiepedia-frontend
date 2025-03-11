@@ -61,7 +61,7 @@ async function submitFileInput(){
   await pictureStore.uploadPicture(formData, poiId.value);
 }
 
-const pic = pictureStore.getImage(1);
+//const pic = pictureStore.getImage(1);
 
 </script>
 
@@ -102,16 +102,6 @@ const pic = pictureStore.getImage(1);
         </v-card>
       </v-card>
     </v-row>
-    <v-row justify="center">
-      <v-btn class="mt-7" to="/dashboard" color="primary" @click="checkInStore.deleteCheckin(poiId)">
-        Check-Log Löschen
-      </v-btn>
-    </v-row>
-    <v-row justify="center">
-      <v-btn class="mt-7" to="/dashboard" color="secondary">
-        Zurück
-      </v-btn>
-    </v-row>
     <v-container class="mt-10">
       <v-row>
         <v-expansion-panels>
@@ -127,7 +117,7 @@ const pic = pictureStore.getImage(1);
                   <v-img src="{{ pictureStore.getImage(userImageId) }}">
                   </v-img>
                   <br>
-                 <!-- ImageId: {{ checkin.userImageId }} -->
+                  <!-- ImageId: {{ checkin.userImageId }} -->
                 </v-col>
               </v-row>
               <v-row>
@@ -137,6 +127,17 @@ const pic = pictureStore.getImage(1);
         </v-expansion-panels>
       </v-row>
     </v-container>
+    <v-row justify="center">
+      <v-btn class="mt-7" to="/dashboard" color="primary" @click="checkInStore.deleteCheckin(poiId)">
+        Check-Log Löschen
+      </v-btn>
+    </v-row>
+    <v-row justify="center">
+      <v-btn class="mt-7" to="/dashboard" color="secondary">
+        Zurück
+      </v-btn>
+    </v-row>
+
 
     <!-- <CheckedinUsers :poiId="poiId" class="mt-10"></CheckedinUsers> -->
 
