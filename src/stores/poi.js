@@ -8,6 +8,7 @@ import api from '@/services/api.js';
 export const usePoiStore = defineStore('poi', {
     state: () => ({
         poi: {},
+        drawer: false,
     }),
     actions: {
         loadPoi(lat, lon, radius = 200) {
