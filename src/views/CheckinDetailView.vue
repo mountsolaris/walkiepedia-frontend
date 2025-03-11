@@ -4,17 +4,24 @@ import {computed, onMounted} from "vue";
 import { ref } from 'vue';
 import { useCheckInStore } from "@/stores/checkIn.js";
 import { usePictureStore } from "@/stores/picture.js";
-import CheckedinUsers from "@/components/CheckedinUsers.vue";
+import { usePublicCheckinsStore } from "@/stores/publicCheckins.js";
+
 import { VFileUpload } from 'vuetify/labs/VFileUpload';
 import {usePoiStore} from "@/stores/poi.js";
 
 const route = useRoute();
 const checkInStore = useCheckInStore();
 const pictureStore = usePictureStore();
+const publicCheckinsStore = usePublicCheckinsStore();
 
 const poiId = computed(() => parseInt(route.params.poiId));
 
 const checkin = checkInStore.getCheckinByPoiId(poiId.value);
+
+//GET PUBLIC CHECKINS OF USERS BY POI ID (TO BE DISPLAYED IN EXPANSION PANEL):
+publicCheckinsStore.getPublicCheckinsAtPoi(poiId.value);
+
+
 
 //const userImage = pictureStore.getImageUrl(1);
 //console.log("User-Image:", userImage);
@@ -54,6 +61,7 @@ async function submitFileInput(){
   await pictureStore.uploadPicture(formData, poiId.value);
 }
 
+const pic = pictureStore.getImage(1);
 
 </script>
 
@@ -104,8 +112,33 @@ async function submitFileInput(){
         Zurück
       </v-btn>
     </v-row>
+    <v-container class="mt-10">
+      <v-row>
+        <v-expansion-panels>
+          <v-expansion-panel>
+            <v-expansion-panel-title class="v-col-12">
+              <h4>Hier waren vor dir:</h4>
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <v-row>
+                <v-col v-for="checkin in publicCheckinsStore.publicCheckins" class="v-col-md-4 v-col-6 text-center">
+                  {{ (checkin.username).toUpperCase() }}
+                  <!-- BILDAUSGABE NOCH NICHT FUNKTIONELL bzw MUSS AUF THUMBNAIL UMGESTELLT WERDEN: -->
+                  <v-img src="{{ pictureStore.getImage(userImageId) }}">
+                  </v-img>
+                  <br>
+                 <!-- ImageId: {{ checkin.userImageId }} -->
+                </v-col>
+              </v-row>
+              <v-row>
+              </v-row>
+            </v-expansion-panel-text>
+          </v-expansion-panel>
+        </v-expansion-panels>
+      </v-row>
+    </v-container>
 
-    <CheckedinUsers :poiId="poiId" class="mt-10"></CheckedinUsers>
+    <!-- <CheckedinUsers :poiId="poiId" class="mt-10"></CheckedinUsers> -->
 
 
     <v-row>
