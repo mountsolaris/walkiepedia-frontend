@@ -6,7 +6,7 @@
 
   const authStore = useAuthStore();
 
-    authStore.user = [];
+    authStore.users = [];
     authStore.getAllUsers();
 
     function deleteUser(userId) {
@@ -37,7 +37,7 @@
               </tr>
               </thead>
               <tbody>
-              <tr v-for="user in authStore.user" :key="user.userId">
+              <tr v-for="user in authStore.users" :key="user.userId">
                 <td>{{ user.userId }}</td>
                 <td>{{ user.username }}</td>
                 <td>{{ user.email }}</td>

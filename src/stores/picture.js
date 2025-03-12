@@ -67,6 +67,18 @@ export const usePictureStore = defineStore('picture', {
                 console.error("Dingsbums:", error);
                 return null;
             }
+        },
+
+        updateUserImage(formData) {
+            return api.put('api/images/user', formData, {
+                headers: { "Content-Type": "multipart/form-data" }
+            })
+                .then((response) => {
+                    console.log("Upload erfolgreich:", response.data);
+                })
+                .catch((error) => {
+                    console.error("Upload fehlgeschlagen:", error);
+                });
         }
     }
 })

@@ -1,13 +1,13 @@
-import { ref, computed } from 'vue';
-import { defineStore } from 'pinia';
+import {ref, computed} from 'vue';
+import {defineStore} from 'pinia';
 import axios from 'axios';
 import api from '@/services/api.js';
-
 
 
 export const usePoiStore = defineStore('poi', {
     state: () => ({
         poi: {},
+        pois: [],
         drawer: false,
     }),
     actions: {
@@ -30,22 +30,39 @@ export const usePoiStore = defineStore('poi', {
 
         emptyPoi() {
             this.poi = {};
+        },
+
+        createPoi({title, body, latitude, longitude, url, file}) {
+            return api.post('/api/poi', {title, body, latitude, longitude, url}, {
+                headers: {'Content-Type': 'application/json'}
+            })
+                .then(response => {
+                    console.log('POI erstellt:', response.data);
+                    const poiId = response.data.id; // ID des POI
+
+                    // Falls ein Bild existiert, an den PictureStore weitergeben
+                    if (file) {
+                        const pictureStore = usePictureStore();
+                        pictureStore.uploadPicture(file, poiId);
+                    }
+
+                    return response.data; // POI zurückgeben
+                })
+                .catch(error => {
+                    console.error('Fehler beim Erstellen des POI:', error);
+                    throw error;
+                });
+        },
+
+        getAllPois() {
+            api.get("api/poi").then(
+                response => {
+                    this.poi = response.data;
+                })
+                .catch(error => {
+                    console.log("Error");
+                })
         }
+
     }
 })
-
-
-
-/*
-ALT:
-fetch('/api/codersbay')
-                .then(response => response.json())
-                .then(result => {
-                    this.poi = result
-                })
-                .catch(er => console.log(er))
-                */
-
-
-
-
