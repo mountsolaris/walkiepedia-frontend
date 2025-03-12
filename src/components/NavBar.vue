@@ -21,13 +21,13 @@ const { isLoggedIn, isAdmin } = storeToRefs(store);
 const menuItems = computed(() =>
     [
       { text: "Home", route: "/", show: true },
-      { text: "Login", route: "/login", show: !isLoggedIn.value },
-      { text: "Registrierung", route: "/register", show: !isLoggedIn.value },
       { text: "Einstellungen", route: "/preferences", show: isLoggedIn.value },
-      { text: "Registration", route: "/register", show: !isLoggedIn.value },
-      { text: "About Us", route: "/about", show: true },
+      { text: "Orte", route: "/pois", show: isLoggedIn.value },
       { text: "Dashboard", route: "/dashboard", show: isLoggedIn.value },
       { text: "Admin", route: "/admin", show: isLoggedIn.value && isAdmin.value }, // Nur für Admins sichtbar
+      { text: "Login", route: "/login", show: !isLoggedIn.value },
+      { text: "Registrieren", route: "/register", show: !isLoggedIn.value },
+      { text: "About Us", route: "/about", show: true },
       { text: "Logout", action: logout, show: isLoggedIn.value },
     ].filter((item) => item.show)
 );
@@ -37,14 +37,14 @@ const menuItems = computed(() =>
   <v-app-bar elevation="3">
     <v-app-bar-title>
       <RouterLink to="/">
-        <img id="logo" src="../assets/img/Walkiepedia-Logo-Klein.png" />
+        <img id="logo" src="../assets/img/walkiepedia-logo-neu-klein.png" />
       </RouterLink>
     </v-app-bar-title>
 
-    <div>
-      <p>isLoggedIn: {{ isLoggedIn }}</p>
-      <p>isAdmin: {{ isAdmin }}</p>
-    </div>
+<!--    <div>-->
+<!--      <p>isLoggedIn: {{ isLoggedIn }}</p>-->
+<!--      <p>isAdmin: {{ isAdmin }}</p>-->
+<!--    </div>-->
     <v-spacer></v-spacer>
 
     <!-- Desktop Navigation (nur wenn mdAndUp true ist) -->
@@ -88,7 +88,8 @@ const menuItems = computed(() =>
 }
 
 #logo {
-  max-width: 60px;
+  max-width: 200px;
   margin-top: 15px;
+  margin-bottom: 15px;
 }
 </style>

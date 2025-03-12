@@ -1,4 +1,3 @@
-
 <script setup>
 import { ref, computed, onMounted } from 'vue';
 import { useAuthStore } from '@/stores/auth';
@@ -88,7 +87,7 @@ const uploadImage = async () => {
 <template>
   <v-container>
     <v-card class="mx-auto pa-4" max-width="500">
-      <v-card-title class="text-h5">{{ userIdGreeting }}</v-card-title>
+      <v-card-title class="text-h5">{{ userGreeting }}</v-card-title>
       <v-card-text>
         <v-row justify="center">
           <v-avatar size="150">

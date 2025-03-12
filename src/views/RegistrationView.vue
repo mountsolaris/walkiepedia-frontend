@@ -64,7 +64,7 @@ const confirmPasswordRules = [
     <v-container class="d-flex flex-column align-center">
       <v-form ref="form" @submit.prevent="register">
         <v-img
-            src="./src/assets/img/Walkiepedia-Logo-Gross.png"
+            src="./src/assets/img/walkiepedia-logo-neu-gross"
             lazy-src="https://example.com/placeholder.jpg"
             width="300px"
             height="200px"

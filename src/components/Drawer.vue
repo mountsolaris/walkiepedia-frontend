@@ -184,7 +184,7 @@ function cancelAndEmptyPoi() {
   right: -30px; /* Direkt am Drawer */
   transform: translateY(-50%);
   background: white; /* Gleich wie Drawer */
-  color: #1976d2;
+  color: #f99000;
   width: 60px;
   height: 60px;
   display: flex;
@@ -227,7 +227,7 @@ function cancelAndEmptyPoi() {
   top: 50%;
   right: -40px; /* Die Lasche steht direkt außerhalb des Drawers */
   transform: translateY(-50%);
-  background: #ec15d9;
+  background: #2a324b;
   color: white;
   padding: 10px;
   border-radius: 0 10px 10px 0;
@@ -238,7 +238,7 @@ function cancelAndEmptyPoi() {
 
 /* Hover-Effekt */
 .drawer-handle:hover {
-  background: #1565c0;
+  background: #f99000;
 }
 
 @media (max-width: 600px) {

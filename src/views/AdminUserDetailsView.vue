@@ -11,7 +11,7 @@ const route = useRoute();
 
 const userId = Number(route.params.userId);
 
-const user = computed(() => store.user.find((u) => u.userId === userId));
+const user = computed(() => store.users.find((u) => u.userId === userId));
 
 const username = ref('');
 const email = ref('');
@@ -25,6 +25,7 @@ watch(user, (newUser) => {
 
 const editUser = () => {
   const updatedUser = {
+    userId: userId,
     username: username.value,
     email: email.value,
   };

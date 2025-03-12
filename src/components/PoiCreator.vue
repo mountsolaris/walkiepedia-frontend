@@ -1,5 +1,5 @@
 <script setup>
-import {onMounted, reactive, ref} from 'vue';
+import {onMounted, computed, reactive, ref} from 'vue';
 import { usePoiStore } from '@/stores/poi';
 
 const poiStore = usePoiStore();

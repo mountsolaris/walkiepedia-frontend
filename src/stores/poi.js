@@ -1,5 +1,6 @@
 import {ref, computed} from 'vue';
 import {defineStore} from 'pinia';
+import {usePictureStore} from "@/stores/picture.js";
 import axios from 'axios';
 import api from '@/services/api.js';
 
@@ -42,7 +43,7 @@ export const usePoiStore = defineStore('poi', {
 
                     // Falls ein Bild existiert, an den PictureStore weitergeben
                     if (file) {
-                        const pictureStore = usePictureStore();
+                        const pictureStore = usePictureStore()
                         pictureStore.uploadPicture(file, poiId);
                     }
 
@@ -57,7 +58,7 @@ export const usePoiStore = defineStore('poi', {
         getAllPois() {
             api.get("api/poi").then(
                 response => {
-                    this.poi = response.data;
+                    this.pois = response.data;
                 })
                 .catch(error => {
                     console.log("Error");

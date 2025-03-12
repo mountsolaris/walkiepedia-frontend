@@ -6,8 +6,8 @@ import PoiAdministration from "@/components/PoiAdministration.vue";
 
 <template>
 <poi-creator/>
-  <div>haha!</div>
-  <poi-administration/>
+
+<!--  <poi-administration/>-->
 </template>
 
 <style scoped>

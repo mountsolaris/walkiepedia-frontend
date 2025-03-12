@@ -27,7 +27,7 @@ async function login() {
             class="mx-auto"
             width="300px"
             height="200px"
-            src="./src/assets/img/Walkiepedia-Logo-Gross.png"
+            src="./src/assets/img/walkiepedia-logo-neu-gross.png"
         ></v-img>
       </v-container>
 
