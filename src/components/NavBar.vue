@@ -27,7 +27,7 @@ const menuItems = computed(() =>
       { text: "Admin", route: "/admin", show: isLoggedIn.value && isAdmin.value }, // Nur für Admins sichtbar
       { text: "Login", route: "/login", show: !isLoggedIn.value },
       { text: "Registrieren", route: "/register", show: !isLoggedIn.value },
-      { text: "About Us", route: "/about", show: true },
+      { text: "Über Walkipedia", route: "/about", show: true },
       { text: "Logout", action: logout, show: isLoggedIn.value },
     ].filter((item) => item.show)
 );
@@ -88,8 +88,18 @@ const menuItems = computed(() =>
 }
 
 #logo {
-  max-width: 200px;
+  width: 15vw; /* Das Logo nimmt 15% der Viewport-Breite ein */
+  height: auto;
   margin-top: 15px;
   margin-bottom: 15px;
 }
+
+@media (max-width: 600px) {
+  #logo {
+    width: 25vw; /* Auf kleineren Bildschirmen wird das Logo noch kleiner */
+  }
+}
+
+
+
 </style>
