@@ -32,23 +32,43 @@ const editUser = () => {
 };
 </script>
 
- <template>
-    <v-container>
-      <v-form ref="form" @submit.prevent="editUser">
+<template>
+  <v-container class="pa-4">
+    <v-form ref="form" @submit.prevent="editUser">
       <v-row justify="center">
-            <v-card elevation="1">
-                <v-card-title>Edit User ID {{ userId }} </v-card-title>
-                <v-card-text>
-                        <v-text-field hint="Name" v-model="username" /><br>
-                        <v-text-field hint="E-Mail-Addresse" v-model="email"/>
-                        <v-btn type="submit" color="blue-lighten-2">Save</v-btn>
-                  <p>{{store.updatedMessage}}</p>
-                </v-card-text>
-            </v-card>
-        </v-row>
-      </v-form>
-    </v-container>
- </template>
+        <v-col cols="12" md="6">
+          <v-card elevation="2">
+            <v-card-title class="headline primary--text">
+              Edit User ID {{ userId }}
+            </v-card-title>
+            <v-card-text>
+              <v-text-field
+                  label="Name"
+                  v-model="username"
+                  outlined
+                  dense
+              />
+              <v-text-field
+                  label="E-Mail-Adresse"
+                  v-model="email"
+                  outlined
+                  dense
+              />
+            </v-card-text>
+            <v-card-actions>
+              <v-spacer></v-spacer>
+              <v-btn type="submit" color="primary" class="ma-2">
+                Save
+              </v-btn>
+            </v-card-actions>
+          </v-card>
+          <p class="mt-4 text-center">{{ store.updatedMessage }}</p>
+        </v-col>
+      </v-row>
+    </v-form>
+  </v-container>
+</template>
+
 
  <style scoped>
 

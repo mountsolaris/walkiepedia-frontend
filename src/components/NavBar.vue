@@ -1,61 +1,94 @@
 <script setup>
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import { useAuthStore } from "@/stores/auth.js";
 import { useRouter } from "vue-router";
-import {storeToRefs} from "pinia";
+import { storeToRefs } from "pinia";
+import { useDisplay } from "vuetify"; // 📢 Für Responsive-Design
 
 const store = useAuthStore();
 const router = useRouter();
-const drawer = ref(false);
-const { isLoggedIn, token } = storeToRefs(store);
-
+const menu = ref(false); // Steuert das Mobile-Dropdown-Menü
+const { mdAndUp } = useDisplay(); // Prüft, ob Desktop-Ansicht aktiv ist
 
 const logout = () => {
-store.logout();
-router.push("/");
+  store.logout();
+  router.push("/");
 };
 
+const { isLoggedIn, isAdmin } = storeToRefs(store);
 
+// Menüeinträge definieren
+const menuItems = computed(() =>
+    [
+      { text: "Home", route: "/", show: true },
+      { text: "Login", route: "/login", show: !isLoggedIn.value },
+      { text: "Registrierung", route: "/register", show: !isLoggedIn.value },
+      { text: "Einstellungen", route: "/preferences", show: isLoggedIn.value },
+      { text: "Registration", route: "/register", show: !isLoggedIn.value },
+      { text: "About Us", route: "/about", show: true },
+      { text: "Dashboard", route: "/dashboard", show: isLoggedIn.value },
+      { text: "Admin", route: "/admin", show: isLoggedIn.value && isAdmin.value }, // Nur für Admins sichtbar
+      { text: "Logout", action: logout, show: isLoggedIn.value },
+    ].filter((item) => item.show)
+);
 </script>
+
 <template>
-  <v-app-bar elevation="1">
+  <v-app-bar elevation="3">
     <v-app-bar-title>
       <RouterLink to="/">
         <img id="logo" src="../assets/img/Walkiepedia-Logo-Klein.png" />
       </RouterLink>
     </v-app-bar-title>
 
+    <div>
+      <p>isLoggedIn: {{ isLoggedIn }}</p>
+      <p>isAdmin: {{ isAdmin }}</p>
+    </div>
     <v-spacer></v-spacer>
 
-    <v-app-bar-nav-icon @click="drawer = !drawer"></v-app-bar-nav-icon>
-  </v-app-bar>
+    <!-- Desktop Navigation (nur wenn mdAndUp true ist) -->
+    <v-toolbar-items v-if="mdAndUp">
+      <v-btn
+          v-for="item in menuItems"
+          :key="item.text"
+          @click="item.action ? item.action() : router.push(item.route)"
+      >
+        {{ item.text }}
+      </v-btn>
+    </v-toolbar-items>
 
-  <v-navigation-drawer
-      v-model="drawer"
-      temporary
-      location="right"
-      class="custom-drawer"
-  >
-    <v-list class="menu-list">
-      <v-list-item @click="router.push('/')">Home</v-list-item>
-      <v-list-item @click="router.push('/login')">Login</v-list-item>
-      <v-list-item @click="router.push('/register')">Registrierung</v-list-item>
-      <v-list-item @click="router.push('/about')">Über uns</v-list-item>
-      <v-list-item v-if="isLoggedIn" @click="router.push('/dashboard')">
-        Dashboard
-      </v-list-item>
-      <v-list-item v-if="isLoggedIn" @click="logout">Logout</v-list-item>
-    </v-list>
-  </v-navigation-drawer>
+    <!-- Mobile Navigation (nur wenn mdAndUp false ist) -->
+    <v-menu v-if="!mdAndUp" v-model="menu">
+      <template v-slot:activator="{ props }">
+        <v-btn v-bind="props" icon>
+          <v-icon>mdi-menu</v-icon>
+        </v-btn>
+      </template>
+
+      <v-list>
+        <v-list-item
+            v-for="item in menuItems"
+            :key="item.text"
+            @click="item.action ? item.action() : router.push(item.route)"
+        >
+          {{ item.text }}
+        </v-list-item>
+      </v-list>
+    </v-menu>
+  </v-app-bar>
 </template>
+
 <style scoped>
+
+.radiusSetter {
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
 #logo {
   max-width: 60px;
   margin-top: 15px;
 }
-
-.custom-drawer {
-  overflow: hidden;
-}
-
 </style>

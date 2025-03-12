@@ -37,6 +37,25 @@ const router = createRouter({
         requiresAuth: true,
       }
     },
+
+    {
+      path: '/pois',
+      name: 'poi-management',
+      component: () => import('../views/PoiManagementView.vue'),
+      meta: {
+        requiresAuth: true,
+      }
+    },
+    {
+      path: '/preferences',
+      name: 'preferences',
+      component: () => import('../views/PreferencesView.vue'),
+      meta: {
+        requiresAuth: true,
+      }
+    },
+
+
     {
       path: '/admin',
       name: 'admin',
