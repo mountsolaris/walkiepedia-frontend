@@ -16,7 +16,7 @@ const form = ref(null);
 function register() {
   form.value.validate().then((result) => {
     if (!result.valid) {
-      alert("Please enter valid inputs.");
+      alert("Bitte gib gültige Daten ein.");
       return;
     }
 
@@ -36,26 +36,26 @@ function register() {
         })
         .catch((error) => {
           console.error("Registration error:", error);
-          alert("Registration failed. Please try again.");
+          alert("Registrierung nicht möglich. Versuch es nochmal!");
         });
   });
 }
 
-const usernameRules = [(v) => !!v || "Field is required"];
+const usernameRules = [(v) => !!v || "Pflichtfeld!"];
 
 const emailRules = [
-  (v) => !!v || "Field is required",
-  (v) => /.+@.+\..+/.test(v) || "E-mail must be valid",
+  (v) => !!v || "Pflichtfeld!",
+  (v) => /.+@.+\..+/.test(v) || "Keine gültige Mailadresse.",
 ];
 
 const passwordRules = [
-  (v) => !!v || "Field is required",
-  (v) => v.length >= 6 || "Password must be at least 6 characters",
+  (v) => !!v || "Pflichtfeld!",
+  (v) => v.length >= 6 || "Gib mindestens 6 Zeichen ein.",
 ];
 
 const confirmPasswordRules = [
-  (v) => !!v || "Field is required",
-  (v) => v === password.value || "Passwords do not match", // Vergleich mit `password`
+  (v) => !!v || "Pflichtfeld!",
+  (v) => v === password.value || "Passwörter stimmen nicht überein.", // Vergleich mit `password`
 ];
 </script>
 
@@ -71,7 +71,7 @@ const confirmPasswordRules = [
             class="rounded-lg"
         ></v-img>
 
-        <v-card class="mx-auto mt-4" max-width="450" title="User-Registration">
+        <v-card class="mx-auto mt-4" max-width="450" title="Registrier dich!">
           <v-container>
             <v-text-field
                 v-model="username"

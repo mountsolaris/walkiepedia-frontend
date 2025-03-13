@@ -45,7 +45,7 @@ async function login() {
               v-model="password"
               :type="showPassword ? 'text' : 'password'"
               color="secondary"
-              label="Password"
+              label="Passwort"
               placeholder="Bitte Passwort eingeben"
               variant="underlined"
               :append-inner-icon="showPassword ? 'mdi-eye-off' : 'mdi-eye'"

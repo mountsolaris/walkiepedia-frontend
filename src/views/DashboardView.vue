@@ -119,9 +119,9 @@ function cancelWindow(){
 
 <template>
   <v-container>
-    <v-row class="title">
-      <h1>Dashboard</h1>
-    </v-row>
+<!--    <v-row class="title">-->
+<!--      <h1>Dashboard</h1>-->
+<!--    </v-row>-->
     <v-row justify="center">
       <v-col cols="12" md="8">
         <div id="map" class="mapstyle"></div>
