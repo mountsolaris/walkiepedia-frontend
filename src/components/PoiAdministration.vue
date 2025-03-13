@@ -1,8 +1,9 @@
 <script setup>
-import { usePoiStore } from "@/stores/poi.js";
+import { usePoiStore, useAuthStore } from "@/stores";
 import { ref, computed, onMounted } from "vue";
 
 const poiStore = usePoiStore();
+const authStore = useAuthStore();
 
 const itemsPerPage = 15;
 const currentPage = ref(1);
@@ -37,7 +38,7 @@ function deletePoi(poiId) {
 </script>
 
 <template>
-  <v-container fluid>
+  <v-container fluid v-if="authStore.role === 'Administrator'">
     <v-row justify="center">
       <v-col cols="12" md="8" lg="6">
         <v-card elevation="0">
@@ -67,7 +68,7 @@ function deletePoi(poiId) {
               <tr v-if="paginatedPois.length === 0">
                 <td colspan="5" class="text-center">Keine POIs gefunden.</td>
               </tr>
-              <tr v-for="poi in paginatedPois" :key="poi.poiid">
+              <tr v-for="poi in paginatedPois" :key="poi.poiId">
                 <td>{{ poi.poiid }}</td>
                 <td>{{ poi.title }}</td>
                 <td>{{ poi.body }}</td>
@@ -75,7 +76,7 @@ function deletePoi(poiId) {
                   <a :href="poi.url" target="_blank">{{ poi.url }}</a>
                 </td>
                 <td class="button-container">
-                  <v-btn color="orange-darken-3" @click="deletePoi(poi.poiid)">
+                  <v-btn color="orange-darken-3" @click="deletePoi(poi.poiId)">
                     <v-icon>mdi-delete</v-icon>
                   </v-btn>
                 </td>

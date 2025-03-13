@@ -1,25 +1,24 @@
 <script setup>
-import { computed } from 'vue';
-import { ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import {useAuthStore} from "@/stores/auth.js";
-import { RouterLink } from 'vue-router';
-import {watch} from "vue";
+import { useAuthStore } from "@/stores/auth.js";
 
 const store = useAuthStore();
 const route = useRoute();
 
 const userId = Number(route.params.userId);
-
 const user = computed(() => store.users.find((u) => u.userId === userId));
 
 const username = ref('');
 const email = ref('');
+const password = ref('');  // ✅ NEU: Passwortfeld
+const role = ref('USER');  // ✅ NEU: Rolle Dropdown mit Default-Wert
 
 watch(user, (newUser) => {
   if (newUser) {
     username.value = newUser.username;
     email.value = newUser.email;
+    role.value = newUser.role || 'USER';  // Standardwert setzen, falls undefined
   }
 }, { immediate: true });
 
@@ -28,7 +27,14 @@ const editUser = () => {
     userId: userId,
     username: username.value,
     email: email.value,
+    role: role.value,
   };
+
+  // ✅ Nur ein Passwort übergeben, wenn der User eines setzt (keine leeren Werte senden)
+  if (password.value) {
+    updatedUser.password = password.value;
+  }
+
   store.editUser(userId, updatedUser);
 };
 </script>
@@ -55,6 +61,21 @@ const editUser = () => {
                   outlined
                   dense
               />
+              <v-text-field
+                  label="Passwort (optional)"
+                  v-model="password"
+                  type="password"
+                  outlined
+                  dense
+                  placeholder="Neues Passwort eingeben"
+              />
+              <v-select
+                  v-model="role"
+                  :items="['USER', 'ADMIN']"
+                  label="Rolle"
+                  outlined
+                  dense
+              />
             </v-card-text>
             <v-card-actions>
               <v-spacer></v-spacer>
@@ -70,7 +91,6 @@ const editUser = () => {
   </v-container>
 </template>
 
-
- <style scoped>
-
- </style>
+<style scoped>
+/* Optional: Styling kann hier angepasst werden */
+</style>

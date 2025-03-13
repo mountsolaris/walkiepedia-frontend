@@ -1,8 +1,10 @@
 <script setup>
 import {onMounted, computed, reactive, ref} from 'vue';
-import { usePoiStore } from '@/stores/poi';
+import {usePoiStore} from '@/stores/poi';
+import { usePictureStore } from "@/stores/index.js";
 
 const poiStore = usePoiStore();
+const pictureStore = usePictureStore();
 const snackbar = ref(false);
 const snackbarMessage = ref('');
 
@@ -17,7 +19,7 @@ const form = reactive({
 });
 
 // Holt die aktuelle Geolocation
-onMounted (() => {
+onMounted(() => {
   if ('geolocation' in navigator) {
     navigator.geolocation.getCurrentPosition(
         (position) => {
@@ -63,6 +65,7 @@ const handleFileUpload = (event) => {
 
 // Sendet das Formular an den `PoiStore`
 const submitForm = () => {
+  console.log("🚀 submitForm() wurde aufgerufen");
   validateUrl();
   if (urlError.value) {
     snackbarMessage.value = 'Bitte Fehler korrigieren!';
@@ -72,11 +75,36 @@ const submitForm = () => {
 
   // URL automatisch mit https:// versehen
   form.url = formattedUrl.value;
+  let createdPoi = null;
   poiStore.createPoi(form)
-      .then(() => {
+      .then((poiResponse) => {
         snackbarMessage.value = 'POI erfolgreich erstellt!';
         snackbar.value = true;
         console.log(form)
+
+        if (!poiResponse || !poiResponse.poiId) {
+          console.error("❌ Fehler: POI wurde erstellt, aber ID fehlt.");
+          return;
+        }
+        createdPoi = poiResponse; // **Hier setzen wir `createdPoi`**
+        console.log("📤 Starte Bild-Upload für POI:", createdPoi.poiId);
+
+
+        // 📷 Falls ein Bild vorhanden ist, senden wir es über den `pictureStore`
+        if (form.file) {
+          console.log("📷 Bild wird hochgeladen für POI-ID:", createdPoi.poiId);
+          pictureStore.uploadPoiImage(createdPoi.poiId, form.file)
+              .then(() => {
+                snackbarMessage.value = "Bild erfolgreich hochgeladen!";
+                snackbar.value = true;
+              })
+              .catch(() => {
+                snackbarMessage.value = "Bild-Upload fehlgeschlagen!";
+                snackbar.value = true;
+              });
+        }
+
+
       })
       .catch(error => {
         snackbarMessage.value = 'Fehler beim Erstellen des POI!';

@@ -5,16 +5,17 @@ import router from "@/router/index.js";
 
 const store = useAuthStore();
 
-const visible = ref(false);
-
 const username = ref('');
 const password = ref('');
-const showPassword = ref(false); // Fix für das Auge-Symbol
+const showPassword = ref(false);
 
 async function login() {
   const success = await store.login(username.value, password.value);
   if (success) {
-    router.push('/dashboard'); // Passe die Route an dein Projekt an
+    router.push('/dashboard');
+  }
+  else {
+    console.log("Store sagt: " + store.errorMessage)
   }
 }
 </script>
@@ -49,6 +50,8 @@ async function login() {
               variant="underlined"
               :append-inner-icon="showPassword ? 'mdi-eye-off' : 'mdi-eye'"
               @click:append-inner="showPassword = !showPassword"
+              :error="!!store.errorMessage"
+              :error-messages="store.errorMessage"
           ></v-text-field>
         </v-container>
 

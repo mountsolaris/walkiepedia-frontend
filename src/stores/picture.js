@@ -79,6 +79,34 @@ export const usePictureStore = defineStore('picture', {
                 .catch((error) => {
                     console.error("Upload fehlgeschlagen:", error);
                 });
+        },
+
+        async uploadPoiImage(poiId, file) {
+            if (!poiId || !file) {
+                console.error("❌ Fehler: POI-ID oder Datei fehlt!", poiId, file);
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("file", file);
+
+            console.log(`📤 Starte Bild-Upload an /api/poi/${poiId}/upload`);
+            console.log("📷 Datei für Upload:", file);
+
+            try {
+                const response = await api.post(`/api/images/poi/${poiId}`, formData, {
+                    headers: {
+                        "Content-Type": "multipart/form-data",
+                    },
+                });
+
+                console.log("✅ Bild erfolgreich hochgeladen:", response.data);
+                return response.data;
+            } catch (error) {
+                console.error("❌ Fehler beim Bild-Upload:", error);
+                throw error;
+            }
         }
+
     }
 })

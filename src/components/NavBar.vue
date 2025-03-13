@@ -22,12 +22,12 @@ const menuItems = computed(() =>
     [
       { text: "Home", route: "/", show: true },
       { text: "Einstellungen", route: "/preferences", show: isLoggedIn.value },
-      { text: "Orte", route: "/pois", show: isLoggedIn.value },
+      { text: "POI", route: "/pois", show: isLoggedIn.value },
       { text: "Dashboard", route: "/dashboard", show: isLoggedIn.value },
       { text: "Admin", route: "/admin", show: isLoggedIn.value && isAdmin.value }, // Nur für Admins sichtbar
       { text: "Login", route: "/login", show: !isLoggedIn.value },
       { text: "Registrieren", route: "/register", show: !isLoggedIn.value },
-      { text: "Über Walkipedia", route: "/about", show: true },
+      { text: "Über", route: "/about", show: true },
       { text: "Logout", action: logout, show: isLoggedIn.value },
     ].filter((item) => item.show)
 );
@@ -45,6 +45,7 @@ const menuItems = computed(() =>
 <!--      <p>isLoggedIn: {{ isLoggedIn }}</p>-->
 <!--      <p>isAdmin: {{ isAdmin }}</p>-->
 <!--    </div>-->
+
     <v-spacer></v-spacer>
 
     <!-- Desktop Navigation (nur wenn mdAndUp true ist) -->
@@ -81,14 +82,8 @@ const menuItems = computed(() =>
 
 <style scoped>
 
-.radiusSetter {
-  font-size: 16px;
-  font-weight: bold;
-  color: #ffffff;
-}
-
 #logo {
-  width: 15vw; /* Das Logo nimmt 15% der Viewport-Breite ein */
+  width: 150px;
   height: auto;
   margin-top: 15px;
   margin-bottom: 15px;
@@ -96,7 +91,7 @@ const menuItems = computed(() =>
 
 @media (max-width: 600px) {
   #logo {
-    width: 25vw; /* Auf kleineren Bildschirmen wird das Logo noch kleiner */
+    width: 25vw;
   }
 }
 

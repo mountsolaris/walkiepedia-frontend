@@ -7,7 +7,7 @@ import PoiAdministration from "@/components/PoiAdministration.vue";
 <template>
 <poi-creator/>
 
-<!--  <poi-administration/>-->
+  <poi-administration/>
 </template>
 
 <style scoped>

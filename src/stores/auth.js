@@ -1,4 +1,4 @@
-import { defineStore } from 'pinia';
+import {defineStore} from 'pinia';
 import router from "@/router/index.js";
 import api from "@/services/api.js";
 
@@ -9,7 +9,8 @@ export const useAuthStore = defineStore('auth', {
         error: null,
         token: localStorage.getItem("token") || null, // ✅ Fix: token explizit aus state
         role: localStorage.getItem("role") || null, // ✅ Fix: role explizit aus state
-        updatedMessage: ""
+        updatedMessage: "",
+        errorMessage: ""
     }),
     getters: {
         isLoggedIn: (state) => !!state.token,
@@ -19,7 +20,7 @@ export const useAuthStore = defineStore('auth', {
         async register(username, email, password) {
             this.error = null;
             try {
-                const response = await api.post("/api/auth/register", { username, email, password });
+                const response = await api.post("/api/auth/register", {username, email, password});
                 const data = response.data;
                 console.log('Erfolgreich registriert:', data);
 
@@ -35,21 +36,23 @@ export const useAuthStore = defineStore('auth', {
                     console.log("Registrierte Rolle:", roleLower);
 
                     // ✅ Nach erfolgreicher Registrierung sofort weiterleiten
-                    await router.push({ name: roleLower === 'admin' ? 'admin' : 'dashboard' })
+                    await router.push({name: roleLower === 'admin' ? 'admin' : 'dashboard'})
                         .catch(err => console.error("Router-Fehler nach Registrierung:", err));
                 } else {
                     console.log("Fehler: Token oder Rolle fehlt in der Antwort");
+                    this.errorMessage = "Unerwartete Antwort vom Server.";
+                    return false;
                 }
             } catch (error) {
                 this.error = error.response ? error.response.data : 'Es gab einen Fehler';
-                console.error('Fehler bei der Registrierung:', this.error);
+                console.error('Fehler bei der Registrierung: ', this.error);
             }
         },
 
         async login(username, password) {
             console.log("Login gestartet mit:", username, password);
             try {
-                const response = await api.post("http://localhost:8080/api/auth/login", { username, password });
+                const response = await api.post("http://localhost:8080/api/auth/login", {username, password});
                 const data = response.data;
                 console.log("Empfangene Daten:", data);
 
@@ -65,12 +68,14 @@ export const useAuthStore = defineStore('auth', {
                     console.log("Backend-Rolle nach Umwandlung:", roleLower);
 
                     // ✅ Admin-Check jetzt mit "admin"
-                    await router.push({ name: roleLower === 'admin' ? 'admin' : 'dashboard' })
+                    await router.push({name: roleLower === 'admin' ? 'admin' : 'dashboard'})
                         .catch(err => console.error("Router-Fehler:", err));
                 } else {
                     console.log("Fehler: JWT oder Rolle fehlt in der Antwort");
+                    return false;
                 }
             } catch (error) {
+                this.errorMessage = "Login fehlgeschlagen."
                 console.error("Login-Fehler:", error);
             }
         },
@@ -81,6 +86,32 @@ export const useAuthStore = defineStore('auth', {
             this.user = {};
             localStorage.removeItem('token');
             localStorage.removeItem('role');
+        },
+
+        async createUser(username, email, password, role) {
+            this.errorMessage = null;
+            try {
+                const response = await api.post("/api/auth/create", {username, email, password, role});
+                const data = response.data;
+
+                if (data && data.username) {
+                    console.log("✅ Benutzer erfolgreich erstellt:", data);
+                    return true; // Erfolg
+                } else {
+                    console.warn("❌ Fehler: Keine Benutzer-Daten in der Antwort");
+                    this.errorMessage = "Unerwartete Antwort vom Server.";
+                    return false;
+                }
+            } catch (error) {
+                console.error("❌ Fehler beim Erstellen des Benutzers:", error);
+
+                if (error.response) {
+                    this.errorMessage = error.response.data.message || "Fehler beim Erstellen des Benutzers!";
+                } else {
+                    this.errorMessage = "Netzwerkfehler oder Server nicht erreichbar!";
+                }
+                return false;
+            }
         },
 
         async getAllUsers() {
@@ -111,12 +142,12 @@ export const useAuthStore = defineStore('auth', {
             console.log("Zu sendende Daten:", updatedUser);
             try {
                 const response = await api.put(`http://localhost:8080/api/auth/editUser/${id}`, updatedUser, {
-                    headers: { 'Content-Type': 'application/json' }
+                    headers: {'Content-Type': 'application/json'}
                 });
                 console.log("Empfangene Daten nach Update:", response.data);
                 this.updatedMessage = "User is edited!";
 
-                this.user = { ...this.user, ...updatedUser };
+                this.user = {...this.user, ...updatedUser};
             } catch (error) {
                 console.error("Fehler beim Bearbeiten des Benutzers:", error);
             }

@@ -1,4 +1,3 @@
-import {ref, computed} from 'vue';
 import {defineStore} from 'pinia';
 import {usePictureStore} from "@/stores/picture.js";
 import axios from 'axios';
@@ -56,14 +55,49 @@ export const usePoiStore = defineStore('poi', {
         },
 
         getAllPois() {
-            api.get("api/poi").then(
-                response => {
-                    this.pois = response.data;
+            return api.get('/api/pois')
+                .then(response => {
+                    if (response.status === 204) {
+                        console.log("Keine POIs gefunden.");
+                        this.pois = []; // Falls 204 zurückkommt, setzen wir eine leere Liste
+                    } else {
+                        this.pois = response.data;
+                    }
                 })
                 .catch(error => {
-                    console.log("Error");
-                })
+                    console.error("Fehler beim Abrufen der POIs:", error);
+                });
+        },
+
+        async deletePoi(poiId) {
+            this.errorMessage = null;
+            try {
+                const response = await api.delete(`/api/poi/${poiId}`);
+
+                if (response.status === 200 || response.status === 204) {
+                    console.log(`✅ POI mit ID ${poiId} erfolgreich gelöscht`);
+
+                    // Lokale Liste aktualisieren (falls POIs im Store gehalten werden)
+                    this.pois = this.pois.filter(poi => poi.poiId !== poiId);
+
+                    return true;
+                } else {
+                    console.warn(`❌ Unerwarteter Status beim Löschen: ${response.status}`);
+                    this.errorMessage = "Fehler beim Löschen des POIs.";
+                    return false;
+                }
+            } catch (error) {
+                console.error(`❌ Fehler beim Löschen von POI ${poiId}:`, error);
+
+                if (error.response) {
+                    this.errorMessage = error.response.data.message || "Fehler beim Löschen des POIs!";
+                } else {
+                    this.errorMessage = "Netzwerkfehler oder Server nicht erreichbar!";
+                }
+                return false;
+            }
         }
+
 
     }
 })
